@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova · Figurine della squadra · Topiko Lab</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:'Aileron';font-weight:400;src:url(../../fonts/aileron-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Aileron';font-weight:700;src:url(../../fonts/aileron-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Aileron';font-weight:800;src:url(../../fonts/aileron-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Bitcount Single';font-weight:100 900;src:url(../../fonts/bitcount-single-latin.woff2) format('woff2')}
+:root{--g1:#9B03FF;--g2:#FF0082;--g3:#FF7A2F;--grad:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3));--notte:#0D0A12;--chiaro:#F4EFF8;--testo:#1B1424;--grigio:#5E566B}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Aileron',sans-serif;background:var(--chiaro);color:var(--testo);padding:72px 24px 110px}
+.wrap{max-width:1180px;margin:0 auto}
+.eyebrow{font-family:'Bitcount Single',monospace;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--grigio);display:flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:40px;height:2px;background:var(--grad)}
+h2{font-size:clamp(34px,4.2vw,60px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-top:18px}
+h2 .bit{font-family:'Bitcount Single',monospace;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.08em;margin-left:-.08em}
+.nota{margin-top:14px;color:var(--grigio);font-size:16px;max-width:700px;line-height:1.5}
+.bitf{font-family:'Bitcount Single',monospace;font-variation-settings:"CRSV" 0,"ELSH" 0}
+
+/* ---------- una riga per proposta: due figurine e la spiegazione ---------- */
+.riga{display:grid;grid-template-columns:repeat(2,minmax(0,250px)) minmax(0,1fr);gap:32px;align-items:center;margin-top:72px}
+.riga+.riga{padding-top:72px;border-top:1px solid rgba(27,20,36,.12)}
+.spiega h3{font-size:26px;font-weight:800;letter-spacing:-.02em;display:flex;gap:12px;align-items:baseline}
+.spiega h3 i{font-style:normal;font-family:'Bitcount Single',monospace;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:28px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spiega p{margin-top:10px;font-size:16px;line-height:1.55;color:var(--grigio);max-width:420px}
+@media (max-width:860px){.riga{grid-template-columns:1fr 1fr;gap:18px}.spiega{grid-column:1/-1;grid-row:1}}
+
+/* ---------- la figurina: 5:7, gira col vento ---------- */
+.fig{all:unset;display:block;width:100%;cursor:pointer;aspect-ratio:5/7;perspective:1200px;-webkit-tap-highlight-color:transparent;
+  animation:aria 7s ease-in-out infinite;animation-delay:var(--rit,0s);transform-origin:50% 0}
+.fig:focus-visible .fig-in{outline:3px solid var(--g2);outline-offset:6px;border-radius:16px}
+@keyframes aria{0%,100%{transform:rotate(-.8deg) translateY(0)}50%{transform:rotate(.9deg) translateY(-5px)}}
+.fig-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.28,1.55,.5,1)}
+.fig:hover .fig-in,.fig.girata .fig-in{transform:translateY(-10px) rotateX(6deg) rotateZ(-3deg) rotateY(180deg)}
+.faccia{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;
+  padding:5px;background:var(--grad);box-shadow:0 2px 3px rgba(27,20,36,.08),0 26px 44px -22px rgba(60,20,110,.55)}
+.retro{transform:rotateY(180deg)}
+.dentro{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#111}
+.foto{position:absolute;inset:0;background-size:cover;background-position:var(--pos,50% 25%)}
+.logo{position:absolute;z-index:2;top:12px;right:12px;width:30%;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
+.nome{font-family:'Bitcount Single',monospace;font-weight:800;font-variation-settings:"CRSV" 0,"ELSH" 0;line-height:1;letter-spacing:.01em}
+/* riflesso olografico al passaggio del mouse */
+.fronte .dentro::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 45%,rgba(155,3,255,.35) 52%,transparent 64%) 120% 0/250% 100% no-repeat;transition:opacity .2s}
+.fig:hover .fronte .dentro::before{opacity:1;animation:luce .9s ease-out forwards}
+@keyframes luce{to{background-position:-60% 0}}
+
+/* ---- 1 · PULITA: nome a puntini in basso, piccolo, su un'ombra scura ---- */
+.v1 .dentro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,10,18,.88) 100%)}
+.v1 .basso{position:absolute;z-index:2;left:15px;right:15px;bottom:15px;color:#fff}
+.v1 .fronte .nome{display:block;font-size:clamp(42px,4.3vw,58px);text-shadow:0 2px 16px rgba(13,10,18,.45)}  /* nome più grande (01/12, Davide) */
+.v1 .ruolo{display:block;margin-top:7px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);line-height:1.3}
+
+/* album: 4 per riga sul computer, 2 sul telefono */
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px;margin-top:56px}
+@media (max-width:900px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+.vuota{aspect-ratio:5/7;border-radius:16px;border:2px dashed rgba(27,20,36,.22);display:grid;place-items:center;text-align:center;color:#8A8197;padding:18px;font-size:14px;line-height:1.4}
+.vuota b{display:block;font-family:'Bitcount Single',monospace;font-weight:800;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:30px;margin-bottom:8px;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.6}
+/* tabella dei ruoli proposti */
+.ruoli{margin-top:72px;max-width:760px}
+.ruoli h3{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.ruoli table{width:100%;border-collapse:collapse;margin-top:18px;font-size:16px}
+.ruoli td{padding:14px 10px 14px 0;border-top:1px solid rgba(27,20,36,.12);vertical-align:top}
+.ruoli td:first-child{width:110px;font-weight:800}
+.ruoli td:nth-child(2){font-weight:700}
+.ruoli td small{display:block;margin-top:4px;color:var(--grigio);font-weight:400;font-size:14px}
+
+/* ---- 2 · LATO: nome a puntini in verticale su una fascia col gradiente ---- */
+.v2 .foto{left:15%}
+.v2 .lato{position:absolute;z-index:2;left:0;top:0;bottom:0;width:15%;background:var(--grad);display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px}
+.v2 .fronte .nome{writing-mode:vertical-rl;transform:rotate(180deg);color:#fff;font-size:clamp(20px,2vw,26px)}
+.v2 .ruolo{position:absolute;z-index:2;left:calc(15% + 10px);bottom:12px;font-size:12px;font-weight:700;color:#fff;padding:6px 11px;border-radius:99px;background:rgba(13,10,18,.72);backdrop-filter:blur(4px)}
+
+/* ---- 3 · ETICHETTA: nome a puntini su un'etichetta bianca un po' storta, come un adesivo ---- */
+.v3 .etichetta{position:absolute;z-index:2;left:12px;bottom:14px;max-width:calc(100% - 24px);background:#fff;border-radius:10px;padding:8px 12px 7px;transform:rotate(-4deg);transform-origin:0 100%;
+  box-shadow:0 10px 24px -10px rgba(13,10,18,.6)}
+.v3 .fronte .nome{font-size:clamp(20px,2vw,26px);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-left:.06em;margin-left:-.06em}
+.v3 .ruolo{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--testo)}
+
+/* ---- retro comune: tutto gradiente, testi in bianco ---- */
+.retro .dentro{background:transparent;color:#fff;padding:12% 10% 10%;display:flex;flex-direction:column}
+.retro .dentro::before{content:"";position:absolute;inset:0;opacity:.35;
+  background:radial-gradient(circle,rgba(255,255,255,.9) 1.3px,transparent 1.7px) 0 0/11px 11px;-webkit-mask:linear-gradient(200deg,#000,transparent 50%);mask:linear-gradient(200deg,#000,transparent 50%)}
+.retro .dentro>*{position:relative}
+.r-et{font-family:'Bitcount Single',monospace;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#14101B}
+.r-nome{font-size:clamp(24px,2.3vw,30px);margin-top:6px;color:#fff}
+.r-testo{margin-top:14px;font-size:clamp(13px,1.1vw,15px);line-height:1.45;color:#fff}
+.r-esempio{display:inline-block;margin-bottom:6px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:rgba(20,16,27,.25)}
+.r-lavoro{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.4);font-size:13px;line-height:1.4;color:rgba(255,255,255,.92)}
+.r-piede{margin-top:12px;display:flex;justify-content:flex-end}.r-piede img{width:34%}
+
+@media (max-width:560px){
+  .logo{width:32%;top:9px;right:9px}
+  .v1 .fronte .nome{font-size:30px}.v1 .ruolo{font-size:11px}.v1 .basso{left:10px;bottom:10px}
+  .v2 .fronte .nome{font-size:17px}.v2 .ruolo{font-size:10px;padding:4px 8px;bottom:8px}
+  .v3 .fronte .nome{font-size:17px}.v3 .ruolo{font-size:10px}.v3 .etichetta{left:8px;bottom:10px;padding:6px 9px 5px}
+  .retro .dentro{padding:10% 9% 8%}.r-et{font-size:9.5px}.r-nome{font-size:19px}.r-testo{font-size:11.5px;margin-top:8px}.r-esempio{font-size:8px}
+  .r-lavoro{display:none}.r-piede{margin-top:auto}
+}
+.suggerisci{margin-top:56px;font-size:14px;color:#8A8197}
+@media (hover:hover){.suggerisci .tocca{display:none}}
+@media (hover:none){.suggerisci .mouse{display:none}}
+@media (prefers-reduced-motion:reduce){
+  .fig{animation:none}.fig-in{transition:none}
+  .fig:hover .fig-in,.fig.girata .fig-in{transform:none}
+  .retro{transform:none;opacity:0;transition:opacity .3s}.fig:hover .retro,.fig.girata .retro{opacity:1}
+  .fig:hover .fronte .dentro::before{animation:none;opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Prova figurine · terza versione</div>
+  <h2>La squadra,&nbsp;<span class="bit">in figurine</span></h2>
+  <p class="nota">Versione "Pulita" con il nome più grande e i ruoli da agenzia. Ci sono i 5 di cui abbiamo già la foto e 3 posti liberi per chi manca. Passa col mouse (o tocca) per vedere il retro: il testo del retro è di esempio.</p>
+
+  <div class="album" id="album"></div>
+
+  <div class="ruoli">
+    <h3>I ruoli che ti propongo</h3>
+    <table>
+      <tr><td>Davide</td><td>Founder &amp; Project Manager<small>Oggi sul sito: "Segue clienti e progetti."</small></td></tr>
+      <tr><td>Bryan</td><td>Head of Strategy &amp; AI<small>Oggi: "Pensa la strategia e segue social, inserzioni e contenuti con l'AI." In alternativa: Digital Strategist.</small></td></tr>
+      <tr><td>Chiara</td><td>Graphic Designer<small>Oggi: "Fa la grafica per social e inserzioni." In alternativa: Art Director.</small></td></tr>
+      <tr><td>Barbara</td><td>Social Media Manager<small>Oggi: "Gestisce i social dei clienti."</small></td></tr>
+      <tr><td>Fabio</td><td>Photographer &amp; Videomaker<small>Oggi: "Gira foto e video, nelle aziende e in studio." In alternativa: Content Creator.</small></td></tr>
+    </table>
+  </div>
+  <p class="suggerisci"><span class="mouse">Passa col mouse su una figurina per girarla.</span><span class="tocca">Tocca una figurina per girarla.</span></p>
+</div>
+<script>
+const PERSONE = [
+  {nome: 'Davide', foto: 'team-davide', pos: '62% 22%', ruolo: 'Founder & Project Manager', lavoro: 'segue clienti e progetti. È la persona da chiamare per sapere a che punto siamo.'},
+  {nome: 'Bryan', foto: 'team-bryan', pos: '55% 24%', ruolo: 'Head of Strategy & AI', lavoro: "pensa la strategia e segue social, inserzioni e contenuti con l'AI."},
+  {nome: 'Chiara', foto: 'team-chiara', pos: '50% 24%', ruolo: 'Graphic Designer', lavoro: 'fa la grafica per social e inserzioni.'},
+  {nome: 'Barbara', foto: 'team-barbara', pos: '50% 24%', ruolo: 'Social Media Manager', lavoro: 'gestisce i social dei clienti.'},
+  {nome: 'Fabio', foto: 'team-fabio', pos: '50% 24%', ruolo: 'Photographer & Videomaker', lavoro: 'gira foto e video, nelle aziende e in studio.'}
+];
+const retro = p => `<div class="faccia retro"><div class="dentro">
+  <span class="r-et">Fuori dal lavoro</span><span class="nome r-nome">${p.nome}</span>
+  <p class="r-testo"><span class="r-esempio">Testo di esempio</span><br>Qui vanno 2-3 righe su chi è ${p.nome} quando non lavora: una passione, una curiosità.</p>
+  <p class="r-lavoro"><b>Al lavoro:</b> ${p.lavoro}</p>
+  <div class="r-piede"><img src="../../img/logo-topiko.png" alt=""></div></div></div>`;
+document.getElementById('album').innerHTML = PERSONE.map((p, j) => `<button class="fig v1" type="button" style="--rit:${-(j * 1.4).toFixed(1)}s" aria-pressed="false" aria-label="${p.nome}, ${p.ruolo}: girala per leggere il retro">
+    <div class="fig-in"><div class="faccia fronte"><div class="dentro">
+      <div class="foto" style="background-image:url('../../img/${p.foto}.webp');--pos:${p.pos}"></div>
+      <img class="logo" src="../../img/logo-topiko.png" alt=""><div class="basso"><span class="nome">${p.nome}</span><span class="ruolo">${p.ruolo}</span></div></div></div>${retro(p)}</div></button>`).join('') +
+  '<div class="vuota"><div><b>?</b>Qui la prossima figurina</div></div>'.repeat(3);
+// col dito (o con la tastiera) si gira al tocco e resta girata finché non la tocchi di nuovo
+document.querySelectorAll('.fig').forEach(f => f.addEventListener('click', () => {
+  if (matchMedia('(hover: hover)').matches && !f.matches(':focus-visible')) return;
+  f.setAttribute('aria-pressed', f.classList.toggle('girata'));
+}));
+</script>
+</body>
+</html>

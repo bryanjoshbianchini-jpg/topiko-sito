@@ -535,6 +535,49 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
 .cta-unica h2 .grad-t{background:none!important;-webkit-text-fill-color:#14101B!important;color:#14101B!important}
 .cta-unica .btn{font-size:18px;padding:18px 30px;background:#fff!important;color:#14101B!important;border-color:#fff!important;box-shadow:0 18px 40px -16px rgba(20,16,27,.55)}
 @media (max-width:760px){.cta-unica .vbox{grid-template-columns:1fr}.cta-unica .btn{justify-self:start}}
+/* squadra in figurine: 5:7, bordo col gradiente, nome a puntini; ondeggiano piano e si girano col "colpo di vento" */
+.album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 22px;margin-top:44px}
+@media (max-width:1100px){.album{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
+.fig{all:unset;display:block;width:100%;cursor:pointer;aspect-ratio:5/7;perspective:1200px;-webkit-tap-highlight-color:transparent;transform-origin:50% 0}
+.fig{animation:fig-aria 7s ease-in-out infinite;animation-delay:var(--rit,0s)}
+.fig:focus-visible .fig-in{outline:3px solid #FF0082;outline-offset:6px;border-radius:16px}
+@keyframes fig-aria{0%,100%{transform:rotate(-.8deg) translateY(0)}50%{transform:rotate(.9deg) translateY(-5px)}}
+.fig-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.28,1.55,.5,1)}
+@media (hover:hover){.fig:hover .fig-in{transform:translateY(-10px) rotateX(6deg) rotateZ(-3deg) rotateY(180deg)}}
+.fig.girata .fig-in{transform:translateY(-10px) rotateX(6deg) rotateZ(-3deg) rotateY(180deg)}
+.fig .faccia{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px!important;overflow:hidden;padding:5px;
+  background:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3));box-shadow:0 2px 3px rgba(27,20,36,.08),0 26px 44px -22px rgba(60,20,110,.55)}
+.fig .retro{transform:rotateY(180deg)}
+.fig .dentro{display:block;position:relative;height:100%;border-radius:12px;overflow:hidden;background:#111}
+.fig-foto{position:absolute;inset:0;background-size:cover}
+.fronte .dentro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,10,18,.88) 100%)}
+.fronte .dentro::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 45%,rgba(155,3,255,.35) 52%,transparent 64%) 120% 0/250% 100% no-repeat;transition:opacity .2s}
+@media (hover:hover){.fig:hover .fronte .dentro::before{opacity:1;animation:fig-luce .9s ease-out forwards}}
+@keyframes fig-luce{to{background-position:-60% 0}}
+.fig-logo{position:absolute;z-index:2;top:12px;right:12px;width:30%;height:auto;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
+.fig-basso{position:absolute;z-index:2;left:15px;right:15px;bottom:15px;color:#fff}
+.fig-nome{display:block;font-family:'Bitcount Single','Aileron',sans-serif;font-weight:800;font-variation-settings:"CRSV" 0,"ELSH" 0;line-height:1;letter-spacing:.01em}
+.fronte .fig-nome{font-size:clamp(30px,3vw,46px);text-shadow:0 2px 16px rgba(13,10,18,.45)}
+.fig-ruolo{display:block;margin-top:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);line-height:1.3}
+.fig .retro .dentro{background:transparent;color:#fff;padding:12% 10% 10%;display:flex;flex-direction:column}
+.fig .retro .dentro::before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(circle,rgba(255,255,255,.9) 1.3px,transparent 1.7px) 0 0/11px 11px;
+  -webkit-mask:linear-gradient(200deg,#000,transparent 50%);mask:linear-gradient(200deg,#000,transparent 50%)}
+.fig .retro .dentro>*{position:relative}
+.fig-et{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#14101B}
+.retro .fig-nome{font-size:clamp(24px,2.2vw,30px);margin-top:6px}
+.fig-testo{display:block;margin-top:14px;font-size:clamp(13px,1.1vw,15px);line-height:1.45;color:#fff}
+.fig-logo-r{margin-top:auto;align-self:flex-end;width:34%;height:auto}
+@media (max-width:700px){
+  .fig-logo{width:32%;top:9px;right:9px}.fig-basso{left:10px;right:10px;bottom:10px}
+  .fronte .fig-nome{font-size:28px}.fig-ruolo{font-size:10px;letter-spacing:.03em}
+  .fig .retro .dentro{padding:10% 9% 8%}.fig-et{font-size:9.5px}.retro .fig-nome{font-size:20px}.fig-testo{font-size:12px;margin-top:8px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fig{animation:none!important}.fig-in{transition:none}.fig:hover .fig-in,.fig.girata .fig-in{transform:none}
+  .fig .retro{transform:none;opacity:0;transition:opacity .3s}.fig:hover .retro,.fig.girata .retro{opacity:1}
+}
 /* la pagina finisce sul gradiente: il footer continua la fascia finale, con i dati in bianco (01/12, Davide) */
 section.cta-unica,footer{background:linear-gradient(90deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%)!important}  /* stesso gradiente dritto: fascia e footer combaciano senza riga */
 footer{color:#fff!important;border-top:0!important;padding-top:56px!important}
@@ -1866,17 +1909,11 @@ document.querySelectorAll('.tile').forEach(t => t.addEventListener('mousemove', 
   const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px');
 }));
 
-// squadra: al passaggio del mouse la persona cammina
-document.querySelectorAll('[data-cammina]').forEach(card => {
-  const [k, n] = card.dataset.cammina.split(':'), foto = card.querySelector('.foto'), orig = foto.style.backgroundImage;
-  const fr = Array.from({length: +n}, (_, i) => `img/cammina/${k}-${String(i + 1).padStart(2, '0')}.jpg`);
-  fr.forEach(src => { new Image().src = src; });
-  let t = null, i = 0;
-  const via = () => { if (t || ridotto) return; t = setInterval(() => { foto.style.backgroundImage = `url(${fr[i++ % fr.length]})`; }, 110); };
-  const stop = () => { clearInterval(t); t = null; i = 0; foto.style.backgroundImage = orig; };
-  if (matchMedia('(hover: hover)').matches) { card.addEventListener('mouseenter', via); card.addEventListener('mouseleave', stop); }
-  else new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? via() : stop()), {threshold: .6}).observe(card);
-});
+// squadra in figurine: col mouse si girano da sole (CSS); col dito o con la tastiera si girano al tocco e restano girate
+document.querySelectorAll('.album .fig').forEach(f => f.addEventListener('click', () => {
+  if (matchMedia('(hover: hover)').matches && !f.matches(':focus-visible')) return;
+  f.setAttribute('aria-pressed', f.classList.toggle('girata'));
+}));
 
 // menù a scomparsa sotto i 960px
 const nv = $('.nav'), mb = $('.nav .menu');
@@ -2679,17 +2716,27 @@ caso("caso-koloro.html", "Koloro · Topiko Lab", ["Koloro", "Caffè bistrot a Pa
      [(1750, "oltre ", "follower in 113 giorni, partendo da 1.150"), (600000, "oltre ", "visualizzazioni su Instagram e Facebook"), (10000, "oltre ", "visite al profilo"), (500, "oltre ", "clic sul menu")],
      "Dal 25/03 al 16/07 2026, inserzioni solo intorno a Parma.", ("caso-gapor.html", "Gapor"))
 
-team = '''<section class="sezione chiara">
+# la squadra in figurine (approvate da Davide il 01/12, prova in prove/figurine/): foto a tutta figurina, bordo col gradiente,
+# nome a puntini grande e ruolo; al passaggio del mouse si gira col "colpo di vento" e mostra il retro. Sul telefono si gira al tocco.
+# Il retro "Fuori dal lavoro" si aggiunge quando arrivano i testi: per ora c'è la frase di lavoro che era già sul sito.
+SQUADRA = [("Davide", "team-davide", "62% 22%", "Founder &amp; Project Manager", "Segue clienti e progetti. È la persona da chiamare per sapere a che punto siamo."),
+           ("Bryan", "team-bryan", "55% 24%", "Head of Strategy &amp; AI", "Pensa la strategia e segue social, inserzioni e contenuti con l'AI."),
+           ("Chiara", "team-chiara", "50% 24%", "Graphic Designer", "Fa la grafica per social e inserzioni."),
+           ("Barbara", "team-barbara", "50% 24%", "Social Media Manager", "Gestisce i social dei clienti."),
+           ("Fabio", "team-fabio", "50% 24%", "Photographer &amp; Videomaker", "Gira foto e video, nelle aziende e in studio.")]
+def figurina(i, nome, foto, pos, ruolo, lavoro):
+    return (f'<button class="fig" type="button" style="--rit:-{i * 1.4:.1f}s" aria-pressed="false" aria-label="{nome}, {ruolo}: girala per leggere il retro">'
+            f'<span class="fig-in"><span class="faccia fronte"><span class="dentro">'
+            f'<span class="fig-foto" style="background-image:url(\'img/{foto}.jpg\');background-position:{pos}"></span>'
+            f'<img class="fig-logo" src="img/logo-topiko.png" alt="" width="1890" height="660">'
+            f'<span class="fig-basso"><span class="fig-nome">{nome}</span><span class="fig-ruolo">{ruolo}</span></span></span></span>'
+            f'<span class="faccia retro"><span class="dentro"><span class="fig-et">Al lavoro</span><span class="fig-nome">{nome}</span>'
+            f'<span class="fig-testo">{lavoro}</span><img class="fig-logo-r" src="img/logo-topiko.png" alt="" width="1890" height="660"></span></span></span></button>')
+team = f'''<section class="sezione chiara">
   <div class="wrap">
     <div class="eyebrow rv">La squadra</div>
     <h2 class="big rv" style="margin-top:20px">Ognuno fa <span class="grad-t">un mestiere solo, e lo fa bene.</span></h2>
-    <div class="team">
-      <div class="persona rv" data-cammina="davide:11"><div class="foto" style="background-image:url('img/team-davide.jpg')"></div><div class="t"><h3>Davide</h3><p>Segue clienti e progetti. È la persona da chiamare per sapere a che punto siamo.</p></div></div>
-      <div class="persona rv" data-cammina="bryan:9"><div class="foto" style="background-image:url('img/team-bryan.jpg')"></div><div class="t"><h3>Bryan</h3><p>Pensa la strategia e segue social, inserzioni e contenuti con l'AI.</p></div></div>
-      <div class="persona rv" data-cammina="chiara:10"><div class="foto" style="background-image:url('img/team-chiara.jpg')"></div><div class="t"><h3>Chiara</h3><p>Fa la grafica per social e inserzioni.</p></div></div>
-      <div class="persona rv" data-cammina="barbara:11"><div class="foto" style="background-image:url('img/team-barbara.jpg')"></div><div class="t"><h3>Barbara</h3><p>Gestisce i social dei clienti.</p></div></div>
-      <div class="persona rv" data-cammina="fabio:6"><div class="foto" style="background-image:url('img/team-fabio.jpg')"></div><div class="t"><h3>Fabio</h3><p>Gira foto e video, nelle aziende e in studio.</p></div></div>
-    </div>
+    <div class="album rv">{"".join(figurina(i, *x) for i, x in enumerate(SQUADRA))}</div>
   </div>
 </section>'''
 # apertura: il team con l'anello dei servizi (sezione chiara, versione a colori); lo muove js/anello.js
