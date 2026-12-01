@@ -29,7 +29,9 @@
       voto.querySelector('span:last-child').textContent =
         `${(p.rating || 0).toLocaleString('it-IT', {minimumFractionDigits: 1})} · ${p.userRatingCount} recensioni su Google`;
     }
-    const conTesto = (p.reviews || []).filter(r => (r.text || r.originalText || {}).text);
+    // solo le recensioni che dicono qualcosa: almeno 12 parole. Via quelle tipo "Ottimo" (30/11, Davide)
+    const parole = r => ((r.text || r.originalText || {}).text || '').trim().split(/\s+/).filter(Boolean).length;
+    const conTesto = (p.reviews || []).filter(r => parole(r) >= 12);
     if (!conTesto.length) return nascondi();
     // la fascia scorre all'infinito: le schede si ripetono finché riempiono due giri
     let giro = conTesto; while (giro.length < 8) giro = giro.concat(conTesto);

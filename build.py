@@ -529,6 +529,21 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
 @media (max-width:700px){.cta-fine{padding:60px 0!important}}
 .cta-fine .vbox{background:none;padding:0;border-radius:0;overflow:visible}
 .cta-fine .vbox::before{display:none}
+/* chiusura unica: frase in bianco, "Ora tocca a te." a puntini in scuro, bottone a fianco */
+.cta-unica .vbox{display:grid;grid-template-columns:1fr auto;align-items:center;gap:28px 48px}
+.cta-unica h2{margin:0;color:#fff;font-size:clamp(32px,4.4vw,64px);font-weight:800;letter-spacing:-.03em;max-width:18ch;text-wrap:balance}
+.cta-unica h2 .grad-t{background:none!important;-webkit-text-fill-color:#14101B!important;color:#14101B!important}
+.cta-unica .btn{font-size:18px;padding:18px 30px;background:#fff!important;color:#14101B!important;border-color:#fff!important;box-shadow:0 18px 40px -16px rgba(20,16,27,.55)}
+@media (max-width:760px){.cta-unica .vbox{grid-template-columns:1fr}.cta-unica .btn{justify-self:start}}
+/* la pagina finisce sul gradiente: il footer continua la fascia finale, con i dati in bianco (01/12, Davide) */
+section.cta-unica,footer{background:linear-gradient(90deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%)!important}  /* stesso gradiente dritto: fascia e footer combaciano senza riga */
+footer{color:#fff!important;border-top:0!important;padding-top:56px!important}
+section.cta-unica{padding-bottom:48px!important}
+.cta-unica+footer{padding-top:0!important;margin-top:-1px;position:relative}
+.cta-unica+footer .foot{border-top:1px solid rgba(255,255,255,.35);padding-top:44px}
+footer .foot,footer .foot>div{color:#fff!important}
+footer .foot nav a{color:rgba(255,255,255,.88)!important}footer .foot nav a:hover{color:#fff!important}
+footer .foot-legale,footer .foot-legale a,footer .foot-legale button{color:rgba(255,255,255,.78)!important}
 /* "Cosa facciamo": una sola orbita, pillole con icona; in home due colonne con l'elenco dei servizi */
 .universo::after{display:none!important}
 .universo{width:min(100%,640px)}
@@ -784,7 +799,8 @@ TITOLI = r"""
 .ps-alto{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vh,34px);align-items:start}
 .ps-sx h2{font-size:clamp(34px,min(6.1vw,10.5vh),94px);line-height:.98;margin-top:14px}
 .ps-razzo{font-size:.8em;line-height:1;vertical-align:.05em}
-.ps-lead{margin-top:clamp(12px,2vh,22px);font-size:clamp(18px,1.6vw,23px);font-weight:700;line-height:1.3;letter-spacing:-.01em;max-width:900px;color:var(--testo)}
+.ps-lead{margin-top:clamp(12px,2vh,22px);font-size:clamp(17px,1.45vw,21px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--testo)}
+@media (min-width:1000px){.ps-lead{white-space:nowrap}}  /* su una riga sola (30/11, Davide) */
 .ps-tab{display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1px solid var(--linea);padding-bottom:0}
 .ps-tab button{background:none;border:0;padding:0 0 12px;font:500 15px/1.2 "Aileron",sans-serif;color:var(--testo-3);cursor:pointer;position:relative}
 .ps-tab button[aria-selected=true]{color:var(--testo)}
@@ -797,7 +813,7 @@ TITOLI = r"""
 .ps-sotto{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px 28px;max-width:980px}
 .ps-sotto li{border-left:2px solid #E10AE9;padding:2px 0 2px 14px;font-size:15px;line-height:1.4;color:var(--testo-2)}
 .ps-sotto b{display:block;color:var(--testo);font-size:16px;margin-bottom:2px}
-.ps-curva{position:relative;height:clamp(110px,16vh,210px);margin-bottom:34px}
+.ps-curva{position:relative;height:clamp(100px,12vh,170px);margin-bottom:56px}  /* più su: i nomi dei passi non stanno più a filo del fondo (30/11) */
 .ps-fasce{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)}
 .ps-fasce div{position:relative;border-left:1px solid var(--linea);padding:12px 16px;border-radius:18px 18px 0 0;transition:background .5s}
 .ps-fasce div b{font-family:'Bitcount Single','Aileron',sans-serif;font-weight:700;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:15px;color:var(--testo-3);transition:color .4s}
@@ -829,17 +845,19 @@ ARCO_CSS = r"""
 .ar-palco{position:relative;height:40.9cqw}
 .ar-dopo{padding:30px 32px 80px}
 section.ar-sez{padding-top:0!important;padding-bottom:0!important}
-.ar-pre{font-weight:700;font-size:clamp(16px,1.4cqw,19px)}
+.ar-pre{font-weight:400;font-size:clamp(18px,2vw,28px);line-height:1.3;color:var(--testo)}  /* grande come la frase sotto il titolo della home (30/11, Davide) */
 .ar-dopo h2.big{margin-top:14px;max-width:1000px;text-wrap:balance}
 .ar-azioni{display:flex;flex-wrap:wrap;align-items:center;gap:16px 30px;margin-top:34px}
 .ar-azioni .link-tutti{margin-top:0;color:var(--testo);border-bottom:2px solid currentColor;padding-bottom:3px}
 /* ogni card sta sul raggio di un cerchio che ha il centro sotto la sezione */
 .ar-arco{--w:16.5cqw;--R:90cqw;--cy:104.8cqw;--step:11.5deg;list-style:none;position:absolute;inset:0;margin:0;padding:0}
 .ar-c{position:absolute;left:50%;top:var(--cy);width:var(--w);aspect-ratio:4/5;
-  --a:calc((var(--i) - 3)*var(--step));--h:0px;z-index:calc(var(--i) + 1);
+  --a:calc((var(--i) - 3)*var(--step)*var(--apri,1));--h:0px;z-index:calc(var(--i) + 1);
   transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--R)*-1 + var(--h)));
   transition:transform .45s cubic-bezier(.16,1,.3,1)}
 .ar-c:nth-child(4){z-index:20}
+/* il mazzo: all'inizio le card sono una sopra l'altra, scorrendo si aprono a ventaglio (--apri da 0 a 1, js/arco.js) */
+.ar-arco.mazzo .ar-c{transition:transform .12s linear}
 /* 5 card, ben distanziate e tutte dentro lo schermo: la prima e l'ultima delle 7 si nascondono (26/11, Bryan) */
 .ar-c:is(:nth-child(1),:nth-child(7)){display:none}
 .ar-f{display:block;cursor:pointer;position:absolute;inset:0;border-radius:14px;overflow:hidden;background:#d8d0f6;
@@ -854,7 +872,7 @@ section.ar-sez{padding-top:0!important;padding-bottom:0!important}
 .ar-f{transition:box-shadow .3s}
 .ar-f::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;padding:2px;background:linear-gradient(100deg,#9B03FF,#FF0082 50%,#FF7A2F);pointer-events:none;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
-.ar-arco:has(.ar-c:hover) .ar-c:not(:hover),.ar-arco:has(.ar-c.su) .ar-c:not(.su){opacity:.6}
+/* quando una card è in risalto le altre restano piene, senza schiarirsi (30/11, Davide) */
 /* la card sotto il mouse fa solo un passo avanti dove si trova: stessa inclinazione, nessuno spostamento verso il centro (26/11, Bryan) */
 .ar-c:is(:hover,.su){z-index:40!important;transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--R) * -1)) scale(1.2)}
 .ar-c:is(:hover,.su) .ar-f{box-shadow:0 40px 70px -24px rgba(60,20,110,.65),0 12px 24px -10px rgba(60,20,110,.4)}
@@ -872,6 +890,22 @@ section.ar-sez{padding-top:0!important;padding-bottom:0!important}
 @media (prefers-reduced-motion:reduce){.ar-c{transition:none}.ar-f video{display:none}}
 """
 (QUI / "js/arco.js").write_text(r"""// arco di lavori in home: su telefono il primo tocco mette la card in risalto, il secondo apre il link.
+// il mazzo: le card partono una sopra l'altra e si aprono a ventaglio mentre scorri. Movimento ridotto: già aperte.
+(() => {
+  const arco = document.querySelector('#arco .ar-arco'); if (!arco) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  arco.classList.add('mazzo');
+  let att = false;
+  const misura = () => {
+    att = false;
+    const r = arco.getBoundingClientRect(), vh = innerHeight;
+    // chiuso finché le card salgono sullo schermo, aperto del tutto quando la sezione arriva in cima
+    const p = Math.min(1, Math.max(0, (vh * .7 - r.top) / (vh * .6)));
+    arco.style.setProperty('--apri', (1 - Math.pow(1 - p, 3)).toFixed(3));
+  };
+  addEventListener('scroll', () => { if (!att) { att = true; requestAnimationFrame(misura); } }, {passive: true});
+  addEventListener('resize', misura); misura();
+})();
 document.querySelectorAll('#arco .ar-c').forEach((c, _, tutte) => c.querySelector('a').addEventListener('click', e => {
   if (matchMedia('(hover: hover)').matches || c.classList.contains('su')) return;
   e.preventDefault(); tutte.forEach(x => x.classList.toggle('su', x === c));
@@ -1288,7 +1322,7 @@ FONT_UGUALI = r"""
    Il box delle righe è lo stesso per i due font (ascent 92%, descent 24%, gap 0 nei @font-face, compensati per il 104% di Bitcount),
    quindi l'interlinea dipende solo dal line-height del titolo. */
 .grad-t,.h-copy h1 em.grad-t,.pil-tit .bit,:is(h1,h2,h3,p) .grad-t{font-size:1.04em!important;line-height:inherit!important;
-  display:inline!important;vertical-align:baseline!important;padding:0!important;margin:0!important;
+  display:inline!important;vertical-align:baseline!important;padding:0 0 0 .1em!important;margin:0 0 0 -.1em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;
   letter-spacing:-.03em!important;word-spacing:-.39em!important;font-weight:700}
 .eyebrow,.ps-fasce div b{font-size-adjust:cap-height .69}
 .h-copy h1 .riga span,.ph-hero h1 .riga span{padding-bottom:0!important;margin-bottom:0!important}
@@ -1541,6 +1575,17 @@ cards.forEach((c, k) => c.addEventListener('click', e => { const d = Math.round(
 cards.forEach(c => c.addEventListener('dragstart', e => e.preventDefault()));
 addEventListener('resize', draw);
 draw(); stato();
+// scorre da sola verso sinistra ogni 4 secondi; si ferma col mouse sopra, col dito, col tasto o fuori schermo (30/11, Davide)
+if (!reduce) {
+  let sopra = false, vista = false, ferma = 0;
+  rt.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sopra = true; });
+  rt.addEventListener('pointerleave', () => { sopra = false; });
+  rt.addEventListener('focusin', () => { sopra = true; }); rt.addEventListener('focusout', () => { sopra = false; });
+  ['pointerdown', 'keydown'].forEach(t => rt.addEventListener(t, () => { ferma = performance.now(); }));
+  db.forEach(b => b.addEventListener('click', () => { ferma = performance.now(); }));
+  new IntersectionObserver(e => { vista = e[0].isIntersecting; }, {threshold: .4}).observe(rt);
+  setInterval(() => { if (vista && !sopra && !drag && !document.hidden && performance.now() - ferma > 8000) passo(1); }, 4000);
+}
 })();
 """, encoding="utf-8")
 
@@ -1960,8 +2005,6 @@ def nav(attiva):
 
 FOOTER = f'''<footer>
   <div class="wrap">
-    <div class="eyebrow">Su Instagram vedi a cosa lavoriamo. Per tutto il resto, scrivici qui</div>
-    <a href="contatti.html" class="mega mega-frase">Fin qui ti abbiamo raccontato noi. <span class="grad-t">Ora tocca a te.</span></a>
     <div class="foot">
       <div><img src="img/logo-topiko.png" alt="Topiko Lab">Agenzia di comunicazione per PMI</div>
       <nav>{"".join(f'<a href="{h}">{t}</a>' for h, t in VOCI)}<a href="https://www.instagram.com/topikolab/">Instagram</a><a href="https://www.linkedin.com/company/topikolab/">LinkedIn</a><a href="https://www.facebook.com/profile.php?id=61576566621857">Facebook</a></nav>
@@ -1991,7 +2034,7 @@ def con_sfumature(mezzo):
     trovati = [m for m in re.finditer(r'<(section|footer)\b[^>]*>', mezzo) if 'consenso' not in m.group(0)]
     def tono(m):  # c = chiara, g = fascia finale col gradiente, s = scura
         cl = (re.search(r'class="([^"]*)"', m.group(0)) or [0, ''])[1].split()
-        return 'g' if m.group(1) == 'section' and 'cta-fine' in cl else 'c' if m.group(1) == 'section' and 'chiara' in cl else 's'
+        return 'g' if (m.group(1) == 'section' and 'cta-fine' in cl) or m.group(1) == 'footer' else 'c' if m.group(1) == 'section' and 'chiara' in cl else 's'
     def con_classe(tag, cls):
         if re.search(r'class="', tag):
             return re.sub(r'class="([^"]*)"', lambda k: f'class="{k.group(1)} {cls}"', tag, 1)
@@ -2053,8 +2096,10 @@ def pagina(nome, titolo, attiva, corpo, scena=False):
     corpo = re.sub(r"img/([\w-]+)\.jpg", lambda m: f"img/{m.group(1)}.webp" if (QUI / f"img/{m.group(1)}.webp").exists() else m.group(0), corpo)
     corpo = corpo.replace("Ho letto l'informativa privacy", 'Ho letto l\'<a href="privacy.html" target="_blank" style="text-decoration:underline">informativa privacy</a>')
     piede_pag = FOOTER
-    if nome == "contatti.html":  # nei Contatti il modulo è già lì: via l'invito "Fin qui ti abbiamo raccontato noi. Ora tocca a te." in fondo (26/11, Bryan)
-        piede_pag = re.sub(r'\s*<div class="eyebrow">Su Instagram.*?</div>\s*<a href="contatti.html" class="mega[^"]*">.*?</a>', '', FOOTER, count=1, flags=re.S)
+    # una sola chiusura in fondo: via le fasce col gradiente che c'erano, poi la chiusura uguale per tutte (non nei Contatti, dove c'è già il modulo)
+    corpo = re.sub(r'\s*<section class="cta-fine[^"]*">.*?</section>', '', corpo, flags=re.S)
+    if nome != "contatti.html":
+        corpo = corpo + "\n" + CTA_FINE
     html = testa + nav(attiva) + "\n" + con_sfumature(corpo + "\n" + piede_pag) + piede
     html = re.sub(r'((?:href|src)="(?:css|js)/[a-z]+\.(?:css|js))"', r'\1?v=' + VERSIONE + '"', html)
     (QUI / nome).write_text(html, encoding="utf-8")
@@ -2071,11 +2116,13 @@ def ph_hero(eyebrow, riga1, riga2, lead, risalto=True):
 </section>'''
 
 
-CTA_FINE = f'''<section class="cta-fine">
+# una sola chiusura, uguale in fondo a tutte le pagine tranne Contatti (30/11, Davide): fascia col gradiente, frase e bottone.
+# pagina() toglie le altre fasce col gradiente e mette questa prima del footer.
+CTA_FINE = f'''<section class="cta-fine cta-unica">
   <div class="wrap">
     <div class="vbox rv">
-      <div><div class="eyebrow">Il prossimo passo</div><h2>Parlaci della tua azienda.</h2></div>
-      <a class="btn btn-v mag" href="contatti.html">Scrivici {FRECCIA}</a>
+      <h2><span class="cu-a">Fin qui ti abbiamo raccontato noi.</span> <span class="grad-t">Ora tocca a te.</span></h2>
+      <a class="btn btn-v mag" href="contatti.html">Scrivici ora {FRECCIA}</a>
     </div>
   </div>
 </section>'''
@@ -2296,11 +2343,20 @@ _FIN_DATI = _json.dumps({k: {"tit": t, "breve": b, "punti": pp, "come": c, "ico"
     aperta = {li, voce};
     if (scorri) setTimeout(() => voce.scrollIntoView({behavior: 'smooth', block: 'start'}), 60);
   };
+  // col mouse la voce si apre da sola dopo un attimo di sosta, senza bisogno di cliccare (30/11, Davide)
+  if (matchMedia('(hover: hover)').matches) {
+    let t = 0;
+    elenco.addEventListener('mouseover', e => {
+      const v = e.target.closest('.hs-voce'); if (!v || (aperta && aperta.voce === v)) return;
+      clearTimeout(t); t = setTimeout(() => apri(v, false), 280);
+    });
+    elenco.addEventListener('mouseout', e => { const v = e.target.closest('.hs-voce'); if (v && !v.contains(e.relatedTarget)) clearTimeout(t); });
+  }
   document.addEventListener('click', e => {
     const v = e.target.closest('.hs-voce,.m-p'); if (!v || !D[v.dataset.k]) return;
     e.preventDefault();
     const voce = v.classList.contains('hs-voce') ? v : elenco.querySelector('.hs-voce[data-k="' + v.dataset.k + '"]');
-    if (voce) apri(voce, v !== voce);
+    if (voce && !(aperta && aperta.voce === voce && v === voce && matchMedia('(hover: hover)').matches)) apri(voce, v !== voce);
   });
 })();
 """, encoding="utf-8")
@@ -2445,7 +2501,6 @@ home_arco = f"""<section class="ar-sez chiara" id="arco" aria-label="Alcuni nost
   <div class="wrap ar-dopo">
     <p class="ar-pre rv">Siamo un piccolo laboratorio creativo in Emilia.</p>
     <h2 class="big rv">Abbastanza grande per seguire tutto, abbastanza piccolo <span class="grad-t">per conoscerti per nome.</span></h2>
-    <div class="ar-azioni rv"><a class="btn btn-g" href="chi-siamo.html">Scopri che facce abbiamo {FRECCIA}</a><a class="link-tutti" href="contatti.html">Parlaci dei tuoi obiettivi {FRECCIA}</a></div>
   </div>
 </section>"""
 # la fila dei casi (js/ruota.js): la stessa in home sotto "Storie vere" e in I nostri lavori (26/11, Bryan)
@@ -2628,7 +2683,6 @@ team = '''<section class="sezione chiara">
   <div class="wrap">
     <div class="eyebrow rv">La squadra</div>
     <h2 class="big rv" style="margin-top:20px">Ognuno fa <span class="grad-t">un mestiere solo, e lo fa bene.</span></h2>
-    <p class="suggerimento rv">Passa con il mouse sulle foto: abbiamo provato a stare fermi, senza successo.</p>
     <div class="team">
       <div class="persona rv" data-cammina="davide:11"><div class="foto" style="background-image:url('img/team-davide.jpg')"></div><div class="t"><h3>Davide</h3><p>Segue clienti e progetti. È la persona da chiamare per sapere a che punto siamo.</p></div></div>
       <div class="persona rv" data-cammina="bryan:9"><div class="foto" style="background-image:url('img/team-bryan.jpg')"></div><div class="t"><h3>Bryan</h3><p>Pensa la strategia e segue social, inserzioni e contenuti con l'AI.</p></div></div>
