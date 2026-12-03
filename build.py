@@ -836,7 +836,7 @@ TITOLI = r"""
 @media (max-width:760px){.h-copy h1{font-size:clamp(40px,12.4vw,64px)}.h-copy h1 .riga{white-space:normal}.h-copy p{font-size:18px}}
 
 /* ===== Chi siamo: come lavoriamo, passi che si accendono scorrendo (idea della storia di Bliss) ===== */
-.passi-scorri{position:relative;height:calc(100vh + 5 * 55vh)}
+.passi-scorri{position:relative;height:calc(100vh + 6 * 55vh)}
 .ps-pin{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,48px);padding-top:90px;overflow:hidden}
 .ps-pin>.wrap{width:100%}
 .ps-alto{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vh,34px);align-items:start}
@@ -1632,7 +1632,20 @@ if (!reduce) {
 })();
 """, encoding="utf-8")
 
-(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS, encoding="utf-8")
+CALL_CSS = """
+/* call Davide e Chiara 01/12: titoli di sezione tutti grandi uguali, puntini sulla fascia finale */
+.hs-griglia{grid-template-areas:"tit tit" "elenco ruota" "btn ruota"}
+.hs-griglia h2.big{font-size:clamp(40px,6vw,84px)}
+.cta-unica .vbox{grid-template-columns:1fr!important}
+.cta-unica h2{font-size:clamp(40px,6vw,84px)!important;line-height:.98;max-width:20ch}
+.cta-unica .btn{justify-self:start}
+section.cta-unica{position:relative}
+section.cta-unica::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6) 1.7px,transparent 2.1px) 0 0/11px 11px;
+  -webkit-mask:linear-gradient(180deg,#000,#000 25%,transparent 95%);mask:linear-gradient(180deg,#000,#000 25%,transparent 95%)}
+section.cta-unica>.wrap{position:relative}
+@media (max-width:960px){.hs-griglia{grid-template-areas:"tit" "ruota" "elenco" "btn"}}
+"""
+(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS, encoding="utf-8")
 
 # ---------- script ----------
 script_vetro = re.search(r'<svg id="lenti".*?</svg>\n<script>(.*?)</script>', SRC, re.S).group(1)
@@ -2022,7 +2035,7 @@ if (modulo) modulo.addEventListener('submit', async e => {
 
 # ---------- pezzi comuni ----------
 FRECCIA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
-VOCI = [("servizi.html", "Servizi"), ("casi-studio.html", "I nostri lavori"), ("chi-siamo.html", "Chi siamo"), ("blog.html", "Appunti dal lab"), ("analisi.html", "Analisi gratuita")]
+VOCI = [("servizi.html", "Servizi"), ("casi-studio.html", "I nostri lavori"), ("chi-siamo.html", "Chi siamo"), ("blog.html", "Appunti dal Lab"), ("analisi.html", "Analisi gratuita")]
 SOCIAL = [("https://www.instagram.com/topikolab/", "Instagram", '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>'),
           ("https://www.linkedin.com/company/topikolab/", "LinkedIn", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.78-1.7-2.78-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>'),
           ("https://www.facebook.com/profile.php?id=61576566621857", "Facebook", '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.86.24-1.45 1.48-1.45H16.6V4.47A20 20 0 0 0 14.3 4.35c-2.28 0-3.84 1.39-3.84 3.95v2.2H8v3h2.46V21z"/></svg>')]
@@ -2206,7 +2219,7 @@ scena = re.sub(r'\s*<div class="prog">.*?</div>', '', scena, flags=re.S)
 for a, b in [('      <div class="eyebrow h-in">Agenzia di comunicazione per PMI</div>\n', ''),
              ('<span>Il tuo brand,</span>', '<span>Il tuo brand</span>'),
              ('nel <em>topic giusto.</em>', 'nel <em class="grad-t">topic giusto</em>'),
-             ('Seguiamo la comunicazione delle piccole e medie imprese, dai social alle fiere. Parli con una persona sola, che conosce la tua azienda e coordina chi ci lavora.', 'Un referente unico per tutta la comunicazione della tua azienda.'),
+             ('Seguiamo la comunicazione delle piccole e medie imprese, dai social alle fiere. Parli con una persona sola, che conosce la tua azienda e coordina chi ci lavora.', 'Un referente unico per tutta la tua comunicazione.'),
              ('Parliamo del tuo progetto', 'Raccontaci la tua azienda'),
              ('Fai valutare il tuo profilo</a>', 'Analizziamo il tuo sito, gratis</a>')]:
     assert a in scena, a
@@ -2514,7 +2527,7 @@ home_squadra = f"""<section class="sezione" style="padding-top:0">
 home_analisi = f"""<section class="cta-fine">
   <div class="wrap">
     <div class="vbox rv">
-      <div><div class="eyebrow">Analisi gratuita</div><h2>Ad oggi, come parla la tua azienda online?</h2><p>Il tempo di un caffè per compilare. Il report lo inviamo noi dal laboratorio.</p></div>
+      <div><div class="eyebrow">Analisi gratuita</div><h2>Ad oggi, come parla la tua azienda online?</h2><p>Il tempo di un caffè per compilare. Il report lo inviamo noi dal Lab.</p></div>
       <a class="btn btn-v mag" href="analisi.html">Per l'analisi gratuita di qua {FRECCIA}</a>
     </div>
   </div>
@@ -2536,7 +2549,7 @@ def carta_arco(i, f, alt, et, video):
 home_arco = f"""<section class="ar-sez chiara" id="arco" aria-label="Alcuni nostri lavori">
   <div class="ar-palco"><ul class="ar-arco">{"".join(carta_arco(i, *x) for i, x in enumerate(ARCO))}</ul></div>
   <div class="wrap ar-dopo">
-    <p class="ar-pre rv">Siamo un piccolo laboratorio creativo in Emilia.</p>
+    <p class="ar-pre rv">Siamo un piccolo Lab creativo in Emilia.</p>
     <h2 class="big rv">Abbastanza grande per seguire tutto, abbastanza piccolo <span class="grad-t">per conoscerti per nome.</span></h2>
   </div>
 </section>"""
@@ -2563,7 +2576,7 @@ home_servizi_c = home_servizi  # scura: in home l'unico blocco chiaro è l'arco
 rec_s = rec.replace('<section class="rec chiara">', '<section class="rec">', 1).replace('Cosa dicono <span class="grad-t">i clienti</span>', 'La nostra <span class="grad-t">pagella</span>', 1)
 home_analisi_c = home_analisi
 pagina("index.html", "Topiko Lab", "index.html",
-       "\n".join([scena, clienti, home_arco, home_casi_s, home_servizi_c, rec_s, home_analisi_c]), scena=True)  # clienti sotto l'apertura: provata sopra "Storie vere" il 26/11, Bryan l'ha rimessa qui
+       "\n".join([scena, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_analisi_c]), scena=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
 
 # come lavoriamo: passi della pagina Servizi, con la curva che si accende scorrendo (js/passi.js)
 # testi presi parola per parola dal Figma (26/11): titolo, descrizione e, dove c'è, i sotto-passi
@@ -2571,8 +2584,8 @@ PASSI = [("Ti ascoltiamo", "Ci racconti la tua azienda e cosa vuoi ottenere. A c
          ("Ci chiudiamo in Lab.", "Fabbrichiamo tante idee per proporti le migliori, unendo sistemi intelligenti e pensiero creativo.",
           [("Analisi e strategia", ""), ("Brand Book", "Un documento per definire linee guida e dare una immagine coordinata una voce chiara serve."), ("Contenuti", "Shooting, video, tutto ciò che serve.")]),
          ("Produciamo", "Prepariamo contenuti, campagne e materiali. Creiamo un ecosistema flessibile e funzionale a servizio degli obbiettivi aziendali.", []),
-         ("Pubblicazione", "Ogni brand ha una storia da raccontare, la faremo sapere a tutti.",
-          [("Ottimizzazione", "Osserviamo risultati e comportamenti, interveniamo su strumenti e messaggi, adeguiamo le strategie.")]),
+         ("Pubblicazione", "Ogni brand ha una storia da raccontare, la faremo sapere a tutti.", []),
+         ("Ottimizzazione", "Osserviamo risultati e comportamenti, interveniamo su strumenti e messaggi, adeguiamo le strategie.", []),
          ("Continuo confronto", "La continuità del confronto ci permette di accompagnare la crescita del brand.", [])]
 def _sotto(ss):
     return f'<ul class="ps-sotto">{"".join(f"<li><b>{t}</b>{f'<span>{d}</span>' if d else ''}</li>" for t, d in ss)}</ul>' if ss else ""
@@ -2745,7 +2758,7 @@ TA_DX = '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 chi_corpo = f"""<section class="chiara ta-anello">
   <div class="ta-testo">
     <div class="eyebrow h-in">Chi siamo</div>
-    <h1 class="h-in"><span>Un laboratorio</span><span><span class="grad-t">che ti conosce per nome</span></span></h1>
+    <h1 class="h-in"><span>Un Lab</span><span><span class="grad-t">che ti conosce per nome</span></span></h1>
     <p class="lead h-in">Siamo giovani, sul pezzo e amiamo questo lavoro. Abbiamo un debole per le aziende del nostro territorio: le raccontiamo come se fossero nostre. Ti parliamo chiaro, con i numeri davanti.</p>
   </div>
   <div class="ta-ancora">
@@ -2817,7 +2830,7 @@ segn = '<span class="segnaposto">'
 schede = []
 for i, cat in enumerate(["Social", "Inserzioni", "Sito e SEO", "AI", "Social", "Casi studio", "Inserzioni"]):
     schede.append(f"""<a class="post rv{' primo' if i == 0 else ''}" href="articolo.html"><div class="ph">{cat}</div><div class="t"><small>{cat} · {segn}data</span></small><h3>{segn}Titolo dell'articolo</span></h3><p>{segn}Due righe di anteprima dell'articolo.</span></p></div></a>""")
-blog_corpo = ph_hero("Blog", "Appunti", "dal laboratorio", "Quello che impariamo lavorando con i clienti, su social, inserzioni, siti e AI.")
+blog_corpo = ph_hero("Blog", "Appunti", "dal Lab", "Quello che impariamo lavorando con i clienti, su social, inserzioni, siti e AI.")
 blog_corpo += f"""
 <section class="chiara">
   <div class="wrap">
