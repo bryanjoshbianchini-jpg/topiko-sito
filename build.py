@@ -1736,7 +1736,9 @@ ADESIVI_CSS = r"""
 .valuta .vbox{background:none;padding:0;overflow:visible}
 .valuta .vbox::before{display:none}
 body>section#valuta{padding-bottom:0!important}
-#valuta + .sfuma + section{padding-top:48px!important}
+body>section#valuta+section.come-f{padding-top:72px!important}
+@media (max-width:760px){body>section#valuta+section.come-f{padding-top:56px!important}}
+body>section.come-f .passi-g{margin-top:32px}
 .ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .ad.foto .retro{-webkit-mask:var(--m);mask:var(--m)}
 """
@@ -1765,8 +1767,9 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     {pag: 'index', img: 'occhi', w: 286, h: 272, a: '#faq .faq-t h2', in: '#faq .faq-t', fx: .55, fy: 0, dy: -.55, px: 130, pxM: 0, r: -6},
     // chi siamo: la mascotte accanto al titolo centrato
     {pag: 'chi-siamo', t: 'Un Lab', img: 'mascotte', w: 256, h: 267, dove: 'fine', px: 150, pxM: 86, r: -6},
+  {pag: 'index', t: 'La nostra pagella', img: 'fiore', w: 296, h: 296, dove: 'fine', px: 120, pxM: 72, r: -6},
+  {pag: 'chi-siamo', t: 'La nostra pagella', img: 'fiore', w: 296, h: 296, dove: 'fine', px: 120, pxM: 72, r: -6},
     // casi studio: sulla card al centro della ruota (Gapor e le richieste dalle inserzioni)
-    {pag: 'casi-studio', img: 'inserzioni', w: 283, h: 299, a: '.rt-stage .rc', centro: true, fx: 1, fy: 0, dx: -.1, dy: .05, dxM: -.42, dyM: .1, px: 150, pxM: 88, r: 10},
     // contatti: sulla card della mail; sul telefono accanto al titolo
     {pag: 'contatti', img: 'newsletter', w: 239, h: 282, a: '.recapiti > div', txt: 'Email', fx: 1, fy: 0, dx: -.15, dy: .1, px: 115, pxM: 0, r: -8},
     {pag: 'contatti', t: 'Prendiamoci', img: 'newsletter', w: 239, h: 282, dove: 'fine', px: 0, pxM: 82, r: -6},
@@ -2539,7 +2542,7 @@ def pagina(nome, titolo, attiva, corpo, scena=False, sobria=False):
     if nome != "contatti.html":
         corpo = corpo + "\n" + CTA_FINE
     resto = corpo + "\n" + piede_pag
-    html = testa + nav(attiva) + "\n" + (resto if sobria else con_sfumature(resto)) + piede  # sobria (solo home, 04/12): passaggi scuro/chiaro netti, senza fasce sfumate
+    html = testa + nav(attiva) + "\n" + resto + piede  # passaggi scuro/chiaro netti in tutte le pagine, senza fasce sfumate (04/12, Bryan)
     html = re.sub(r'((?:href|src)="(?:css|js)/[a-z]+\.(?:css|js))"', r'\1?v=' + VERSIONE + '"', html)
     (QUI / nome).write_text(html, encoding="utf-8")
 
@@ -2985,15 +2988,13 @@ rec_s = rec.replace('<section class="rec chiara">', '<section class="rec">', 1).
 home_analisi_c = home_analisi
 # "Ci chiedono spesso" (04/12, Bryan): ispirata a Zeta3, domande scelte da Bryan, risposte vere con un po' di ironia.
 # Testi scritti da copywriter e passati da chiaro.py e revisori; la prima risposta resta aperta. Stessi testi nel FAQPage per Google.
-FAQ = [  # 04/12: domande scelte da Bryan, risposte passate da copywriter, revisori e chiaro.py; ⚠️ prezzo, referente, faccia e distanza da confermare con Davide
-    ('Quanto costa?', 'La gestione dei social parte da 900 € al mese. Per sito, video e cataloghi facciamo un preventivo dopo averti ascoltato. Chi ti risponde solo “dipende” non ti ha detto il prezzo. Da noi arriva sempre un numero.'),
-    ('Quanto ci vuole per vedere i risultati?', 'I risultati delle inserzioni si vedono presto: per Gapor sono arrivate 123 richieste di preventivo tra giugno e luglio. La fiducia sui social si costruisce nel tempo. Chi promette miracoli in due settimane ti sta raccontando una favola. Sulle inserzioni ogni mese ti diciamo cosa è cambiato e perché.'),
-    ('Chi mi segue dopo la firma?', 'Ti segue Davide, la persona da chiamare per sapere a che punto siamo. Parli solo con Davide e il resto della squadra lavora dietro le quinte. Ogni mese ricevi il piano dei contenuti per i social.'),
+FAQ = [  # 04/12 sera: Bryan toglie prezzo e "fare da soli", cambia risultati, squadra, faccia, servizi ed Emilia; versione B scelta tra 3 (esperto-siti, copywriter, due revisori, 2 giri)
+    ('Quanto ci vuole per vedere i risultati?', 'Ci vuole il tempo che serve a farli durare, non una data scelta per chiudere il contratto. Una comunicazione che rende si costruisce un pezzo alla volta, come hai fatto con la tua azienda, e chi ti dà una scadenza prima di conoscerti sta tirando a indovinare.'),
+    ('Chi mi segue dopo la firma?', 'Ti segue la squadra intera, non un commerciale che sparisce dopo il contratto. Ogni servizio che hai scelto finisce a chi lo fa tutti i giorni.'),
     ('Cosa devo darvi io?', 'All&#39;inizio ci serve un po&#39; del tuo tempo per conoscere l&#39;azienda. Poi ti chiediamo logo, foto dei prodotti e brand book, cioè le regole del tuo marchio. Se non hai il brand book, partiamo da logo e colori. Ogni mese approvi il piano dei contenuti, al resto pensiamo noi.'),
-    ('Non posso farlo da solo?', 'Il difficile è tenere insieme quattro mestieri: social, sito, foto e inserzioni. Quando ogni mestiere ha una persona diversa, il marchio diventa confuso. Il sito dice una cosa e i social ne dicono un&#39;altra. Noi teniamo insieme il marchio dall&#39;inizio alla fine.'),
-    ('Devo metterci la faccia?', 'Non sempre. Dove la tua faccia dà fiducia ha senso metterla. Altrove bastano prodotti, reparti e lavorazioni. Prima di girare prepariamo insieme la scaletta: i timidi sono ben accetti.'),
-    ('Fate anche sito, foto e video?', 'Sì, facciamo noi sito, foto e video. Francesco fa i siti, Fabio foto e video, Samuele i video e Chiara la grafica. Giriamo le riprese nella tua azienda. Non devi cercare un fotografo, un videomaker e un programmatore e poi metterli d&#39;accordo.'),
-    ('Lavorate solo in Emilia?', 'Di persona sì: lavoriamo nelle province di Reggio Emilia, Parma e Modena. Per sito, strategia e grafica lavoriamo anche a distanza.')]
+    ('Devo metterci la faccia?', 'Non sempre. Ci sono aziende dove il titolare è il marchio, e lì la sua faccia porta fiducia. In altre il protagonista è il prodotto. Decidiamo guardando cosa vendi tu, non cosa va di moda sui social.'),
+    ('Fate anche sito, foto e video?', 'Sì, tutti e tre sono lavoro nostro, come social, grafica e inserzioni. Averli nelle stesse mani ti evita il classico sito elegante accanto a un Instagram che sembra di un&#39;altra azienda. Una comunicazione è forte quando, ovunque la incontri, racconta la stessa azienda.'),
+    ('Lavorate solo in Emilia?', 'Oggi lavoriamo soprattutto in Emilia. Se la tua azienda sta da un&#39;altra parte d&#39;Italia, non è un motivo per non sentirci.')]
 import html as _html
 _faq_ld = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": d, "acceptedAnswer": {"@type": "Answer", "text": _html.unescape(r)}} for d, r in FAQ]}, ensure_ascii=False).replace("</", "<\\/")
@@ -3215,7 +3216,7 @@ analisi_corpo = ph_hero("Analisi gratuita", "Che voto prende", "la tua comunicaz
 valuta_analisi = re.sub(r'\s*<div class="eyebrow">Analisi gratuita</div>\s*<h2>.*?</h2>\s*<p>.*?</p>', '', valuta, count=1, flags=re.S)
 analisi_corpo += f'''
 {valuta_analisi.replace('class="valuta" id="valuta"', 'class="valuta" id="valuta" style="padding-top:0"')}
-<section class="sezione chiara">
+<section class="sezione come-f">
   <div class="wrap">
     <div class="eyebrow rv">Come funziona</div>
     <div class="passi-g">
