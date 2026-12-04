@@ -1756,7 +1756,7 @@ body>section#valuta.valuta-an{padding-bottom:110px!important}
 /* spunte del modulo: il testo va a capo sotto se stesso, non spezzato in colonne */
 .ck{display:block!important;position:relative;padding-left:26px}
 .ck input{position:absolute;left:0;top:0}
-@media (max-width:460px){body .ph-lungo h1 .grad-t{font-size:.8em}}
+@media (max-width:460px){body .ph-lungo h1 .grad-t{font-size:.8em!important}}
 body>section.come-f .passi-g{margin-top:32px}
 .ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .ad.foto .retro{-webkit-mask:var(--m);mask:var(--m)}
