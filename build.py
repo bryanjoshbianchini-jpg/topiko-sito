@@ -3008,21 +3008,22 @@ home_servizi_c = home_servizi  # scura: in home l'unico blocco chiaro è l'arco
 rec_s = rec.replace('<section class="rec chiara">', '<section class="rec">', 1).replace('Cosa dicono <span class="grad-t">i clienti</span>', 'La nostra <span class="grad-t">pagella</span>', 1)
 home_analisi_c = home_analisi
 # "Ci chiedono spesso" (04/12, Bryan): ispirata a Zeta3, domande scelte da Bryan, risposte vere con un po' di ironia.
-# Testi scritti da copywriter e passati da chiaro.py e revisori; la prima risposta resta aperta. Stessi testi nel FAQPage per Google.
-FAQ = [  # 04/12 sera: concetti di Bryan (via prezzo e "fare da soli"); testi rifatti nella voce del resto del sito dopo la bocciatura del primo giro (troppo costruito)
-    ('Quanto ci vuole per vedere i risultati?', 'Ci vuole meno tempo di quello che ti è servito per costruire la tua azienda, ma la stessa cura: prima si impostano bene le basi, poi si lavora per risultati duraturi.'),
-    ('Chi mi segue dopo la firma?', 'Ti segue tutto il team. Per ogni servizio che scegli c&#39;è uno specialista di quel settore.'),
-    ('Cosa devo darvi io?', 'All&#39;inizio ci serve un po&#39; del tuo tempo per conoscere l&#39;azienda. Poi ti chiediamo logo, foto dei prodotti e brand book, cioè le regole del tuo marchio. Se non hai il brand book, partiamo da logo e colori. Ogni mese approvi il piano dei contenuti, al resto pensiamo noi.'),
+# Testi scritti da copywriter e passati da chiaro.py e revisori; la prima risposta resta aperta; name comune = una sola tendina aperta alla volta (Bryan 04/12). Stessi testi nel FAQPage per Google.
+FAQ = [  # 04/12 sera: concetti e correzioni di Bryan; testi nella voce del resto del sito, scelti tra 3 versioni dopo revisore-lingua e revisore-cliente
+    ('Quanto ci vuole per vedere i risultati?', 'Lo sai meglio di noi: quando un&#39;azienda nasce, i clienti non arrivano il giorno dopo. Prima deve farsi conoscere, poi convincere. Online è uguale, solo che la vetrina sono i tuoi social e il tuo sito. È un lavoro di mesi, ma non parti da zero: la storia della tua azienda c&#39;è già, e si comincia da lì.'),
+    ('Chi mi segue dopo la firma?', 'Davide. Lo chiami per sapere come procedono i lavori, o quando lanci un prodotto o un servizio nuovo e ti serve una mano a raccontarlo. Con lui lavora tutto il team, ognuno sul servizio che conosce meglio. Tu in rubrica salvi un nome solo.'),
+    ('Cosa devo darvi io?', 'All&#39;inizio un po&#39; del tuo tempo: ci racconti l&#39;azienda, chi sono i tuoi clienti e dove vuoi arrivare. Poi scegli un referente in azienda, tu o qualcuno del tuo team: è la persona con cui ci sentiamo per tutto. Più le informazioni girano bene tra noi, più quello che facciamo ti somiglia e lavora per i tuoi obiettivi.'),
     ('Devo metterci la faccia?', 'Non sempre. Se i clienti al telefono chiedono di te, probabilmente sì. Se chiedono del prodotto, la storia la fa il prodotto. Lo decidiamo insieme, guardando cosa vendi e a chi.'),
     ('Fate anche sito, foto e video?', 'Sì, li facciamo noi, come social, grafica e inserzioni. Così non devi mettere d&#39;accordo più fornitori e la tua comunicazione rimane coerente e riconoscibile ovunque.'),
-    ('Lavorate solo in Emilia?', 'Soprattutto in Emilia, dove giochiamo in casa. Ma non escludiamo aziende di altre regioni: se la tua è fuori, scrivici.')]
+    ('Lavorate solo in Emilia?', 'Soprattutto in Emilia, dove giochiamo in casa. Ma non escludiamo aziende di altre regioni: se la tua è fuori, scrivici.'),
+    ("C’è qualcuno con cui non lavorate?", 'Chi vuole diventare virale entro venerdì. Chi ci chiama «i ragazzi dei social» e poi ci chiede di sistemargli la stampante. Chi preferisce tanti follower finti a pochi clienti veri. Per tutti gli altri, la moka è già sul fuoco.')]  # sul modello di "Chi sono i vostri nemici" di Zeta3 (Bryan 04/12)
 import html as _html
 _faq_ld = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": d, "acceptedAnswer": {"@type": "Answer", "text": _html.unescape(r)}} for d, r in FAQ]}, ensure_ascii=False).replace("</", "<\\/")
 home_faq = f"""<section class="sezione chiara faq" id="faq" aria-label="Ci chiedono spesso">
   <div class="wrap faq-g">
     <div class="faq-t"><div class="eyebrow rv">FAQ</div><h2 class="big rv" style="margin-top:20px">Ci chiedono <span class="grad-t">spesso</span></h2></div>
-    <div class="faq-l rv">{"".join(f'<details class="faq-v"{" open" if i == 0 else ""}><summary><span>{d}</span><i aria-hidden="true"></i></summary><p>{r}</p></details>' for i, (d, r) in enumerate(FAQ))}</div>
+    <div class="faq-l rv">{"".join(f'<details class="faq-v" name="faq-home"{" open" if i == 0 else ""}><summary><span>{d}</span><i aria-hidden="true"></i></summary><p>{r}</p></details>' for i, (d, r) in enumerate(FAQ))}</div>
   </div>
   <script type="application/ld+json">{_faq_ld}</script>
 </section>"""
