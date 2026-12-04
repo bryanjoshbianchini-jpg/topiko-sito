@@ -772,8 +772,22 @@ form input::placeholder,form textarea::placeholder{color:var(--testo-3);opacity:
 @media (max-width:1100px){.casi-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.casi-grid{gap:12px;margin-top:36px}.casi-grid .lavoro{aspect-ratio:auto;height:400px}.casi-grid .l-t{left:12px;right:12px;bottom:12px}.casi-grid .l-num strong,.casi-grid .l-num strong.parola,.casi-grid .l-num strong[data-pre]{font-size:clamp(30px,10vw,42px)}.casi-grid .l-det h3{font-size:14px}.casi-grid .l-det span,.casi-grid .l-det em{font-size:11px}.casi-grid .l-num small{font-size:12px}}
 section.chiara:not(.ta-anello):not(.casi-sez):not(.rec):not(.servizi-sez):not(.cta-fine){padding-top:96px;padding-bottom:96px}
-/* barra in alto: resta il vetro scuro anche sopra il chiaro */
-.nav{background:rgba(14,10,20,.86)!important}
+/* barra in alto in vetro come quello di Apple (04/12, Bryan): quasi trasparente, poca sfocatura, riflessi sui bordi.
+   Sopra le sezioni chiare diventa vetro chiaro con scritte e logo scuri (js: classe su-chiaro) */
+.nav{background:rgba(16,12,22,.36)!important;border:1px solid rgba(255,255,255,.2)!important;
+  -webkit-backdrop-filter:blur(10px) saturate(190%) brightness(1.05)!important;backdrop-filter:blur(10px) saturate(190%) brightness(1.05)!important;
+  box-shadow:inset 1.5px 1.5px 0 -.5px rgba(255,255,255,.6),inset -1px -1px 0 -.5px rgba(255,255,255,.28),inset 0 0 20px rgba(255,255,255,.07),0 14px 34px -16px rgba(0,0,0,.55)!important;
+  transition:background .35s,border-color .35s,box-shadow .35s}
+.nav ul a,.nav .social a,.nav ul{transition:color .35s}
+.nav.su-chiaro{background:rgba(255,255,255,.42)!important;border-color:rgba(255,255,255,.75)!important;
+  box-shadow:inset 1.5px 1.5px 0 -.5px #fff,inset -1px -1px 0 -.5px rgba(255,255,255,.85),inset 0 0 20px rgba(255,255,255,.35),0 14px 34px -18px rgba(27,20,36,.35)!important}
+.nav.su-chiaro>a>img{content:url(../img/logo-topiko-scuro.png)}
+.nav.su-chiaro ul,.nav.su-chiaro .social a{color:#4a4055}
+.nav.su-chiaro ul a:hover,.nav.su-chiaro ul a.on,.nav.su-chiaro .social a:hover{color:#14101B}
+.nav.su-chiaro .social a:hover{background:rgba(20,16,27,.08)}
+.nav.su-chiaro .menu{border-color:rgba(20,16,27,.25)!important;background:transparent!important}
+.nav.su-chiaro .menu span{background:#14101B!important}
+.nav.su-chiaro.aperto ul,.nav.su-chiaro.aperto ul a{color:#E8E2F0}
 @media (max-width:960px){
   .casi-sez{padding-top:64px;padding-bottom:10px}
   section.chiara:not(.ta-anello):not(.casi-sez):not(.rec):not(.servizi-sez):not(.cta-fine){padding-top:64px;padding-bottom:64px}
@@ -2437,6 +2451,17 @@ if (mb) {
 
 // le fasce che scorrono da sole si fermano quando non sono sullo schermo
 document.querySelectorAll('.track, .rec-track').forEach(t => new IntersectionObserver(es => t.classList.toggle('fermo', !es[0].isIntersecting)).observe(t.parentElement));
+// barra in alto: sopra le sezioni chiare il vetro diventa chiaro e le scritte scure
+(() => {
+  const n = document.querySelector('.nav'); if (!n) return; let t = 0;
+  const guarda = () => {
+    t = 0; const r = n.getBoundingClientRect(), y = r.top + r.height / 2; let ch = false;
+    for (const s of document.querySelectorAll('body>section')) { const b = s.getBoundingClientRect(); if (b.top <= y && b.bottom >= y) { ch = s.classList.contains('chiara'); break; } }
+    n.classList.toggle('su-chiaro', ch);
+  };
+  addEventListener('scroll', () => { if (!t) t = requestAnimationFrame(guarda); }, {passive: true});
+  addEventListener('resize', guarda); guarda();
+})();
 
 // "Cosa facciamo": passando su un servizio dell'elenco si accende la sua pillola nella ruota, e viceversa
 document.querySelectorAll('.home-servizi').forEach(sez => {  // vale anche per il mondo dei Servizi
