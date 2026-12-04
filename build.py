@@ -842,7 +842,6 @@ TITOLI = r"""
 .ps-pin>.wrap{width:100%}
 .ps-alto{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vh,34px);align-items:start}
 .ps-sx h2{font-size:clamp(34px,min(6.1vw,10.5vh),94px);line-height:.98;margin-top:14px}
-.ps-razzo{font-size:.8em;line-height:1;vertical-align:.05em}
 .ps-lead{margin-top:clamp(12px,2vh,22px);font-size:clamp(17px,1.45vw,21px);font-weight:700;line-height:1.3;letter-spacing:-.01em;color:var(--testo)}
 @media (min-width:1000px){.ps-lead{white-space:nowrap}}  /* su una riga sola (30/11, Davide) */
 .ps-tab{display:flex;flex-wrap:wrap;gap:6px 26px;border-bottom:1px solid var(--linea);padding-bottom:0}
@@ -2983,7 +2982,7 @@ def _sotto(ss):
 come_lavoriamo = f"""<section class="passi-scorri" id="come-lavoriamo">
   <div class="ps-pin">
     <div class="wrap ps-alto">
-      <div class="ps-sx"><div class="eyebrow">Come lavoriamo</div><h2>Ogni progetto è l'inizio di un percorso.<br><span class="grad-t">ti portiamo dove vuoi arrivare.</span> <span class="ps-razzo" aria-hidden="true">🚀</span></h2></div>
+      <div class="ps-sx"><div class="eyebrow">Come lavoriamo</div><h2>Ogni progetto è l'inizio di un percorso.<br><span class="grad-t">ti portiamo dove vuoi arrivare.</span></h2></div>
       <div class="ps-dx">
         <div class="ps-tab" role="tablist" aria-label="Passi">{"".join(f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}">{t}</button>' for i, (t, *_r) in enumerate(PASSI))}</div>
         <div class="ps-testi">{"".join(f'<article{" class=on" if i == 0 else ""}><h3>{t}</h3><p>{d}</p>{_sotto(ss)}</article>' for i, (t, d, ss) in enumerate(PASSI))}</div>
