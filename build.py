@@ -1674,8 +1674,11 @@ body.sobria .rt-dots button[aria-current=true],body.sobria .m-p.acceso{backgroun
 /* fascia con la frase che scorre, sopra le card dell'arco (come la fascia dei loghi e le frasi di Zeta3) */
 body.sobria .frase-scorre{border-top:0;overflow:hidden}
 body.sobria .fs-in{border-bottom:1px solid rgba(27,20,36,.28);padding:clamp(26px,3.4vw,48px) 0 clamp(20px,2.6vw,36px)}
-body.sobria .frase-scorre .track{gap:clamp(36px,5vw,80px);align-items:center;animation-duration:80s}
-body.sobria .frase-scorre .fs-t{flex:none;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:#1B1424;padding-bottom:.04em}
+body.sobria .frase-scorre .track{gap:clamp(36px,5vw,80px);align-items:center;animation-duration:42s}  /* più veloce (04/12, Bryan): era 80s */
+body.sobria .frase-scorre .fs-t{flex:none;font-family:'Aileron',sans-serif;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:1.05;letter-spacing:-.035em;text-transform:none;white-space:nowrap;color:#1B1424;padding-bottom:.06em}  /* come i titoli del sito: Aileron, minuscolo con l'iniziale maiuscola (04/12, Bryan: in maiuscolo non sembrava Topiko) */
+/* apertura più corta (04/12, Bryan): da 220vh a 150vh, così dalla scomparsa del titolo alla frase si scorre poco */
+body.sobria .scena{height:150vh}
+@media (max-width:960px){body.sobria .scena{height:130vh}}
 body.sobria .frase-scorre .fs-s{flex:none;width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px);color:#FF0082}
 body.sobria .frase-scorre:hover .track{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){body.sobria .frase-scorre .track{animation:none}}
@@ -2584,7 +2587,7 @@ def carta_arco(i, f, alt, et, video):
     return (f'<li class="ar-c" style="--i:{i}"><a class="ar-f" href="casi-studio.html#portfolio"><img src="img/arco/{f}.jpg" alt="{alt}" width="600" height="750" decoding="async"{lazy}>'
             f'{v}<span class="ar-l">{et}</span></a></li>')
 # fascia con la frase che scorre, sopra l'arco (04/12, Bryan): frase scelta dopo copywriter e revisori
-FRASE_SCORRE = "Esperimenti riusciti"
+FRASE_SCORRE = "Ecco cosa sappiamo fare"  # scelta di Bryan 04/12 (era "Esperimenti riusciti": sembrava che mostrassimo solo i lavori riusciti)
 _STELLA = '<svg class="fs-s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 11.1 12 12-7.2.9-11.1 5.4-12 12-.9-6.6-4.8-11.1-12-12C7.2 11.1 11.1 6.6 12 0z"/></svg>'
 _fs_pezzi = "".join((f'<span class="fs-t">{FRASE_SCORRE}</span>' if g == 0 else f'<span class="fs-t" aria-hidden="true">{FRASE_SCORRE}</span>') + _STELLA for g in range(4))  # 4 copie: scorre di metà e riparte senza salti, come i loghi
 home_frase = f"""<section class="ar-sez chiara frase-scorre" aria-label="{FRASE_SCORRE}">
