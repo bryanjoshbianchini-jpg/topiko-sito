@@ -3479,7 +3479,7 @@ PASSI_ANALISI = """<div class="come-f">
           <div class="eyebrow">Come funziona</div>
           <ol class="passi-l">
             <li><b>01</b><div><h3>Mandi il sito</h3><p>Scrivi il nome dell'azienda, l'indirizzo del sito e una mail per la risposta.</p></div></li>
-            <li><b>02</b><div><h3>Lo guardiamo</h3><p>Dal sito troviamo i tuoi social. Se c'è Instagram, controlliamo Instagram e il sito. Se Instagram manca o non si può leggere, l'analisi la fa il team a mano.</p></div></li>
+            <li><b>02</b><div><h3>Lo guardiamo</h3><p>Il nostro team guarda il tuo sito e i profili social della tua azienda.</p></div></li>
             <li><b>03</b><div><h3>Ricevi il voto</h3><p>Un punteggio su 100 e le prime cose da sistemare.</p></div></li>
             <li><b>04</b><div><h3>Se vuoi, ne parliamo</h3><p>Una call per capire da dove partire.</p></div></li>
           </ol>
