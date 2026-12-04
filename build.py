@@ -3563,6 +3563,7 @@ pagina("articolo.html", "Articolo · Topiko Lab", "blog.html", articolo_corpo)
 
 # Privacy e cookie policy. Testo da far controllare a chi segue la parte legale prima di andare online.
 AGGIORNATO = "6 novembre 2026"
+AGGIORNATO_PRIVACY = "4 dicembre 2026"  # moduli: analisi fatta a mano, mail con Brevo
 privacy_corpo = ph_hero("Privacy", "Privacy", "policy", "Quali dati raccogliamo, perché li usiamo e come puoi controllarli.", risalto=False)
 privacy_corpo += f"""
 <section class="chiara"><div class="wrap"><article class="articolo">
@@ -3576,7 +3577,7 @@ privacy_corpo += f"""
 <ul class="legale">
 <li><b>Modulo Contatti:</b> nome, azienda e recapiti, più il testo del tuo messaggio.</li>
 <li><b>Analisi gratuita:</b> nome dell'azienda, indirizzo del sito ed email.</li>
-<li><b>Dati letti dal sito e dai social:</b> dal sito leggiamo solo la pagina che indichi: i link ai social, il titolo e la descrizione. Controlliamo anche se ha https e se è pensato per il telefono. Di un profilo Instagram aziendale pubblico leggiamo nome, bio e sito. Del profilo leggiamo anche follower, numero di post e foto. Degli ultimi 15 post leggiamo data, tipo di post, like e commenti. I dati di Instagram arrivano da Meta, con i suoi strumenti ufficiali.</li>
+<li><b>Dati che guardiamo per l'analisi:</b> il sito che indichi e i profili social pubblici della tua azienda. Li guarda il nostro team.</li>
 <li><b>Dati di navigazione:</b> il server registra indirizzo IP, browser, sistema operativo e pagine richieste.</li>
 <li><b>Cookie:</b> i dettagli sono nella <a href="cookie.html">cookie policy</a>.</li>
 </ul>
@@ -3585,23 +3586,23 @@ privacy_corpo += f"""
 <div class="tabella-scorre"><table class="tabella-legale">
 <tr><th>Scopo</th><th>Base giuridica</th><th>Per quanto tempo</th></tr>
 <tr><td>Rispondere al tuo messaggio</td><td>Tua richiesta, prima di un eventuale contratto, art. 6.1.b</td><td>5 anni, salvo richiesta di cancellazione</td></tr>
-<tr><td>Inviarti l'analisi del profilo che hai richiesto</td><td>Tua richiesta, prima di un eventuale contratto, art. 6.1.b</td><td>5 anni, salvo richiesta di cancellazione</td></tr>
+<tr><td>Inviarti l'analisi che hai richiesto</td><td>Tua richiesta, prima di un eventuale contratto, art. 6.1.b</td><td>5 anni, salvo richiesta di cancellazione</td></tr>
 <tr><td>Inviarti comunicazioni commerciali, se lo accetti nel modulo dell'Analisi gratuita</td><td>Consenso, art. 6.1.a</td><td>Fino alla revoca del consenso</td></tr>
 <tr><td>Statistiche e pubblicità con i cookie</td><td>Consenso, art. 6.1.a</td><td>Vedi la cookie policy</td></tr>
 <tr><td>Proteggere il sito da abusi</td><td>Legittimo interesse, art. 6.1.f</td><td>24 mesi per i log tecnici</td></tr>
 <tr><td>Rispettare obblighi di legge</td><td>Obbligo legale, art. 6.1.c</td><td>Il tempo previsto dalla legge</td></tr>
 </table></div>
 <p>Senza i dati dei moduli non possiamo risponderti. Il consenso commerciale è facoltativo.</p>
-<p>L'analisi gratuita dà un voto su 100. Il voto è un calcolo automatico sui dati pubblici del profilo Instagram. I controlli sul sito sono a parte. Il voto non ha valore legale. Se Instagram manca o non si può leggere, l'analisi la fa il team a mano. La mail con il voto arriva entro 24 ore. Il nostro team riceve subito una mail. La mail contiene azienda, sito ed email, i social trovati e la tua scelta sul consenso commerciale. C'è anche l'analisi, o i controlli sul sito se Instagram manca.</p>
+<p>L'analisi gratuita dà un voto su 100 e le prime cose da sistemare. La prepara il nostro team a mano. Il voto è un nostro parere e non ha valore legale. Il report arriva per email entro 24 ore. Quando invii un modulo, il nostro team riceve subito una mail con quello che hai scritto. Per l'analisi la mail contiene azienda, sito, email e la tua scelta sul consenso commerciale.</p>
 
 <h2>4. A chi arrivano i dati</h2>
 <p>Non diffondiamo i tuoi dati. I dati arrivano ai collaboratori di Topiko Lab che seguono la tua richiesta. Arrivano anche a questi fornitori:</p>
 <ul class="legale">
 <li><b>VHosting Solution S.r.l.</b> (Italia): ospita il sito.</li>
-<li><b>Cloudflare:</b> elabora i moduli e calcola il voto. Legge l'indirizzo IP per limitare gli abusi.</li>
-<li><b>Brevo</b> (Francia): invia le email. Solo se dai il consenso commerciale, conserva nella nostra lista la tua email e il nome dell'azienda. Conserva anche l'origine: l'analisi gratuita. Se abbiamo letto Instagram, conserva anche profilo e voto. Nella lista non salviamo l'indirizzo del sito. Brevo invia anche le mail dell'analisi, e queste mail contengono il tuo sito.</li>
+<li><b>Cloudflare:</b> riceve i moduli e li passa a Brevo. Legge l'indirizzo IP per limitare gli abusi.</li>
+<li><b>Brevo</b> (Francia): invia al nostro team le mail dei moduli, che contengono i dati che hai scritto. Solo se dai il consenso commerciale, conserva nella nostra lista la tua email e il nome dell'azienda, con l'origine: l'analisi gratuita. Nella lista non salviamo l'indirizzo del sito.</li>
 <li><b>Google:</b> Analytics, se lo accetti, e recensioni della nostra scheda.</li>
-<li><b>Meta:</b> riceve solo il nome del profilo Instagram trovato sul tuo sito, per farci leggere i dati pubblici. Riceve i dati del pixel solo se accetti i cookie pubblicitari.</li>
+<li><b>Meta:</b> riceve i dati del pixel solo se accetti i cookie pubblicitari.</li>
 </ul>
 <p>Alcuni fornitori agiscono per nostro conto (responsabili del trattamento). Altri decidono da soli come usare i dati (titolari autonomi). Possiamo comunicare i dati anche alle autorità, se la legge lo richiede.</p>
 
@@ -3620,7 +3621,7 @@ privacy_corpo += f"""
 
 <h2>9. Modifiche</h2>
 <p>Se questa informativa cambia, trovi la versione aggiornata su questa pagina.</p>
-<p>Ultimo aggiornamento: {AGGIORNATO}</p>
+<p>Ultimo aggiornamento: {AGGIORNATO_PRIVACY}</p>
 </article></div></section>"""
 pagina("privacy.html", "Privacy policy · Topiko Lab", "", privacy_corpo)
 
