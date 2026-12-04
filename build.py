@@ -536,8 +536,8 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
 .cta-unica .btn{font-size:18px;padding:18px 30px;background:#fff!important;color:#14101B!important;border-color:#fff!important;box-shadow:0 18px 40px -16px rgba(20,16,27,.55)}
 @media (max-width:760px){.cta-unica .vbox{grid-template-columns:1fr}.cta-unica .btn{justify-self:start}}
 /* squadra in figurine: 5:7, bordo col gradiente, nome a puntini; ondeggiano piano e si girano col "colpo di vento" */
-.album{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 22px;margin-top:44px}
-@media (max-width:1100px){.album{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-top:44px}  /* 8 figurine: due file da 4 (04/12, Bryan) */
+@media (max-width:900px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
 .fig{all:unset;display:block;width:100%;cursor:pointer;aspect-ratio:5/7;perspective:1200px;-webkit-tap-highlight-color:transparent;transform-origin:50% 0}
 .fig{animation:fig-aria 7s ease-in-out infinite;animation-delay:var(--rit,0s)}
@@ -567,6 +567,7 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
 .fig .retro .dentro>*{position:relative}
 .fig-et{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#14101B}
 .retro .fig-nome{font-size:clamp(24px,2.2vw,30px);margin-top:6px}
+.fig.lungo .fig-nome{font-size:.8em}.fig.lungo .fronte .fig-nome{font-size:clamp(26px,2.5vw,38px)}  /* nomi lunghi come Francesco: stanno nella carta */
 .fig-testo{display:block;margin-top:14px;font-size:clamp(13px,1.1vw,15px);line-height:1.45;color:#fff}
 .fig-logo-r{margin-top:auto;align-self:flex-end;width:34%;height:auto}
 @media (max-width:700px){
@@ -1443,7 +1444,7 @@ body:has(.rot-lavori) .ph-hero::after{display:none}
 /* ===== I nostri lavori: fila dritta senza fine dei casi studio ===== */
 /* Prove A (fila dritta) e B (curva leggera): casi studio, solo anteprima */
 /* la luce sotto la fila sfuma nel Portfolio: niente taglio netto tra le due sezioni (26/11, Bryan) */
-.rot-sez{position:relative;overflow-x:clip;overflow-y:visible}
+.rot-sez{position:relative;overflow-x:clip;overflow-y:visible;isolation:isolate}  /* schede e frecce dei casi restano sotto il menu quando si scorre (04/12, Bryan) */
 .rot-sez::before{content:"";position:absolute;z-index:-1;width:1100px;height:1100px;left:50%;top:120px;margin-left:-550px;background:radial-gradient(closest-side,rgba(155,3,255,.26),rgba(255,0,130,.08) 60%,transparent);pointer-events:none}
 .rt{--w:1000px;--h:520px;position:relative;margin-top:0;height:calc(var(--h) + 50px);touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none}
 .rt:focus-visible{outline:2px solid rgba(255,255,255,.5);outline-offset:6px}
@@ -1640,8 +1641,7 @@ CALL_CSS = """
 .cta-unica h2{font-size:clamp(40px,6vw,84px)!important;line-height:.98;max-width:20ch}
 .cta-unica .btn{justify-self:start}
 section.cta-unica{position:relative}
-section.cta-unica::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.6) 1.7px,transparent 2.1px) 0 0/11px 11px;
-  -webkit-mask:linear-gradient(180deg,#000,#000 25%,transparent 95%);mask:linear-gradient(180deg,#000,#000 25%,transparent 95%)}
+/* via i puntini sopra il gradiente della fascia finale: il gradiente basta (04/12, Bryan) */
 section.cta-unica>.wrap{position:relative}
 @media (max-width:960px){.hs-griglia{grid-template-areas:"tit" "ruota" "elenco" "btn"}}
 """
@@ -1674,17 +1674,272 @@ body.sobria .rt-dots button[aria-current=true],body.sobria .m-p.acceso{backgroun
 /* fascia con la frase che scorre, sopra le card dell'arco (come la fascia dei loghi e le frasi di Zeta3) */
 body.sobria .frase-scorre{border-top:0;overflow:hidden}
 body.sobria .fs-in{border-bottom:1px solid rgba(27,20,36,.28);padding:clamp(26px,3.4vw,48px) 0 clamp(20px,2.6vw,36px)}
-body.sobria .frase-scorre .track{gap:clamp(36px,5vw,80px);align-items:center;animation-duration:42s}  /* più veloce (04/12, Bryan): era 80s */
-body.sobria .frase-scorre .fs-t{flex:none;font-family:'Aileron',sans-serif;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:1.05;letter-spacing:-.035em;text-transform:none;white-space:nowrap;color:#1B1424;padding-bottom:.06em}  /* come i titoli del sito: Aileron, minuscolo con l'iniziale maiuscola (04/12, Bryan: in maiuscolo non sembrava Topiko) */
+body.sobria .frase-scorre .track{gap:clamp(28px,3.6vw,56px);align-items:center;animation-duration:15s}  /* ancora più veloce (04/12, Bryan): era 80s, poi 42s */
+body.sobria .frase-scorre .fs-t{flex:none;font-family:'Aileron',sans-serif;font-weight:800;font-size:clamp(40px,6vw,84px);line-height:1.05;letter-spacing:-.03em;text-transform:none;white-space:nowrap;color:#1B1424;padding-bottom:.06em}  /* come i titoli del sito: Aileron, minuscolo con l'iniziale maiuscola (04/12, Bryan: in maiuscolo non sembrava Topiko) */
 /* apertura più corta (04/12, Bryan): da 220vh a 150vh, così dalla scomparsa del titolo alla frase si scorre poco */
 body.sobria .scena{height:150vh}
 @media (max-width:960px){body.sobria .scena{height:130vh}}
-body.sobria .frase-scorre .fs-s{flex:none;width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px);color:#FF0082}
+@media (max-width:960px){body.sobria .scena .wrap.h-copy{justify-content:center}}  /* senza il logo 3D il titolo non sta più in fondo allo schermo (04/12, Bryan) */
+/* FAQ "Ci chiedono spesso" in home (04/12, Bryan): titolo a sinistra che resta fermo, domande a tendina a destra */
+.faq-g{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px 80px;align-items:start}
+.faq-t{position:sticky;top:130px}
+@media (max-width:900px){.faq-g{grid-template-columns:1fr}.faq-t{position:static}}
+.faq-l{border-top:1px solid rgba(27,20,36,.14)}
+.faq-v{border-bottom:1px solid rgba(27,20,36,.14)}
+.faq-v summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:26px 0;font-size:clamp(19px,1.6vw,24px);font-weight:700;letter-spacing:-.015em;line-height:1.25;color:#1B1424}
+.faq-v summary::-webkit-details-marker{display:none}
+.faq-v summary span{transition:color .25s}
+.faq-v summary:hover span{color:#FF0082}
+.faq-v summary i{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(27,20,36,.22);position:relative;color:#1B1424;transition:background .3s,color .3s}
+.faq-v summary i::before,.faq-v summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
+.faq-v summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .3s}
+.faq-v[open] summary i{background:#1B1424;color:#fff;border-color:#1B1424}
+.faq-v[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq-v p{margin:-6px 0 28px;max-width:62ch;font-size:clamp(16px,1.2vw,18px);line-height:1.6;color:rgba(27,20,36,.78)}
+/* recensioni in vetro, come la barra in alto: riempimento trasparente, filo di luce sul bordo alto, ombra morbida (04/12, Bryan) */
+section.rec .rec-card{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 55%,rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05),0 26px 50px -30px rgba(0,0,0,.75)!important}
+section.rec a.rec-card:hover{border-color:rgba(255,255,255,.32)!important}
+section.rec .google-voto{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04))!important;border:1px solid rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.24)!important}
+section.rec.chiara .rec-card{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(255,255,255,.6))!important;border-color:rgba(255,255,255,.95)!important;box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(27,20,36,.06),0 26px 50px -30px rgba(27,20,36,.3)!important}
+section.rec.chiara .google-voto{background:rgba(255,255,255,.75)!important;border-color:rgba(27,20,36,.1)!important;box-shadow:inset 0 1px 0 #fff!important}
+body.sobria .frase-scorre .fs-s{flex:none;width:clamp(18px,2vw,28px);height:clamp(18px,2vw,28px);color:#FF0082}
 body.sobria .frase-scorre:hover .track{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){body.sobria .frase-scorre .track{animation:none}}
 """
 
-(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS + SOBRIA_CSS, encoding="utf-8")
+# ---------- adesivi (04/12, Bryan: "adesivi come nel wrapped di Granola, si tolgono, si mettono e si vede che si scollano") ----------
+# Stile Topiko, non Granola: tondi e pillole (come bottoni e pillole del sito), bordo bianco fustellato, gradiente Topiko o notte con un solo accento.
+# Prova in prove/adesivi/. Lo script decide il colore in base allo sfondo della sezione: sul chiaro adesivo notte, sullo scuro adesivo a gradiente.
+ADESIVI_CSS = r"""
+.ad{position:absolute;left:0;top:0;z-index:20;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform,filter;-webkit-tap-highlight-color:transparent}
+.ad.vola{position:fixed;z-index:900;cursor:grabbing}
+.ad .fronte,.ad .retro,.ad .bordo,.ad .foil{position:absolute;inset:0}
+.ad .bordo{background:#fff}
+.ad .foil{inset:var(--b,5px)}
+.ad.tondo .bordo,.ad.tondo .foil,.ad.tondo .retro{border-radius:50%}
+.ad.pill .bordo,.ad.pill .foil,.ad.pill .retro{border-radius:999px}
+.ad.grad .foil{background:linear-gradient(115deg,transparent 0 34%,rgba(255,255,255,.55) 46%,rgba(255,255,255,0) 58%) var(--sx,30%) 0/260% 100% no-repeat,radial-gradient(90% 70% at 28% 18%,rgba(255,255,255,.35),transparent 60%),linear-gradient(135deg,#9B03FF,#FF0082 55%,#FF7A2F)}
+.ad.notte .foil{background:linear-gradient(115deg,transparent 0 34%,rgba(255,255,255,.22) 46%,rgba(255,255,255,0) 58%) var(--sx,30%) 0/260% 100% no-repeat,radial-gradient(90% 70% at 28% 18%,#2c2436,#0D0A12 65%)}
+.ad svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ad .scritta{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bitcount Single','Aileron',monospace;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;color:#fff;padding-bottom:.08em}
+.ad.notte .scritta b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.ad.logo .bordo,.ad.logo .retro{-webkit-mask:url(../img/adesivi/logo-bordo.png) center/100% 100% no-repeat;mask:url(../img/adesivi/logo-bordo.png) center/100% 100% no-repeat}
+.ad.logo .foil{inset:0;-webkit-mask:url(../img/adesivi/logo-segno.png) center/100% 100% no-repeat;mask:url(../img/adesivi/logo-segno.png) center/100% 100% no-repeat}
+.ad .retro{display:none;transform-origin:0 0}
+.ad-colla{position:absolute;z-index:10;pointer-events:none;background:rgba(27,20,36,.08);transition:opacity 1.6s ease}
+.ad-colla.tondo{border-radius:50%}.ad-colla.pill{border-radius:999px}
+"""
+
+ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni premuto: l'angolo si scolla, poi l'adesivo si stacca e segue il dito.
+// Lascialo dove vuoi: resta in quella sezione. Ogni adesivo sta all'inizio vicino a un titolo, mai sopra il testo da leggere.
+(() => {
+  const ICONE = {
+    scintilla: '<path d="M46 20 C49 42 56 49 78 52 C56 55 49 62 46 84 C43 62 36 55 14 52 C36 49 43 42 46 20 Z"/><path d="M76 16 C77 23 79 25 86 26 C79 27 77 29 76 36 C75 29 73 27 66 26 C73 25 75 23 76 16 Z"/>',
+    virgolette: '<circle cx="34" cy="60" r="11"/><path d="M23 60 C22 44 28 33 41 27"/><circle cx="66" cy="60" r="11"/><path d="M55 60 C54 44 60 33 73 27"/>',
+    fotocamera: '<path d="M19 38 H34 L39 30 H61 L66 38 H81 V77 H19 Z"/><circle cx="50" cy="57" r="13"/><circle cx="50" cy="57" r="4"/>',
+    coccarda: '<path d="M40 58 L32 86 L41 81 L47 89 L51 63"/><path d="M60 58 L68 86 L59 81 L53 89 L49 63"/><circle cx="50" cy="40" r="23"/><circle cx="50" cy="40" r="13"/>',
+  };
+  // dove: titolo della sezione, "fine" = dopo l'ultima riga del titolo, "su" = sopra l'inizio del titolo
+  const ELENCO = [
+    {sel: '#arco h2', tipo: 'logo', dove: 'fine', r: 8},
+    {sel: '.rot-home h2', tipo: 'tondo', ico: 'scintilla', dove: 'fine', r: -10},
+    {sel: '.home-servizi h2', tipo: 'tondo', ico: 'fotocamera', dove: 'fine', r: 9},
+    {sel: 'section.rec h2', tipo: 'tondo', ico: 'coccarda', dove: 'fine', r: -6},
+    {sel: '#faq h2', tipo: 'tondo', ico: 'virgolette', dove: 'fine', r: 7},
+    {sel: '.cta-unica h2', tipo: 'pill', testo: 'Analisi gratuita', dove: 'su', r: -4, colore: 'notte'},
+  ];
+  const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let S = innerWidth < 700 ? 74 : 112;
+
+  const sfondoScuro = el => {
+    for (let e = el; e; e = e.parentElement) {
+      const c = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+      if (c && (c.length < 4 || +c[3] > .5)) return (+c[0] * .3 + +c[1] * .59 + +c[2] * .11) < 128;
+    }
+    return true;
+  };
+  const taglia = (w, h, n, d, dentro) => {
+    const R = [[0, 0], [w, 0], [w, h], [0, h]], out = [], f = p => (n[0] * p[0] + n[1] * p[1] - d) * (dentro ? -1 : 1);
+    for (let i = 0; i < 4; i++) {
+      const A = R[i], B = R[(i + 1) % 4], fa = f(A), fb = f(B);
+      if (fa >= 0) out.push(A);
+      if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb); out.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]); }
+    }
+    return out.length < 3 ? 'polygon(0 0,0 0,0 0)' : 'polygon(' + out.map(p => p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px').join(',') + ')';
+  };
+
+  const tutti = [];
+  const crea = def => {
+    const titolo = document.querySelector(def.sel);
+    if (!titolo) return;
+    const sez = titolo.closest('section');
+    if (!sez) return;
+    if (getComputedStyle(sez).position === 'static') sez.style.position = 'relative';
+    const el = document.createElement('div');
+    el.className = 'ad ' + def.tipo + ' ' + (def.colore || (def.tipo === 'logo' || sfondoScuro(sez) ? 'grad' : 'notte'));
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="fronte"><div class="bordo"></div><div class="foil"></div></div><div class="retro"></div>';
+    const fronte = el.firstChild, retro = el.lastChild;
+    let w = S, h = S;
+    if (def.tipo === 'tondo') {
+      fronte.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100"><g transform="translate(15 15) scale(.7)" fill="none" stroke="#fff" stroke-width="6.6" stroke-linejoin="round" stroke-linecap="round">${ICONE[def.ico]}</g></svg>`);
+    } else if (def.tipo === 'pill') {
+      const fs = Math.round(S * .15);
+      fronte.insertAdjacentHTML('beforeend', `<span class="scritta" style="font-size:${fs}px"><b>${def.testo}</b></span>`);
+      h = Math.round(S * .48); w = Math.round(def.testo.length * fs * .74 + fs * 3);
+    } else {
+      w = Math.round(S * 1.02); h = Math.round(S * 1.06);
+    }
+    el.style.width = w + 'px'; el.style.height = h + 'px';
+    el.style.setProperty('--b', Math.max(4, Math.round(S * .05)) + 'px');
+    sez.appendChild(el);
+    const a = {def, el, fronte, retro, sez, titolo, w, h, rot: def.r, x: 0, y: 0, mosso: false,
+      peel: 0, peelT: 0, pv: 0, n: [.7071, .7071], lift: 0, liftT: 0, lv: 0, tilt: 0, preso: false, staccato: false};
+    tutti.push(a); attiva(a); piazza(a);
+  };
+
+  // posizione vicino al titolo, dentro lo schermo
+  const piazza = a => {
+    if (a.mosso) return;
+    const rg = document.createRange(); rg.selectNodeContents(a.titolo);
+    const righe = [...rg.getClientRects()].filter(r => r.width > 2);
+    if (!righe.length) return;
+    const s = a.sez.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    let cx, cy;
+    if (a.def.dove === 'su') { const r = righe[0]; cx = r.left + a.w * .42; cy = r.top - a.h * .8; }
+    else {
+      const r = righe[righe.length - 1];
+      cx = r.right + a.w * .62; cy = r.top + r.height * .35;
+      // se dopo il titolo non c'è posto (telefono): in alto a destra, sopra la prima riga, dove non c'è testo
+      if (vw < 700 || cx + a.w / 2 > vw - 8) { cx = vw - a.w / 2 - 14; cy = righe[0].top - a.h * .62; }
+    }
+    cx = Math.max(a.w / 2 + 10, Math.min(cx, vw - a.w / 2 - 10));
+    a.x = cx - a.w / 2 - s.left; a.y = Math.max(8, cy - a.h / 2 - s.top);  // mai fuori dal bordo alto: alcune sezioni tagliano
+  };
+
+  const disegna = a => {
+    const sc = 1 + a.lift * .1;
+    a.el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${(a.rot + a.tilt).toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+    const y = 3 + a.lift * 22 + a.peel / S * 6, b = 4 + a.lift * 26 + a.peel / S * 8, o = .28 + a.lift * .1;
+    a.el.style.filter = `drop-shadow(0 ${y.toFixed(1)}px ${b.toFixed(1)}px rgba(10,6,16,${o.toFixed(2)}))`;
+    if (a.peel < .5) { a.fronte.style.clipPath = 'none'; a.retro.style.display = 'none'; return; }
+    const n = a.n, C = [[0, 0], [a.w, 0], [a.w, a.h], [0, a.h]].map(p => n[0] * p[0] + n[1] * p[1]);
+    const dmax = Math.max(...C), dmin = Math.min(...C), d = dmax - a.peel;
+    a.fronte.style.clipPath = taglia(a.w, a.h, n, d, true);
+    const m = [1 - 2 * n[0] * n[0], -2 * n[0] * n[1], -2 * n[0] * n[1], 1 - 2 * n[1] * n[1], 2 * d * n[0], 2 * d * n[1]];
+    a.retro.style.display = 'block';
+    a.retro.style.transform = `matrix(${m.map(v => v.toFixed(4)).join(',')})`;
+    a.retro.style.clipPath = taglia(a.w, a.h, n, d, false);
+    const ang = Math.atan2(n[0], -n[1]) * 180 / Math.PI, f = Math.max(0, Math.min(100, (d - dmin) / (dmax - dmin) * 100));
+    a.retro.style.background = `linear-gradient(${ang.toFixed(1)}deg,#fff 0%,#e4dfea ${f.toFixed(1)}%,#f3f0f6 ${Math.min(100, f + (100 - f) * .45).toFixed(1)}%,#fff 100%)`;
+  };
+
+  let gira = false;
+  const passo = () => {
+    let vivo = false;
+    for (const a of tutti) {
+      if (fermo) { a.peel = a.peelT; a.lift = a.liftT; }
+      a.pv = (a.pv + (a.peelT - a.peel) * .2) * .62; a.peel += a.pv;
+      a.lv = (a.lv + (a.liftT - a.lift) * .22) * .6; a.lift += a.lv;
+      if (!a.preso) a.tilt *= .85;
+      if (a.preso || Math.abs(a.pv) > .05 || Math.abs(a.peelT - a.peel) > .3 || Math.abs(a.lv) > .001 || Math.abs(a.liftT - a.lift) > .002 || Math.abs(a.tilt) > .05) vivo = true;
+      else { a.peel = a.peelT; a.lift = a.liftT; a.tilt = 0; }
+      disegna(a);
+    }
+    gira = vivo; if (vivo) requestAnimationFrame(passo);
+  };
+  const sveglia = () => { if (!gira) { gira = true; requestAnimationFrame(passo); } };
+
+  const verso = (a, cx, cy) => {
+    const r = a.el.getBoundingClientRect();
+    let vx = cx - (r.left + r.width / 2), vy = cy - (r.top + r.height / 2);
+    const t = -(a.rot + a.tilt) * Math.PI / 180;
+    [vx, vy] = [vx * Math.cos(t) - vy * Math.sin(t), vx * Math.sin(t) + vy * Math.cos(t)];
+    const L = Math.hypot(vx, vy);
+    return L < 4 ? [.7071, .7071] : [vx / L, vy / L];
+  };
+
+  const colla = a => {
+    const g = document.createElement('div'); g.className = 'ad-colla ' + a.def.tipo;
+    g.style.cssText = `width:${a.w}px;height:${a.h}px;left:0;top:0;transform:translate(${a.x}px,${a.y}px) rotate(${a.rot}deg)`;
+    if (a.def.tipo === 'logo') { g.style.webkitMask = g.style.mask = 'url(img/adesivi/logo-bordo.png) center/100% 100% no-repeat'; }
+    a.sez.appendChild(g);
+    requestAnimationFrame(() => requestAnimationFrame(() => { g.style.opacity = 0; }));
+    setTimeout(() => g.remove(), 1800);
+  };
+
+  const attiva = a => {
+    const el = a.el;
+    let sx = 0, sy = 0, ox = 0, oy = 0, ux = 0, ut = 0;
+    el.addEventListener('pointerenter', e => { if (a.preso || e.pointerType !== 'mouse') return; a.peelT = S * .12; sveglia(); });
+    el.addEventListener('pointermove', e => {
+      if (a.preso || e.pointerType !== 'mouse') return;
+      a.n = verso(a, e.clientX, e.clientY); const r = el.getBoundingClientRect(); el.style.setProperty('--sx', (100 - (e.clientX - r.left) / r.width * 100).toFixed(0) + '%'); sveglia();
+    });
+    // mentre lo tieni, il dito si segue sulla finestra: spostare l'adesivo nella pagina fa perdere la presa sull'elemento
+    const muovi = e => {
+      if (!a.preso) return;
+      if (!a.staccato) {
+        const dist = Math.hypot(e.clientX - sx, e.clientY - sy);
+        a.peelT = S * (.24 + Math.min(dist, S * .4) / S * .7);
+        if (dist > S * .38) {
+          // si stacca: lascia il segno della colla, la piega torna giù e l'adesivo vola sopra la pagina
+          a.staccato = true; colla(a); a.peelT = 0; a.liftT = 1;
+          const r = a.sez.getBoundingClientRect();
+          a.x += r.left; a.y += r.top; el.classList.add('vola'); document.body.appendChild(el);
+          ox = sx - a.x; oy = sy - a.y;
+        }
+      }
+      if (a.staccato) {
+        const now = performance.now(), vx = (e.clientX - ux) / Math.max(8, now - ut) * 16;
+        ux = e.clientX; ut = now;
+        a.x = e.clientX - ox; a.y = e.clientY - oy;
+        a.tilt += (Math.max(-14, Math.min(14, vx * .9)) - a.tilt) * .25;
+      }
+      sveglia();
+    };
+    el.addEventListener('pointerleave', () => { if (!a.preso) { a.peelT = 0; sveglia(); } });
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault();
+      addEventListener('pointermove', muovi); addEventListener('pointerup', lascia); addEventListener('pointercancel', lascia);
+      a.preso = true; a.staccato = false;
+      sx = ux = e.clientX; sy = e.clientY; ut = performance.now();
+      a.n = verso(a, sx, sy); a.peelT = S * .24; a.liftT = .12; sveglia();
+    });
+    function lascia(e) {
+      if (!a.preso) return;
+      a.preso = false;
+      removeEventListener('pointermove', muovi); removeEventListener('pointerup', lascia); removeEventListener('pointercancel', lascia);
+      if (!a.staccato) { a.peelT = e.pointerType === 'mouse' ? S * .12 : 0; a.liftT = 0; sveglia(); return; }
+      a.staccato = false; a.rot += a.tilt; a.tilt = 0; a.mosso = true;
+      // si riattacca nella sezione sotto il dito
+      el.style.visibility = 'hidden';
+      const sotto = document.elementFromPoint(e.clientX, e.clientY);
+      el.style.visibility = '';
+      const sez = (sotto && sotto.closest('section, footer')) || a.sez;
+      if (getComputedStyle(sez).position === 'static') sez.style.position = 'relative';
+      const r = sez.getBoundingClientRect();
+      a.x -= r.left; a.y -= r.top; a.sez = sez;
+      el.classList.remove('vola'); sez.appendChild(el);
+      const scuro = sfondoScuro(sez);
+      if (a.def.tipo !== 'logo') { el.classList.toggle('grad', scuro); el.classList.toggle('notte', !scuro); }
+      a.liftT = -.08; setTimeout(() => { a.liftT = 0; sveglia(); }, 140);
+      a.peelT = 0; sveglia();
+    }
+  };
+
+  const rifai = () => { tutti.forEach(a => { piazza(a); disegna(a); }); };
+  const parti = () => { ELENCO.forEach(crea); rifai(); };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(parti, 300));
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { S = innerWidth < 700 ? 74 : 112; rifai(); }, 150); });
+  addEventListener('load', () => setTimeout(rifai, 400));
+  // i titoli entrano con un'animazione: a scorrimento fermo si rimettono a posto gli adesivi non ancora spostati
+  let st; addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(rifai, 250); }, {passive: true});
+})();
+"""
+(QUI / "js/adesivi.js").write_text(ADESIVI_JS, encoding="utf-8")
+
+(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS + SOBRIA_CSS + ADESIVI_CSS, encoding="utf-8")
 
 # ---------- script ----------
 script_vetro = re.search(r'<svg id="lenti".*?</svg>\n<script>(.*?)</script>', SRC, re.S).group(1)
@@ -1707,7 +1962,9 @@ script_vetro += """
 blocchi = re.findall(r"<script>\n(.*?)</script>", SRC, re.S)
 NUOVA_SCENA = r"""// sequenza renderizzata in Blender, legata allo scorrimento
 (() => {
-  const N = 120, canvas = document.getElementById('gl'), ctx = canvas.getContext('2d');
+  const N = 120, canvas = document.getElementById('gl');
+  if (!canvas) return;  // logo 3D tolto dalla home (04/12, Bryan)
+  const ctx = canvas.getContext('2d');
   const mobile = () => canvas.clientWidth < 960;
   const lenta = navigator.connection && (navigator.connection.saveData || /(^|-)2g|3g/.test(navigator.connection.effectiveType || ''));
   const passo = mobile() ? 3 : 1;            // sul telefono basta un fotogramma su tre
@@ -2170,7 +2427,7 @@ def pagina(nome, titolo, attiva, corpo, scena=False, sobria=False):
 <script src="js/topiko.js"></script>
 {'<script src="js/scena.js"></script>' if scena else ''}
 <script src="js/leggero.js"></script>
-{'<script src="js/servizi.js"></script>' if 'servizi-g' in corpo else ''}{'<script src="js/anello.js"></script>' if 'ta-anello' in corpo else ''}{'<script src="js/arco.js"></script>' if 'id="arco"' in corpo else ''}{'<script src="js/mondo.js"></script><script src="js/finestra.js"></script>' if 'data-mondo' in corpo else ''}{'<script src="js/portfolio.js"></script>' if 'id="portfolio"' in corpo else ''}{'<script src="js/ruota.js"></script>' if 'id="rot"' in corpo else ''}{'<script src="vendor/matter.min.js"></script><script src="js/pillole.js"></script>' if 'id="pil"' in corpo else ''}{'<script src="js/passi.js"></script>' if 'id="come-lavoriamo"' in corpo else ''}
+{'<script src="js/servizi.js"></script>' if 'servizi-g' in corpo else ''}{'<script src="js/anello.js"></script>' if 'ta-anello' in corpo else ''}{'<script src="js/arco.js"></script>' if 'id="arco"' in corpo else ''}{'<script src="js/mondo.js"></script><script src="js/finestra.js"></script>' if 'data-mondo' in corpo else ''}{'<script src="js/portfolio.js"></script>' if 'id="portfolio"' in corpo else ''}{'<script src="js/ruota.js"></script>' if 'id="rot"' in corpo else ''}{'<script src="vendor/matter.min.js"></script><script src="js/pillole.js"></script>' if 'id="pil"' in corpo else ''}{'<script src="js/passi.js"></script>' if 'id="come-lavoriamo"' in corpo else ''}{'<script src="js/adesivi.js"></script>' if 'id="faq"' in corpo else ''}
 {'<script src="js/entra.js"></script>' if 'data-entra' in corpo else ''}
 {'<script src="js/recensioni.js"></script>' if 'recensioni-google' in corpo else ''}
 {'<script src="js/valuta.js"></script>' if 'id="valuta"' in corpo else ''}
@@ -2255,6 +2512,7 @@ for a, b in [('href="#contatti"', 'href="contatti.html"'), ('href="#valuta"', 'h
     scena = scena.replace(a, b)
 scena = re.sub(r'\s*<div class="step [^>]*>.*?</div>', '', scena, flags=re.S)
 scena = re.sub(r'\s*<div class="prog">.*?</div>', '', scena, flags=re.S)
+scena = re.sub(r'\s*<canvas id="gl"[^>]*></canvas>', '', scena)  # via il logo 3D che ruota (04/12, Bryan)
 # titolo della home come nel Figma (26/11): a sinistra, senza etichetta, "topic giusto" senza punto in Bitcount col gradiente
 for a, b in [('      <div class="eyebrow h-in">Agenzia di comunicazione per PMI</div>\n', ''),
              ('<span>Il tuo brand,</span>', '<span>Il tuo brand</span>'),
@@ -2441,6 +2699,14 @@ _FIN_DATI = _json.dumps({k: {"tit": t, "breve": b, "punti": pp, "come": c, "ico"
       clearTimeout(t); t = setTimeout(() => apri(v, false), 280);
     });
     elenco.addEventListener('mouseout', e => { const v = e.target.closest('.hs-voce'); if (v && !v.contains(e.relatedTarget)) clearTimeout(t); });
+    // quando il mouse esce dalla voce (e dalla sua finestra, per poter cliccare il bottone) la finestra si chiude (04/12, Bryan)
+    let tc = 0;
+    const via = () => { clearTimeout(tc); tc = setTimeout(chiudi, 200); };
+    elenco.addEventListener('mouseover', e => {
+      if (!aperta) return;
+      (e.target.closest('.hs-voce') === aperta.voce || aperta.li.contains(e.target)) ? clearTimeout(tc) : via();
+    });
+    elenco.addEventListener('mouseleave', () => { clearTimeout(t); if (aperta) via(); });
   }
   document.addEventListener('click', e => {
     const v = e.target.closest('.hs-voce,.m-p'); if (!v || !D[v.dataset.k]) return;
@@ -2622,8 +2888,29 @@ home_casi_s = f"""<section class="sezione rot-sez rot-home" aria-label="Casi stu
 home_servizi_c = home_servizi  # scura: in home l'unico blocco chiaro è l'arco
 rec_s = rec.replace('<section class="rec chiara">', '<section class="rec">', 1).replace('Cosa dicono <span class="grad-t">i clienti</span>', 'La nostra <span class="grad-t">pagella</span>', 1)
 home_analisi_c = home_analisi
+# "Ci chiedono spesso" (04/12, Bryan): ispirata a Zeta3, domande scelte da Bryan, risposte vere con un po' di ironia.
+# Testi scritti da copywriter e passati da chiaro.py e revisori; la prima risposta resta aperta. Stessi testi nel FAQPage per Google.
+FAQ = [  # 04/12: domande scelte da Bryan, risposte passate da copywriter, revisori e chiaro.py; ⚠️ prezzo, referente, faccia e distanza da confermare con Davide
+    ('Quanto costa?', 'La gestione dei social parte da 900 € al mese. Per sito, video e cataloghi facciamo un preventivo dopo averti ascoltato. Chi ti risponde solo “dipende” non ti ha detto il prezzo. Da noi arriva sempre un numero.'),
+    ('Quanto ci vuole per vedere i risultati?', 'I risultati delle inserzioni si vedono presto: per Gapor sono arrivate 123 richieste di preventivo tra giugno e luglio. La fiducia sui social si costruisce nel tempo. Chi promette miracoli in due settimane ti sta raccontando una favola. Sulle inserzioni ogni mese ti diciamo cosa è cambiato e perché.'),
+    ('Chi mi segue dopo la firma?', 'Ti segue Davide, la persona da chiamare per sapere a che punto siamo. Parli solo con Davide e il resto della squadra lavora dietro le quinte. Ogni mese ricevi il piano dei contenuti per i social.'),
+    ('Cosa devo darvi io?', 'All&#39;inizio ci serve un po&#39; del tuo tempo per conoscere l&#39;azienda. Poi ti chiediamo logo, foto dei prodotti e brand book, cioè le regole del tuo marchio. Se non hai il brand book, partiamo da logo e colori. Ogni mese approvi il piano dei contenuti, al resto pensiamo noi.'),
+    ('Non posso farlo da solo?', 'Il difficile è tenere insieme quattro mestieri: social, sito, foto e inserzioni. Quando ogni mestiere ha una persona diversa, il marchio diventa confuso. Il sito dice una cosa e i social ne dicono un&#39;altra. Noi teniamo insieme il marchio dall&#39;inizio alla fine.'),
+    ('Devo metterci la faccia?', 'Non sempre. Dove la tua faccia dà fiducia ha senso metterla. Altrove bastano prodotti, reparti e lavorazioni. Prima di girare prepariamo insieme la scaletta: i timidi sono ben accetti.'),
+    ('Fate anche sito, foto e video?', 'Sì, facciamo noi sito, foto e video. Francesco fa i siti, Fabio foto e video, Samuele i video e Chiara la grafica. Giriamo le riprese nella tua azienda. Non devi cercare un fotografo, un videomaker e un programmatore e poi metterli d&#39;accordo.'),
+    ('Lavorate solo in Emilia?', 'Di persona sì: lavoriamo nelle province di Reggio Emilia, Parma e Modena. Per sito, strategia e grafica lavoriamo anche a distanza.')]
+import html as _html
+_faq_ld = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+    {"@type": "Question", "name": d, "acceptedAnswer": {"@type": "Answer", "text": _html.unescape(r)}} for d, r in FAQ]}, ensure_ascii=False).replace("</", "<\\/")
+home_faq = f"""<section class="sezione chiara faq" id="faq" aria-label="Ci chiedono spesso">
+  <div class="wrap faq-g">
+    <div class="faq-t"><div class="eyebrow rv">FAQ</div><h2 class="big rv" style="margin-top:20px">Ci chiedono <span class="grad-t">spesso</span></h2></div>
+    <div class="faq-l rv">{"".join(f'<details class="faq-v"{" open" if i == 0 else ""}><summary><span>{d}</span><i aria-hidden="true"></i></summary><p>{r}</p></details>' for i, (d, r) in enumerate(FAQ))}</div>
+  </div>
+  <script type="application/ld+json">{_faq_ld}</script>
+</section>"""
 pagina("index.html", "Topiko Lab", "index.html",
-       "\n".join([scena, home_frase, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_analisi_c]), scena=True, sobria=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
+       "\n".join([scena, home_frase, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_faq, home_analisi_c]), scena=True, sobria=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
 
 # come lavoriamo: passi della pagina Servizi, con la curva che si accende scorrendo (js/passi.js)
 # testi presi parola per parola dal Figma (26/11): titolo, descrizione e, dove c'è, i sotto-passi
@@ -2639,8 +2926,7 @@ def _sotto(ss):
 come_lavoriamo = f"""<section class="passi-scorri" id="come-lavoriamo">
   <div class="ps-pin">
     <div class="wrap ps-alto">
-      <div class="ps-sx"><div class="eyebrow">Come lavoriamo</div><h2>Ogni progetto è l'inizio di un percorso.<br><span class="grad-t">ti portiamo dove vuoi arrivare.</span> <span class="ps-razzo" aria-hidden="true">🚀</span></h2>
-        <p class="ps-lead">Osserviamo risultati e comportamenti, interveniamo su strumenti e messaggi, adeguiamo le strategie.</p></div>
+      <div class="ps-sx"><div class="eyebrow">Come lavoriamo</div><h2>Ogni progetto è l'inizio di un percorso.<br><span class="grad-t">ti portiamo dove vuoi arrivare.</span> <span class="ps-razzo" aria-hidden="true">🚀</span></h2></div>
       <div class="ps-dx">
         <div class="ps-tab" role="tablist" aria-label="Passi">{"".join(f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}">{t}</button>' for i, (t, *_r) in enumerate(PASSI))}</div>
         <div class="ps-testi">{"".join(f'<article{" class=on" if i == 0 else ""}><h3>{t}</h3><p>{d}</p>{_sotto(ss)}</article>' for i, (t, d, ss) in enumerate(PASSI))}</div>
@@ -2783,9 +3069,13 @@ SQUADRA = [("Davide", "team-davide", "62% 22%", "Founder &amp; Project Manager",
            ("Bryan", "team-bryan", "55% 24%", "Head of Strategy &amp; AI", "Pensa la strategia e segue social, inserzioni e contenuti con l'AI."),
            ("Chiara", "team-chiara", "50% 24%", "Graphic Designer", "Fa la grafica per social e inserzioni."),
            ("Barbara", "team-barbara", "50% 24%", "Social Media Manager", "Gestisce i social dei clienti."),
-           ("Fabio", "team-fabio", "50% 24%", "Photographer &amp; Videomaker", "Gira foto e video, nelle aziende e in studio.")]
+           ("Fabio", "team-fabio", "50% 24%", "Photographer &amp; Videomaker", "Gira foto e video, nelle aziende e in studio."),
+           # 04/12, Bryan: siamo in 8; nomi e ruoli dati da lui. Facce ritagliate dalla foto di gruppo di Chi siamo, in attesa delle foto vere.
+           ("Francesco", "team-francesco", "50% 30%", "Web Developer", "Fa i siti web."),
+           ("Samuele", "team-samuele", "50% 30%", "Videomaker", "Gira i video."),
+           ("Irene", "team-irene", "50% 30%", "Content Creator", "Crea i contenuti per i social.")]
 def figurina(i, nome, foto, pos, ruolo, lavoro):
-    return (f'<button class="fig" type="button" style="--rit:-{i * 1.4:.1f}s" aria-pressed="false" aria-label="{nome}, {ruolo}: girala per leggere il retro">'
+    return (f'<button class="fig{" lungo" if len(nome) > 7 else ""}" type="button" style="--rit:-{i * 1.4:.1f}s" aria-pressed="false" aria-label="{nome}, {ruolo}: girala per leggere il retro">'
             f'<span class="fig-in"><span class="faccia fronte"><span class="dentro">'
             f'<span class="fig-foto" style="background-image:url(\'img/{foto}.jpg\');background-position:{pos}"></span>'
             f'<img class="fig-logo" src="img/logo-topiko.png" alt="" width="1890" height="660">'
@@ -2824,7 +3114,7 @@ chi_corpo = f"""<section class="chiara ta-anello">
 chi_corpo += "\n" + team + "\n" + rec.replace('Cosa dicono <span class="grad-t">i clienti</span>', 'La nostra <span class="grad-t">pagella</span>', 1) + "\n" + CTA_FINE  # Chi siamo: tutto chiaro fino alla fascia finale
 pagina("chi-siamo.html", "Chi siamo · Topiko Lab", "chi-siamo.html", chi_corpo)
 
-analisi_corpo = ph_hero("Analisi gratuita", "Che voto prende", "il tuo profilo Instagram?",
+analisi_corpo = ph_hero("Analisi gratuita", "Che voto prende", "la tua comunicazione online?",  # parole di Bryan 04/12: valutiamo Instagram e la comunicazione in generale
                         "Il tempo di un caffè per compilare. Il report lo mettiamo in forno noi: entro 24 ore hai il voto su 100.")
 # titolo e frase stanno nell'apertura, come nelle altre pagine: nel riquadro restano voto e modulo
 valuta_analisi = re.sub(r'\s*<div class="eyebrow">Analisi gratuita</div>\s*<h2>.*?</h2>\s*<p>.*?</p>', '', valuta, count=1, flags=re.S)
