@@ -10,4 +10,4 @@ window.TOPIKO = {
   PIXEL_ID: '1269305221795159'
 };
 // Indirizzo del motore (valuta-worker) una volta pubblicato: serve ad Analisi gratuita e Contatti.
-window.TOPIKO_VALUTA = '';
+window.TOPIKO_VALUTA = 'https://valuta-worker.broken-mountain-bd50.workers.dev';
