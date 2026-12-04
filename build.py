@@ -1716,29 +1716,6 @@ body>section.cs-gal-sez{padding:0 0 clamp(60px,7vw,100px)!important}
 .cs-g{display:block;flex:none;height:clamp(240px,26vw,380px);width:auto;object-fit:cover;border-radius:var(--r-box)}
 video.cs-g{aspect-ratio:9/16}
 @media (prefers-reduced-motion:reduce){.cs-gal{overflow-x:auto}.cs-gal .track{animation:none}}
-/* home, "topic giusto" (04/12, Bryan, prova in prove/topic-giusto/): parte bianco, il logo si gonfia e scrive la parola lettera per lettera
-   (i puntini del Bitcount crescono davvero, asse wght da 100 a 900), poi la parola si colora. Senza js resta com'era */
-.h-copy h1 em.tg-w{position:relative}
-.h-copy h1 em.tg-w.tg-on{background:none!important;-webkit-text-fill-color:initial}
-.tg-l{display:inline-block;opacity:0;transform:scale(.2);transform-origin:50% 70%;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 100;
-  background:var(--grad-tit) var(--bx,0) 0/var(--bw,100%) 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:#fff;transition:-webkit-text-fill-color .5s}
-.tg-w.misura .tg-l{font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700!important;transform:none!important}
-.tg-l.su{animation:tg-gonfia .7s cubic-bezier(.3,1.5,.5,1) forwards}
-@keyframes tg-gonfia{
-  0%{opacity:0;transform:scale(.2);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 100}
-  35%{opacity:1}
-  55%{transform:scale(1.22,1.12);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 900}
-  78%{transform:scale(.94,1.04);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 640}
-  100%{opacity:1;transform:none;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700}}
-.tg-l.colore{-webkit-text-fill-color:transparent;opacity:1;transform:none;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700}
-.tg-l.puf{animation:tg-puf .5s cubic-bezier(.3,1.6,.5,1)}
-@keyframes tg-puf{0%{transform:none}40%{transform:scale(1.25,1.15) translateY(-6%);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 900}100%{transform:none;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700}}
-.tg-spazio{display:inline-block;width:.32em}
-.tg-logo{position:absolute;left:0;top:50%;width:.82em;height:.86em;margin:-.43em 0 0 -.1em;pointer-events:none;opacity:0;
-  filter:drop-shadow(0 .03em 0 #fff) drop-shadow(0 -.03em 0 #fff) drop-shadow(.03em 0 0 #fff) drop-shadow(-.03em 0 0 #fff) drop-shadow(0 .08em .12em rgba(0,0,0,.45))}
-.tg-logo i{position:absolute;inset:0;background:linear-gradient(135deg,#9B03FF,#FF0082 55%,#FF7A2F);
-  -webkit-mask:url(../img/adesivi/logo-segno.png) center/contain no-repeat;mask:url(../img/adesivi/logo-segno.png) center/contain no-repeat}
-.tg-stella{position:absolute;width:.22em;height:.22em;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;pointer-events:none}
 .cta-unica h2.cu-scorre{max-width:none!important;font-size:inherit!important;line-height:normal;text-wrap:nowrap}
 .cu-scorre{margin:0 0 clamp(30px,3.4vw,48px);padding:0 0 clamp(20px,2.6vw,36px);border-bottom:1px solid rgba(255,255,255,.35);overflow:hidden;font-size:inherit}
 .cu-scorre .track{gap:clamp(28px,3.6vw,56px);align-items:center;animation-duration:24s}
@@ -1808,6 +1785,76 @@ section.rec.chiara .google-voto{background:rgba(255,255,255,.75)!important;borde
 body.sobria .frase-scorre .fs-s{flex:none;width:clamp(18px,2vw,28px);height:clamp(18px,2vw,28px);color:#FF0082}
 body.sobria .frase-scorre:hover .track{animation-play-state:running}
 @media (prefers-reduced-motion:reduce){body.sobria .frase-scorre .track{animation:none}}
+"""
+
+MOODBOARD_CSS = r"""
+/* ===== apertura "moodboard" della home (04/12, Davide). Sfondo: foto di Courtney Hooks su Unsplash (hD6JEgDHTlQ), Licenza Unsplash ===== */
+body>section.mb{position:relative;overflow:hidden;padding:0!important;display:flex;align-items:center;justify-content:center;
+  min-height:max(640px,calc(100svh - 96px));background:#3f6f9e}
+.mb-sfondo{position:absolute;inset:-2%;background:url(../img/moodboard/collina.webp) 50% 72%/cover no-repeat;animation:mb-respiro 18s ease-in-out infinite alternate}
+@keyframes mb-respiro{from{transform:scale(1)}to{transform:scale(1.045) translateY(-.6%)}}
+body .mb .mb-copy{position:relative;z-index:2;text-align:center;padding-top:60px;padding-bottom:40px;pointer-events:none}
+.mb .mb-copy a{pointer-events:auto}
+body .mb .h-copy h1,body .mb .mb-copy h1{color:#fff;text-shadow:0 3px 28px rgba(6,18,40,.55);margin:0 0 26px;line-height:1.06;font-weight:900;font-size:clamp(42px,7.6vw,118px)!important}
+.mb .riga{overflow:visible!important;display:block}
+.mb .riga>span{display:inline-block}
+.mb .pa{display:inline-block;transform-origin:50% 90%}
+.mb-posto{display:inline-block;visibility:hidden;white-space:nowrap;vertical-align:top;font:700 .9em/1 'Bitcount Single','Aileron',sans-serif;letter-spacing:0;word-spacing:-.3em;padding:.17em .34em .2em;margin-top:.04em}
+/* "topic giusto": un adesivo a pillola, gradiente Topiko e bordo bianco */
+.mb .mb-copy .ad{pointer-events:auto}
+.ad.topic .bordo,.ad.topic .retro,.ad.topic .foil{border-radius:999px}
+.ad.topic .foil{inset:var(--b,6px);background:linear-gradient(100deg,#9B03FF,#FF0082 55%,#FF7A2F)}
+.ad.topic .t-t{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Bitcount Single','Aileron',sans-serif;font-weight:700;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 600;line-height:1;word-spacing:-.3em;white-space:nowrap;color:#fff;text-shadow:none;padding-bottom:.04em}
+.ad-colla.topic{border-radius:999px}
+.ad.topic:not(.arrivato){opacity:0}
+body .mb .hero-sub{display:flex;flex-direction:column;align-items:center;gap:22px}
+body .mb .hero-sub p{color:#fff;font-weight:700;font-size:clamp(17px,1.6vw,22px);text-shadow:0 1px 14px rgba(8,20,10,.7);margin:0;max-width:none}
+body .mb .cta{justify-content:center;margin:0}
+body .mb .cta .btn-v{background:rgba(20,16,27,.55)!important;color:#fff!important;border:1px solid rgba(255,255,255,.45)!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+/* velo leggero dietro al titolo e griglia a puntini, come in una lavagna */
+.mb-velo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 50%,rgba(8,20,44,.32),rgba(8,20,44,.14) 55%,transparent 80%),linear-gradient(rgba(8,18,40,.2),transparent 26%,transparent 74%,rgba(10,24,8,.28))}
+.mb-griglia{position:absolute;left:0;right:0;top:-10%;bottom:-40%;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1.5px);background-size:30px 30px}
+/* etichette dei servizi e foto: stesso comportamento degli adesivi */
+.mb .ad{z-index:4}
+.ad.tag .bordo,.ad.tag .retro,.ad.tag .foil{border-radius:12px}
+.ad.tag .foil{inset:0;background:var(--c)}
+.ad.tag .t-i{position:absolute;left:7px;top:7px;bottom:7px;aspect-ratio:1;border-radius:50%;background:var(--i);display:grid;place-items:center}
+.ad.tag .t-i svg{position:static;width:62%;height:62%}
+.ad.tag .t-t{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:flex-end;padding-right:16px;font:700 17px/1 'Aileron',sans-serif;color:#14101B;white-space:nowrap}
+.ad.carta .bordo,.ad.carta .retro,.ad.carta .foil{border-radius:6px}
+.ad.carta .foil{display:none}
+.ad.carta img{position:absolute;left:7px;top:7px;width:calc(100% - 14px);height:calc(100% - 30px);object-fit:cover;border-radius:3px;pointer-events:none}
+.ad.carta .fronte::after{content:"";position:absolute;left:50%;top:0;width:58px;height:18px;margin-left:-29px;background:rgba(255,216,150,.85);transform:rotate(-4deg)}
+.ad-colla.undefined{border-radius:12px}
+/* freccine con il nome */
+.mb-c{position:absolute;left:0;top:0;z-index:30;pointer-events:none;will-change:transform}
+.mb-c>div{animation:mb-galla 3.4s ease-in-out infinite alternate}
+.mb-c svg{display:block;width:24px;height:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.mb-c span{display:inline-block;margin:-3px 0 0 17px;padding:5px 11px;border-radius:999px;font:700 13px/1.1 'Aileron',sans-serif;color:#fff;background:var(--k);box-shadow:0 3px 10px rgba(0,0,0,.25);border:1.5px solid #fff}
+@keyframes mb-galla{from{transform:translate(0,0)}to{transform:translate(6px,9px)}}
+/* post-it */
+.ad.nota .bordo,.ad.nota .retro{border-radius:4px}
+.ad.nota .foil{inset:0;background:linear-gradient(170deg,rgba(255,255,255,.35),transparent 45%),var(--c);border-radius:4px}
+.ad.nota .t-i{position:absolute;left:12px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--i);display:grid;place-items:center}
+.ad.nota .t-i svg{position:static;width:62%;height:62%}
+.ad.nota .t-t{position:absolute;left:12px;right:8px;bottom:12px;font:800 17px/1.15 'Aileron',sans-serif;color:#14101B}
+@media (max-width:1100px){.ad.nota .t-t{font-size:14px;left:9px}.ad.nota .t-i{left:9px;top:9px;width:26px;height:26px}}
+@media (max-width:700px){
+  body>section.mb{min-height:max(740px,calc(100svh - 20px))}
+  body .mb .mb-copy{padding-top:40px;padding-bottom:56px}
+  body .mb .h-copy h1,body .mb .mb-copy h1{font-size:clamp(40px,12.6vw,62px)!important}
+  body .mb .hero-sub{gap:14px}
+  body .mb .hero-sub p{max-width:290px}
+  body .mb .cta{flex-direction:column;align-items:center;gap:10px}
+  .ad.tag .t-t{font-size:13px;padding-right:12px}
+  .ad.tag .t-i{left:5px;top:5px;bottom:5px}
+  .mb-c span{font-size:11px;padding:4px 8px}.mb-c svg{width:19px;height:19px}
+}
+/* sui telefoni l'adesivo sta a capo, al centro */
+@media (max-width:480px){body .mb .mb-copy h1 .mb-posto{display:table;margin:.08em auto 0}}
+@media (prefers-reduced-motion:reduce){.mb-sfondo,.mb-c>div{animation:none}.ad.topic:not(.arrivato){opacity:1}}
+/* sopra il cielo chiaro la barra si scurisce, così le voci si leggono */
+body:has(.mb) .nav:not(.su-chiaro){background-color:rgba(20,16,27,.66)!important}
 """
 
 # ---------- adesivi (04/12, Bryan: "adesivi come nel wrapped di Granola, si tolgono, si mettono e si vede che si scollano") ----------
@@ -1881,11 +1928,17 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   // in = contenitore dove vive (default la sezione). fx/fy = punto dell'elemento (0-1), dx/dy = spostamento in frazioni dell'adesivo.
   // px/pxM = lato lungo su computer/telefono (0 = non c'è). Le chiavi con M valgono sul telefono. t = vecchio modo: dopo la fine del titolo.
   const ELENCO = [
-    // inizio della home: un gruppetto a destra del titolo, come adesivi su un portatile
-    {pag: 'index', img: 'fagiolo', w: 297, h: 300, a: '#scena .sticky', in: '#scena .sticky', fx: .885, fy: .57, fxM: .74, fyM: .83, px: 230, pxM: 128, r: -7},
-    {pag: 'index', img: 'social', w: 357, h: 302, a: '#scena .sticky', in: '#scena .sticky', fx: .86, fy: .28, fxM: .3, fyM: .84, px: 185, pxM: 112, r: 9},
-    {pag: 'index', img: 'video', w: 310, h: 299, a: '#scena .sticky', in: '#scena .sticky', fx: .8, fy: .82, px: 150, pxM: 0, r: 6},
-    {pag: 'index', img: 'scintille', w: 272, h: 289, a: '#scena .sticky', in: '#scena .sticky', fx: .76, fy: .16, fxM: .84, fyM: .17, px: 110, pxM: 78, r: -10},
+    // apertura "moodboard" della home (04/12, Davide): una cosa per freccina, le porta js/moodboard.js
+    {a: '.mb-posto', in: '.mb .mb-copy', parola: 'topic giusto', tipo: 'topic', mb: 9, fx: .5, fy: .5, r: -3},
+    {a: '.mb', in: '.mb', img: 'segno', src: 'data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-4%206%20128%2078%27%20width%3D%27128%27%20height%3D%2778%27%3E%3Cpath%20d%3D%27M6%2062C20%2030%2052%2018%2056%2038s-26%2030-24%2012S62%2020%2080%2034s-14%2038-18%2022S88%2032%20114%2046%27%20fill%3D%27none%27%20stroke%3D%27%23fff%27%20stroke-width%3D%2717%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cpath%20d%3D%27M6%2062C20%2030%2052%2018%2056%2038s-26%2030-24%2012S62%2020%2080%2034s-14%2038-18%2022S88%2032%20114%2046%27%20fill%3D%27none%27%20stroke%3D%27%23FFD84A%27%20stroke-width%3D%277%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E', w: 128, h: 78, mb: 10, fx: .6, fy: .17, fxM: .5, fyM: .128, px: 124, pxM: 76, r: -4},
+    {a: '.mb', in: '.mb', tag: 'Social', ico: 'social', c: '#FFC9E4', i: '#FF0082', nota: 1, mb: 1, chi: 0, fx: 0.165, fy: 0.25, fxM: 0.25, fyM: 0.16, r: -6},
+    {a: '.mb', in: '.mb', tag: 'Shooting', ico: 'shooting', c: '#DCC8FF', i: '#9B03FF', nota: 1, mb: 2, chi: 1, fx: 0.835, fy: 0.23, fxM: 0.73, fyM: 0.2, r: 6},
+    {a: '.mb', in: '.mb', carta: 'img/arco/gapor-scala.jpg', mb: 3, chi: 2, fx: 0.088, fy: 0.66, px: 138, pxM: 0, r: -7},
+    {a: '.mb', in: '.mb', carta: 'img/arco/koloro-bowl.jpg', mb: 4, chi: 3, fx: 0.915, fy: 0.55, px: 132, pxM: 0, r: 7},
+    {a: '.mb', in: '.mb', tag: 'Sito web', ico: 'sito', c: '#C4E2FF', i: '#2F7BE0', nota: 1, mb: 5, chi: 4, fx: 0.245, fy: 0.835, fxM: 0.27, fyM: 0.83, r: 4},
+    {a: '.mb', in: '.mb', tag: 'Inserzioni Meta', ico: 'meta', c: '#FFE680', i: '#B7790A', nota: 1, mb: 6, chi: 5, fx: 0.755, fy: 0.835, fxM: 0.66, fyM: 0.89, r: -4},
+    {a: '.mb', in: '.mb', img: 'social', w: 357, h: 302, mb: 7, chi: 6, fx: 0.37, fy: 0.185, fxM: 0.13, fyM: 0.745, px: 112, pxM: 66, r: -9},
+    {a: '.mb', in: '.mb', img: 'fagiolo', w: 297, h: 300, mb: 8, chi: 7, fx: 0.915, fy: 0.84, fxM: 0.9, fyM: 0.79, px: 140, pxM: 66, r: 8},
     // FAQ: gli occhi guardano le domande
     {pag: 'index', img: 'occhi', w: 286, h: 272, a: '#faq .faq-t h2', in: '#faq .faq-t', fx: .55, fy: 0, dy: -.55, px: 130, pxM: 0, r: -6},
     // chi siamo: la mascotte accanto al titolo centrato
@@ -1901,6 +1954,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     // chiusura di ogni pagina: la freccia indica "Scrivici ora"
     {img: 'freccia', w: 327, h: 268, a: '.cta-unica .btn', fx: 1, fy: .5, dx: .9, dy: 0, px: 150, pxM: 92, r: -135},
   ];
+  const SERV = {social: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',shooting: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',sito: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/>',meta: '<path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/>',seo: '<circle cx="11" cy="11" r="6"/><path d="m16 16 5 5"/>',brand: '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'};
   const PAG = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let S = innerWidth < 700 ? 74 : 112;
@@ -1928,7 +1982,8 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   const crea = def => {
     if (def.pag && def.pag !== PAG) return;
     const tel = innerWidth < 700;
-    if (def.img && def.px != null && !(tel ? def.pxM : def.px)) return;
+    if ((def.img || def.carta) && def.px != null && !(tel ? def.pxM : def.px)) return;
+    if (def.carta && innerWidth < 1000) return;  // sui tablet le foto coprirebbero i bottoni
     const titolo = def.t ? [...document.querySelectorAll('h1, h2')].find(x => pulito(x).startsWith(def.t)) : ancora(def);
     if (!titolo) return;
     const sez = def.in ? document.querySelector(def.in) : titolo.closest('section');
@@ -1940,10 +1995,32 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     el.innerHTML = '<div class="fronte"><div class="bordo"></div><div class="foil"></div></div><div class="retro"></div>';
     const fronte = el.firstChild, retro = el.lastChild;
     let w = S, h = S;
-    if (def.img) {
+    if (def.parola) {
+      el.className = 'ad topic';
+      const cs = getComputedStyle(titolo);
+      w = titolo.offsetWidth; h = titolo.offsetHeight;
+      fronte.insertAdjacentHTML('beforeend', `<span class="t-t" style="font-size:${cs.fontSize}">${def.parola}</span>`);
+    } else if (def.tag && def.nota && !tel) {
+      el.className = 'ad nota';
+      el.style.setProperty('--c', def.c); el.style.setProperty('--i', def.i);
+      w = h = innerWidth < 1100 ? 100 : 122;
+      fronte.insertAdjacentHTML('beforeend', `<i class="t-i"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${SERV[def.ico]}</svg></i><span class="t-t">${def.tag}</span>`);
+    } else if (def.tag) {
+      el.className = 'ad tag';
+      el.style.setProperty('--c', def.c); el.style.setProperty('--i', def.i);
+      h = tel ? 36 : 50;
+      const m = document.createElement('canvas').getContext('2d'); m.font = `700 ${tel ? 13 : 17}px Aileron`;
+      w = Math.ceil(m.measureText(def.tag).width + h * 1.55);
+      fronte.insertAdjacentHTML('beforeend', `<i class="t-i"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${SERV[def.ico]}</svg></i><span class="t-t">${def.tag}</span>`);
+    } else if (def.carta) {
+      el.className = 'ad carta';
+      w = def.px; h = Math.round(def.px * 1.22);
+      fronte.insertAdjacentHTML('beforeend', `<img src="${def.carta}" alt="" draggable="false">`);
+    } else if (def.img) {
       el.className = 'ad foto';
-      el.style.setProperty('--m', `url(img/adesivi/${def.img}.webp) center/100% 100% no-repeat`);
-      fronte.innerHTML = `<img src="img/adesivi/${def.img}.webp" alt="" draggable="false">`;
+      const src = def.src || `img/adesivi/${def.img}.webp`;
+      el.style.setProperty('--m', `url("${src}") center/100% 100% no-repeat`);
+      fronte.innerHTML = `<img src="${src}" alt="" draggable="false">`;
       const k = def.px != null ? (tel ? def.pxM : def.px) / Math.max(def.w, def.h) : K();
       w = Math.round(def.w * k); h = Math.round(def.h * k);
     } else if (def.tipo === 'tondo') {
@@ -1990,7 +2067,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     const ost = testo(a.sez);
     a.sez.querySelectorAll('button, .btn, input, textarea, select, label').forEach(m => { if (!m.closest('.ad')) { const q = m.getBoundingClientRect(); if (q.width > 2) ost.push(q); } });
     const tocca = ost.some(q => q.right > cx - a.w * .42 && q.left < cx + a.w * .42 && q.bottom > cy - a.h * .42 && q.top < cy + a.h * .42);
-    a.el.style.visibility = tocca ? 'hidden' : '';
+    a.el.style.visibility = tocca && !d.mb ? 'hidden' : '';  // nell'apertura le posizioni sono scelte a mano
     a.x = cx - a.w / 2 - s.left; a.y = cy - a.h / 2 - s.top;
   };
 
@@ -2075,7 +2152,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   const colla = a => {
     const g = document.createElement('div'); g.className = 'ad-colla ' + a.def.tipo;
     g.style.cssText = `width:${a.w}px;height:${a.h}px;left:0;top:0;transform:translate(${a.x}px,${a.y}px) rotate(${a.rot}deg)`;
-    if (a.def.img) { g.style.webkitMask = g.style.mask = `url(img/adesivi/${a.def.img}.webp) center/100% 100% no-repeat`; }
+    if (a.def.img) { g.style.webkitMask = g.style.mask = a.el.style.getPropertyValue('--m'); }
     if (a.def.tipo === 'logo') { g.style.webkitMask = g.style.mask = 'url(img/adesivi/logo-bordo.png) center/100% 100% no-repeat'; }
     a.sez.appendChild(g);
     requestAnimationFrame(() => requestAnimationFrame(() => { g.style.opacity = 0; }));
@@ -2099,6 +2176,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
         if (dist > S * .38) {
           // si stacca: lascia il segno della colla, la piega torna giù e l'adesivo vola sopra la pagina
           a.staccato = true; colla(a); a.peelT = 0; a.liftT = 1;
+          const t = (el.style.translate || '').split(' ').map(parseFloat); a.x += t[0] || 0; a.y += t[1] || 0; el.style.translate = '';
           const r = a.sez.getBoundingClientRect();
           a.x += r.left; a.y += r.top; el.classList.add('vola'); document.body.appendChild(el);
           ox = sx - a.x; oy = sy - a.y;
@@ -2125,7 +2203,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
       a.preso = false;
       removeEventListener('pointermove', muovi); removeEventListener('pointerup', lascia); removeEventListener('pointercancel', lascia);
       if (!a.staccato) { a.peelT = e.pointerType === 'mouse' ? S * .12 : 0; a.liftT = 0; sveglia(); return; }
-      a.staccato = false; a.rot += a.tilt; a.tilt = 0; a.mosso = true;
+      a.staccato = false; a.rot += a.tilt; a.tilt = 0; a.mosso = true; a.base = window.__quanto ? window.__quanto() : 0;
       // si riattacca nella sezione sotto il dito
       el.style.visibility = 'hidden';
       const sotto = document.elementFromPoint(e.clientX, e.clientY);
@@ -2143,11 +2221,12 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   };
 
   const rifai = () => { tutti.forEach(a => { piazza(a); disegna(a); }); };
-  const parti = () => { ELENCO.forEach(crea); rifai(); };
+  const parti = () => { ELENCO.forEach(crea); rifai(); window.__mb = {tutti, disegna, piazza, sveglia}; dispatchEvent(new Event('adesivi-pronti')); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(parti, 300));
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
     S = innerWidth < 700 ? 74 : 112;
     tutti.forEach(a => { if (!a.def.img) return; const k = a.def.px != null ? (innerWidth < 700 ? a.def.pxM : a.def.px) / Math.max(a.def.w, a.def.h) : K(); if (!k) return; a.w = Math.round(a.def.w * k); a.h = Math.round(a.def.h * k); a.el.style.width = a.w + 'px'; a.el.style.height = a.h + 'px'; });
+    tutti.forEach(a => { if (!a.def.parola) return; const t = a.titolo; a.w = t.offsetWidth; a.h = t.offsetHeight; a.el.style.width = a.w + 'px'; a.el.style.height = a.h + 'px'; a.fronte.querySelector('.t-t').style.fontSize = getComputedStyle(t).fontSize; });
     rifai();
   }, 150); });
   addEventListener('load', () => setTimeout(rifai, 400));
@@ -2157,7 +2236,137 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
 """
 (QUI / "js/adesivi.js").write_text(ADESIVI_JS, encoding="utf-8")
 
-(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS + SOBRIA_CSS + ADESIVI_CSS, encoding="utf-8")
+# apertura "moodboard" della home: le otto freccine, la parola adesiva e il movimento allo scorrimento
+(QUI / "js/moodboard.js").write_text(r"""// apertura "moodboard" della home: in otto, ognuno con la sua freccina (come in Figma): entrano piano, appoggiano la loro cosa, si salutano ed escono.
+// Scorrendo, foto, etichette e adesivi si muovono più in fretta dello sfondo.
+(() => {
+  const sez = document.getElementById('moodboard');
+  if (!sez) return;
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stile = document.createElement('style');
+  document.head.appendChild(stile);
+  if (!calma) stile.textContent = '.mb .ad.portato:not(.arrivato){opacity:0}';
+
+  // nome, colore, dove si ferma se non ha niente in mano (frazioni della sezione)
+  const CHI = [
+    ['Davide', '#9B03FF', [.30, .27]], ['Chiara', '#FF0082', [.70, .26]], ['Bryan', '#E8641B', [.17, .45]], ['Barbara', '#2F7BE0', [.83, .45]],
+    ['Fabio', '#0E9488', [.16, .70]], ['Francesco', '#14101B', [.83, .70]], ['Irene', '#C43FD0', [.34, .83]], ['Samuele', '#B7790A', [.66, .83]],
+  ];
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const dolce = t => -(Math.cos(Math.PI * t) - 1) / 2;
+  const arriva = t => 1 - Math.pow(1 - t, 3);
+  const aspetta = ms => new Promise(f => setTimeout(f, ms));
+  const muovi = (ms, passo) => new Promise(fatto => {
+    let da = null;
+    const giro = ora => { if (da === null) da = ora; const t = Math.min(1, (ora - da) / ms); passo(t); t < 1 ? requestAnimationFrame(giro) : fatto(); };
+    requestAnimationFrame(giro);
+  });
+  // percorso morbido, curvo come una mano vera
+  const curva = (A, B, piega, t) => {
+    const mx = (A.x + B.x) / 2 - (B.y - A.y) * piega, my = (A.y + B.y) / 2 + (B.x - A.x) * piega, u = 1 - t;
+    return {x: u * u * A.x + 2 * u * t * mx + t * t * B.x, y: u * u * A.y + 2 * u * t * my + t * t * B.y};
+  };
+
+  addEventListener('adesivi-pronti', () => {
+    const {tutti, disegna, piazza} = window.__mb;
+    const cose = tutti.filter(a => a.def.mb);
+    parallasse(tutti);
+    const parola = tutti.find(a => a.def.parola);
+    if (parola && calma) parola.el.classList.add('arrivato');
+    if (calma) return;
+    if (parola) incolla(parola);
+    cose.forEach(a => { if (a.def.chi != null) a.el.classList.add('portato'); });
+    // gli altri adesivi saltano fuori da soli
+    cose.filter(a => a.def.chi == null && !a.def.parola).forEach((a, i) => a.el.animate([{opacity: 0, scale: .2}, {opacity: 0, scale: .2, offset: .01}, {opacity: 1, scale: 1.14, offset: .65}, {opacity: 1, scale: 1}], {duration: 700, delay: 1900 + i * 380, easing: 'ease-out', fill: 'backwards'}));
+
+    const inizio = performance.now(), USCITA = 3800;
+    const W = () => sez.offsetWidth, H = () => sez.offsetHeight;
+    CHI.forEach(([nome, colore, posto], k) => {
+      const mie = cose.filter(a => a.def.chi === k);
+      const c = document.createElement('div');
+      c.className = 'mb-c'; c.setAttribute('aria-hidden', 'true'); c.style.setProperty('--k', colore);
+      c.innerHTML = `<div><svg viewBox="0 0 24 24"><path d="M3 2l7.5 19 2.4-8.1L21 10.5z" fill="${colore}" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span>${nome}</span></div>`;
+      sez.appendChild(c);
+      const sinistra = posto[0] < .5, alto = posto[1] < .55;
+      const fuori = () => ({x: sinistra ? -150 : W() + 70, y: H() * (alto ? posto[1] - .22 : posto[1] + .22)});
+      let q = fuori();
+      const metti = p => { q = p; c.style.transform = `translate(${p.x}px,${p.y}px)`; };
+      metti(q);
+      (async () => {
+        await aspetta(250 + k * 130);
+        const viso = sez.querySelector(`.mb-visi [data-chi="${k}"]`);
+        const a = mie[0];
+        if (a && !a.preso) {
+          const fine = {x: a.x, y: a.y}, presa = {x: a.w * .62, y: a.h * .6};
+          const via = {x: sinistra ? -a.w - 150 : W() + 90, y: fine.y + (alto ? -H() * .2 : H() * .18)};
+          a.mosso = true; a.x = via.x; a.y = via.y; a.lift = a.liftT = .8; disegna(a); a.el.classList.add('arrivato');
+          if (viso) viso.classList.add('qui');
+          await muovi(1750, t => {
+            const p = curva(via, fine, (sinistra ? 1 : -1) * .16, arriva(t));
+            a.x = p.x; a.y = p.y; a.tilt = (sinistra ? 1 : -1) * 9 * (1 - t) * Math.sin(t * Math.PI * 1.5 + .6);
+            disegna(a); metti({x: p.x + presa.x, y: p.y + presa.y});
+          });
+          a.x = fine.x; a.y = fine.y; a.tilt = 0; a.lift = a.liftT = 0; a.mosso = false; piazza(a); disegna(a);
+          a.el.animate([{scale: 1.09}, {scale: .97}, {scale: 1}], {duration: 380, easing: 'ease-out'});
+          const da = q, meta = {x: da.x + (sinistra ? 26 : -34), y: da.y + 30};
+          await muovi(450, t => metti(curva(da, meta, .2, dolce(t))));
+        } else {
+          if (a) a.el.classList.add('arrivato');
+          if (viso) viso.classList.add('qui');
+          const da = q;
+          await muovi(2000, t => metti(curva(da, {x: posto[0] * W(), y: posto[1] * H()}, (sinistra ? 1 : -1) * .18, arriva(t))));
+        }
+        // restano un momento tutte insieme, poi escono una alla volta
+        await aspetta(Math.max(0, USCITA + k * 110 - (performance.now() - inizio)));
+        const da = q, meta = fuori();
+        await muovi(1250, t => { metti(curva(da, meta, (sinistra ? -1 : 1) * .2, dolce(t))); c.style.opacity = t > .75 ? (1 - t) * 4 : 1; });
+        c.remove();
+      })();
+    });
+  });
+
+  // "topic giusto": cade sulla scritta con un angolo ancora sollevato, poi la piega si stende
+  async function incolla(a) {
+    const {disegna, piazza, sveglia} = window.__mb;
+    await aspetta(1250);                       // il resto del titolo è già salito
+    if (a.preso) return;
+    piazza(a); a.peel = a.peelT = a.h * .85; a.n = [.7071, .7071]; disegna(a);
+    a.el.classList.add('arrivato');
+    a.el.animate([{opacity: 0, scale: 1.45, rotate: '-7deg'}, {opacity: 1, scale: .96, rotate: '1deg', offset: .72}, {opacity: 1, scale: 1, rotate: '0deg'}], {duration: 480, easing: 'cubic-bezier(.3,.7,.3,1)'});
+    await aspetta(380);
+    if (!a.preso) { a.peelT = 0; sveglia(); }
+  }
+
+  // profondità: lo sfondo resta indietro, il resto corre di più
+  function parallasse(tutti) {
+    if (calma) return;
+    const sfondo = sez.querySelector('.mb-sfondo'), griglia = sez.querySelector('.mb-griglia'), copia = sez.querySelector('.mb-copy');
+    const fissi = [...sez.querySelectorAll('.mb-d, .mb-visi')];
+    const p = () => Math.max(0, Math.min(scrollY, sez.offsetHeight * 1.2));
+    const velocita = i => [.34, .16, .27, .09, .22, .40, .13, .30][i % 8];
+    let giro = false;
+    const disegnaP = () => {
+      giro = false; const y = p();
+      sfondo.style.translate = `0 ${(y * .5).toFixed(1)}px`;
+      griglia.style.translate = `0 ${(y * .24).toFixed(1)}px`;
+      copia.style.translate = `0 ${(y * .14).toFixed(1)}px`;
+      copia.style.opacity = Math.max(0, 1 - y / sez.offsetHeight * .9).toFixed(3);
+      tutti.forEach((a, i) => {
+        if (!a.def.mb || (a.preso && a.staccato)) return;
+        if (a.sez !== sez) { a.el.style.translate = ''; return; }
+        const d = y - (a.base || 0), k = velocita(i), lato = (a.def.fx || .5) - .5;
+        a.el.style.translate = `${(d * lato * .22).toFixed(1)}px ${(-d * k).toFixed(1)}px`;
+      });
+      fissi.forEach((e, i) => { if (!e.classList.contains('mb-visi')) e.style.translate = `0 ${(-y * velocita(i + 3)).toFixed(1)}px`; });
+    };
+    addEventListener('scroll', () => { if (!giro) { giro = true; requestAnimationFrame(disegnaP); } }, {passive: true});
+    window.__quanto = p;
+    disegnaP();
+  }
+})();
+""", encoding="utf-8")
+
+(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS + SOBRIA_CSS + ADESIVI_CSS + MOODBOARD_CSS, encoding="utf-8")
 
 # ---------- script ----------
 script_vetro = re.search(r'<svg id="lenti".*?</svg>\n<script>(.*?)</script>', SRC, re.S).group(1)
@@ -2474,66 +2683,6 @@ if (mb) {
 
 // le fasce che scorrono da sole si fermano quando non sono sullo schermo
 document.querySelectorAll('.track, .rec-track').forEach(t => new IntersectionObserver(es => t.classList.toggle('fermo', !es[0].isIntersecting)).observe(t.parentElement));
-// home, "topic giusto": il logo si gonfia, scrive la parola lettera per lettera, poi la parola si colora (prova in prove/topic-giusto/)
-(() => {
-  const w = document.querySelector('.h-copy em.tg-w');
-  if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const PAROLA = w.textContent.trim(), dopo = (ms, f) => setTimeout(f, ms);
-  w.setAttribute('aria-label', PAROLA);
-  w.innerHTML = [...PAROLA].map(c => c === ' ' ? '<span class="tg-spazio"></span>' : `<span class="tg-l" aria-hidden="true">${c}</span>`).join('')
-    + '<span class="tg-logo"><i></i></span>' + '<span class="tg-stella"></span>'.repeat(6);
-  w.classList.add('tg-on');
-  const gioca = () => {
-    // misure con le lettere già gonfie (a puntini piccoli sono più strette); il gradiente va da un capo all'altro della parola
-    w.classList.add('misura');
-    const L = [...w.querySelectorAll('.tg-l')], W = w.offsetWidth;
-    L.forEach(l => { l.style.setProperty('--bw', W + 'px'); l.style.setProperty('--bx', -l.offsetLeft + 'px'); l._x = l.offsetLeft; l._w = l.offsetWidth; });
-    w.classList.remove('misura');
-    const logo = w.querySelector('.tg-logo'), em = w.getBoundingClientRect().height, T0 = 650, PASSO = 85;
-    const x = l => l._x + l._w * .5 - logo.offsetWidth * .4, fineX = x(L[L.length - 1]);  // atterra seduto sull'ultima lettera: a destra c'è l'adesivo
-    // la riga ha una maschera per l'entrata del testo: quando parte il logo si apre, sennò il logo seduto sulla lettera resta tagliato
-    dopo(T0 - 20, () => { const r = w.closest('.riga'); if (r) r.style.overflow = 'visible'; });
-    dopo(T0, () => logo.animate([
-      {opacity: 0, transform: 'scale(0) rotate(-30deg)'},
-      {opacity: 1, transform: 'scale(1.35,1.2) rotate(8deg)', offset: .55},
-      {opacity: 1, transform: 'scale(.9,1.06) rotate(-4deg)', offset: .8},
-      {opacity: 1, transform: 'scale(1) rotate(0)'}], {duration: 560, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards'}));
-    dopo(T0 + 520, () => {
-      logo.animate([{opacity: 1, transform: 'translateX(0) translateY(0) rotate(0)'},
-        ...L.map((l, i) => ({transform: `translateX(${x(l)}px) translateY(-${.32 * em}px) rotate(${(i + 1) * 40}deg)`, offset: (i + 1) / (L.length + 1)})),
-        {opacity: 1, transform: `translateX(${fineX}px) translateY(-${.32 * em}px) rotate(${(L.length + 1) * 40}deg)`}],
-        {duration: PASSO * (L.length + 1), easing: 'linear', fill: 'forwards'});
-      L.forEach((l, i) => dopo(PASSO * (i + .6), () => l.classList.add('su')));
-    });
-    const T1 = T0 + 520 + PASSO * (L.length + 1), at = (y, extra = '') => `translateX(${fineX}px) translateY(${y * em}px) ${extra}`;
-    dopo(T1, () => logo.animate([
-      {transform: at(-.32, 'rotate(0)')}, {transform: at(-.95, 'rotate(-12deg) scale(1.05)'), offset: .45},
-      {transform: at(-.5, 'scale(1.25,.75)'), offset: .75}, {transform: at(-.6, 'scale(.95,1.08)'), offset: .88}, {transform: at(-.56, 'scale(1)')}],
-      {duration: 620, easing: 'ease-out', fill: 'forwards'}));
-    dopo(T1 + 650, () => L.forEach((l, i) => dopo(i * 55, () => l.classList.add('colore'))));
-    dopo(T1 + 650 + L.length * 55 + 350, () => {
-      logo.animate([{transform: at(-.56, 'scale(1)'), opacity: 1}, {transform: at(-.56, 'scale(1.3)'), opacity: 1, offset: .35}, {transform: at(-.56, 'scale(0)'), opacity: 0}],
-        {duration: 420, easing: 'ease-in', fill: 'forwards'});
-      const cx = fineX + logo.offsetWidth * .4, cy = logo.offsetTop + logo.offsetHeight * .5 - .56 * em;
-      w.querySelectorAll('.tg-stella').forEach((s, k) => {
-        const a = k / 6 * Math.PI * 2 - .3, d = em * (.55 + (k % 2) * .25);
-        s.style.left = cx + 'px'; s.style.top = cy + 'px';
-        s.animate([{opacity: 1, transform: 'translate(-50%,-50%) scale(.3)'},
-          {opacity: 1, transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(1) rotate(45deg)`, offset: .6},
-          {opacity: 0, transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.2}px),calc(-50% + ${Math.sin(a) * d * 1.2}px)) scale(.4) rotate(90deg)`}],
-          {duration: 700, delay: 120, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards'});
-      });
-    });
-  };
-  // a gioco finito, col mouse sopra ogni lettera si rigonfia
-  w.addEventListener('pointerover', e => {
-    const l = e.target.closest('.tg-l'); if (!l || !l.classList.contains('colore')) return;
-    l.classList.remove('puf'); void l.offsetWidth; l.classList.add('puf');
-  });
-  // prima di misurare deve esserci il carattere a punti
-  const f = document.fonts ? document.fonts.load('700 100px "Bitcount Single"', PAROLA) : Promise.resolve();
-  f.then(gioca, gioca);
-})();
 // barra in alto: sopra le sezioni chiare il vetro diventa chiaro e le scritte scure
 (() => {
   const n = document.querySelector('.nav'); if (!n) return; let t = 0;
@@ -2736,7 +2885,7 @@ def pagina(nome, titolo, attiva, corpo, scena=False, sobria=False):
 <script src="js/topiko.js"></script>
 {'<script src="js/scena.js"></script>' if scena else ''}
 <script src="js/leggero.js"></script>
-{'<script src="js/servizi.js"></script>' if 'servizi-g' in corpo else ''}{'<script src="js/anello.js"></script>' if 'ta-anello' in corpo else ''}{'<script src="js/arco.js"></script>' if 'id="arco"' in corpo else ''}{'<script src="js/mondo.js"></script><script src="js/finestra.js"></script>' if 'data-mondo' in corpo else ''}{'<script src="js/portfolio.js"></script>' if 'id="portfolio"' in corpo else ''}{'<script src="js/ruota.js"></script>' if 'id="rot"' in corpo else ''}{'<script src="vendor/matter.min.js"></script><script src="js/pillole.js"></script>' if 'id="pil"' in corpo else ''}{'<script src="js/passi.js"></script>' if 'id="come-lavoriamo"' in corpo else ''}<script src="js/adesivi.js"></script>
+{'<script src="js/servizi.js"></script>' if 'servizi-g' in corpo else ''}{'<script src="js/anello.js"></script>' if 'ta-anello' in corpo else ''}{'<script src="js/arco.js"></script>' if 'id="arco"' in corpo else ''}{'<script src="js/mondo.js"></script><script src="js/finestra.js"></script>' if 'data-mondo' in corpo else ''}{'<script src="js/portfolio.js"></script>' if 'id="portfolio"' in corpo else ''}{'<script src="js/ruota.js"></script>' if 'id="rot"' in corpo else ''}{'<script src="vendor/matter.min.js"></script><script src="js/pillole.js"></script>' if 'id="pil"' in corpo else ''}{'<script src="js/passi.js"></script>' if 'id="come-lavoriamo"' in corpo else ''}{'<script src="js/moodboard.js"></script>' if 'id="moodboard"' in corpo else ''}<script src="js/adesivi.js"></script>
 {'<script src="js/entra.js"></script>' if 'data-entra' in corpo else ''}
 {'<script src="js/recensioni.js"></script>' if 'recensioni-google' in corpo else ''}
 {'<script src="js/valuta.js"></script>' if 'id="valuta"' in corpo else ''}
@@ -2792,7 +2941,6 @@ def _dim_png(f):
     # larghezza e altezza di un PNG, lette dall'intestazione
     with open(QUI / f"img/clienti/{f}.png", "rb") as fp:
         return struct.unpack(">II", fp.read(24)[16:24])
-scena, _ = tra('<section class="scena"', "</section>")
 # fascia "Lavoriamo con": per togliere o aggiungere un cliente basta questa lista (nome, file, altezza in px)
 LOGHI = [("Tecnoproject", "tecnoproject", 62), ("Gapor", "gapor", 30), ("Koloro", "koloro", 50),
          ("Unimotor", "unimotor", 26), ("Il Porto", "ilporto", 48), ("Sfojart", "sfojart", 50)]
@@ -2823,21 +2971,25 @@ rec = f"""<section class="rec chiara">
   </div>
 </section>"""
 
-for a, b in [('href="#contatti"', 'href="contatti.html"'), ('href="#valuta"', 'href="analisi.html"')]:
-    scena = scena.replace(a, b)
-scena = re.sub(r'\s*<div class="step [^>]*>.*?</div>', '', scena, flags=re.S)
-scena = re.sub(r'\s*<div class="prog">.*?</div>', '', scena, flags=re.S)
-scena = re.sub(r'\s*<canvas id="gl"[^>]*></canvas>', '', scena)  # via il logo 3D che ruota (04/12, Bryan)
-# titolo della home come nel Figma (26/11): a sinistra, senza etichetta, "topic giusto" senza punto in Bitcount col gradiente
-for a, b in [('      <div class="eyebrow h-in">Agenzia di comunicazione per PMI</div>\n', ''),
-             ('<span>Il tuo brand,</span>', '<span>Il tuo brand</span>'),
-             ('nel <em>topic giusto.</em>', 'nel <em class="grad-t tg-w">topic giusto</em>'),  # tg-w: animazione del 04/12 (prova in prove/topic-giusto/)
-             ('Seguiamo la comunicazione delle piccole e medie imprese, dai social alle fiere. Parli con una persona sola, che conosce la tua azienda e coordina chi ci lavora.', 'Un referente unico per tutta la tua comunicazione.'),
-             ('Parliamo del tuo progetto', 'Raccontaci la tua azienda'),
-             ('Fai valutare il tuo profilo</a>', 'Analizziamo il tuo sito, gratis</a>')]:
-    assert a in scena, a
-    scena = scena.replace(a, b)
-
+# apertura della home (04/12, Davide): lavagna "moodboard" su una foto vera; testi del Figma. Stile in MOODBOARD_CSS, movimento in js/moodboard.js
+apertura = f'''<section class="mb" id="moodboard">
+  <div class="mb-sfondo" aria-hidden="true"></div>
+  <div class="mb-velo" aria-hidden="true"></div>
+  <div class="mb-griglia" aria-hidden="true"></div>
+  <div class="wrap h-copy mb-copy">
+    <h1 aria-label="Il tuo brand nel topic giusto">
+      <span class="riga"><span><span class="pa">Il tuo</span> <span class="pa">brand</span></span></span>
+      <span class="riga"><span><span class="pa">nel</span> <span class="mb-posto" aria-hidden="true">topic giusto</span></span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="h-in">Un referente unico per tutta la tua comunicazione.</p>
+      <div class="cta h-in">
+        <a class="btn btn-g mag" href="contatti.html">Raccontaci la tua azienda {FRECCIA}</a>
+        <a class="btn btn-v mag" href="analisi.html">Analizziamo il tuo sito, gratis</a>
+      </div>
+    </div>
+  </div>
+</section>'''
 # card della home con il link al caso
 CASI = {"Gapor": "caso-gapor.html", "Insmile": "caso-insmile.html", "Koloro": "caso-koloro.html"}
 for nome_c, pag in CASI.items():
@@ -3224,7 +3376,7 @@ home_faq = f"""<section class="sezione chiara faq" id="faq" aria-label="Ci chied
   <script type="application/ld+json">{_faq_ld}</script>
 </section>"""
 pagina("index.html", "Topiko Lab", "index.html",
-       "\n".join([scena, home_frase, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_faq, home_analisi_c]), scena=True, sobria=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
+       "\n".join([apertura, home_frase, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_faq, home_analisi_c]), sobria=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
 
 # come lavoriamo: passi della pagina Servizi, con la curva che si accende scorrendo (js/passi.js)
 # testi presi parola per parola dal Figma (26/11): titolo, descrizione e, dove c'è, i sotto-passi
