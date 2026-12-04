@@ -2495,6 +2495,9 @@ clienti = f'''<section class="clienti" aria-label="Clienti">
 casi, _ = tra('<section class="casi"', "</section>")
 proposta, _ = tra('<section class="proposta"', "</section>")
 valuta, _ = tra('<section class="valuta"', "</section>")
+# analisi dal sito (04/12, Bryan): il modulo chiede il sito e da lì troviamo i social
+valuta = valuta.replace('<label class="t">Profilo Instagram<input type="text" placeholder="@nomeprofilo"></label>',
+                        '<label class="t">Sito web<input type="text" inputmode="url" autocomplete="url" placeholder="www.tuaazienda.it"></label>')
 MAPS = "https://www.google.com/maps/place/Topiko+lab/@44.6986948,10.4424187,17z/data=!4m8!3m7!1s0x4780111272d00c4f:0x8bcaed3398cb4b48!8m2!3d44.6986948!4d10.4424187!9m1!1b1!16s%2Fg%2F11xdtfkbgk"
 rec = f"""<section class="rec chiara">
   <div class="wrap">
@@ -2739,7 +2742,7 @@ SOST = [
  ("Abbiamo scelto un font e una palette calda, e scriviamo con il tono lento del locale. Foto e video li facciamo noi, nel locale.", "Il profilo era una raccolta di locandine, ognuna diversa dall'altra. Abbiamo scelto colori e carattere uguali per tutti i post. Foto e video di piatti e sala li abbiamo girati nel locale."),
  ("<h3>Perché comprare da un installatore e non da un altro</h3>", "<h3>Uscire dalla guerra dei prezzi</h3>"),
  ("Abbiamo studiato nove concorrenti della zona e le domande che le persone fanno nei commenti. Su quello abbiamo scritto il brand book e impostato le campagne.", "Quasi tutti i concorrenti competono sul prezzo. Abbiamo costruito la strategia per far scegliere Tecnoproject per la competenza."),
- ("Mandaci il link del tuo profilo Instagram. Ti rispondiamo con un punteggio e le prime cose da sistemare, poi se vuoi ne parliamo in una call.", "Il tempo di un caffè per compilare. Il report lo mettiamo in forno noi: entro 24 ore hai il voto su 100."),
+ ("Mandaci il link del tuo profilo Instagram. Ti rispondiamo con un punteggio e le prime cose da sistemare, poi se vuoi ne parliamo in una call.", "Il tempo di un caffè per compilare: nome, sito ed email. Il report lo mettiamo in forno noi: entro 24 ore hai il voto su 100."),
  ("Il link del profilo Instagram dell'azienda e una mail a cui risponderti.", "Ci scrivi il nome dell'azienda, il profilo Instagram e un'email per la risposta."),
  ("Bio, griglia, contenuti e numeri, con lo stesso metodo che usiamo per i clienti.", "Controlliamo la bio, i contenuti pubblicati e i numeri del profilo."),
  ("Un punteggio su 100 e le prime cose da sistemare.", "Ti arriva un voto su 100 e le prime cose da sistemare."),
@@ -3115,7 +3118,7 @@ chi_corpo += "\n" + team + "\n" + rec.replace('Cosa dicono <span class="grad-t">
 pagina("chi-siamo.html", "Chi siamo · Topiko Lab", "chi-siamo.html", chi_corpo)
 
 analisi_corpo = ph_hero("Analisi gratuita", "Che voto prende", "la tua comunicazione online?",  # parole di Bryan 04/12: valutiamo Instagram e la comunicazione in generale
-                        "Il tempo di un caffè per compilare. Il report lo mettiamo in forno noi: entro 24 ore hai il voto su 100.")
+                        "Il tempo di un caffè per compilare: nome, sito ed email. Il report lo mettiamo in forno noi: entro 24 ore hai il voto su 100.")
 # titolo e frase stanno nell'apertura, come nelle altre pagine: nel riquadro restano voto e modulo
 valuta_analisi = re.sub(r'\s*<div class="eyebrow">Analisi gratuita</div>\s*<h2>.*?</h2>\s*<p>.*?</p>', '', valuta, count=1, flags=re.S)
 analisi_corpo += f'''
@@ -3124,8 +3127,8 @@ analisi_corpo += f'''
   <div class="wrap">
     <div class="eyebrow rv">Come funziona</div>
     <div class="passi-g">
-      <div class="rv"><b>01</b><h3>Mandi il profilo</h3><p>Il link del profilo Instagram dell'azienda e una mail a cui risponderti.</p></div>
-      <div class="rv"><b>02</b><h3>Lo guardiamo</h3><p>Bio, griglia, contenuti e numeri, con lo stesso metodo che usiamo per i clienti.</p></div>
+      <div class="rv"><b>01</b><h3>Mandi il sito</h3><p>Scrivi il nome dell'azienda, l'indirizzo del sito e una mail per la risposta.</p></div>
+      <div class="rv"><b>02</b><h3>Lo guardiamo</h3><p>Dal sito troviamo i tuoi social. Se c'è Instagram, controlliamo Instagram e il sito. Se Instagram manca o non si può leggere, l'analisi la fa il team a mano.</p></div>
       <div class="rv"><b>03</b><h3>Ricevi il voto</h3><p>Un punteggio su 100 e le prime cose da sistemare.</p></div>
       <div class="rv"><b>04</b><h3>Se vuoi, ne parliamo</h3><p>Una call per capire da dove partire.</p></div>
     </div>
@@ -3216,8 +3219,8 @@ privacy_corpo += f"""
 <h2>2. Quali dati raccogliamo</h2>
 <ul class="legale">
 <li><b>Modulo Contatti:</b> nome, azienda e recapiti, più il testo del tuo messaggio.</li>
-<li><b>Analisi gratuita:</b> azienda, email e nome del profilo Instagram che indichi.</li>
-<li><b>Dati pubblici del profilo Instagram:</b> nome, bio e sito. Del profilo vediamo anche follower e foto. Dei post vediamo numero, date, like e commenti. Questi dati arrivano da Meta, tramite le sue API.</li>
+<li><b>Analisi gratuita:</b> nome dell'azienda, indirizzo del sito ed email.</li>
+<li><b>Dati letti dal sito e dai social:</b> dal sito leggiamo solo la pagina che indichi: i link ai social, il titolo e la descrizione. Controlliamo anche se ha https e se è pensato per il telefono. Di un profilo Instagram aziendale pubblico leggiamo nome, bio e sito. Del profilo leggiamo anche follower, numero di post e foto. Degli ultimi 15 post leggiamo data, tipo di post, like e commenti. I dati di Instagram arrivano da Meta, con i suoi strumenti ufficiali.</li>
 <li><b>Dati di navigazione:</b> il server registra indirizzo IP, browser, sistema operativo e pagine richieste.</li>
 <li><b>Cookie:</b> i dettagli sono nella <a href="cookie.html">cookie policy</a>.</li>
 </ul>
@@ -3233,16 +3236,16 @@ privacy_corpo += f"""
 <tr><td>Rispettare obblighi di legge</td><td>Obbligo legale, art. 6.1.c</td><td>Il tempo previsto dalla legge</td></tr>
 </table></div>
 <p>Senza i dati dei moduli non possiamo risponderti. Il consenso commerciale è facoltativo.</p>
-<p>L'analisi gratuita dà un voto al profilo Instagram. Il voto è un calcolo automatico sui dati pubblici e non ha effetti legali su di te. La mail con l'analisi arriva entro 24 ore. Il nostro team riceve subito una copia, con azienda, email e scelta sul consenso commerciale.</p>
+<p>L'analisi gratuita dà un voto su 100. Il voto è un calcolo automatico sui dati pubblici del profilo Instagram. I controlli sul sito sono a parte. Il voto non ha valore legale. Se Instagram manca o non si può leggere, l'analisi la fa il team a mano. La mail con il voto arriva entro 24 ore. Il nostro team riceve subito una mail. La mail contiene azienda, sito ed email, i social trovati e la tua scelta sul consenso commerciale. C'è anche l'analisi, o i controlli sul sito se Instagram manca.</p>
 
 <h2>4. A chi arrivano i dati</h2>
 <p>Non diffondiamo i tuoi dati. I dati arrivano ai collaboratori di Topiko Lab che seguono la tua richiesta. Arrivano anche a questi fornitori:</p>
 <ul class="legale">
 <li><b>VHosting Solution S.r.l.</b> (Italia): ospita il sito.</li>
 <li><b>Cloudflare:</b> elabora i moduli e calcola il voto. Legge l'indirizzo IP per limitare gli abusi.</li>
-<li><b>Brevo</b> (Francia): invia le email. Se dai il consenso commerciale, conserva nella nostra lista email e azienda. Conserva anche profilo Instagram e voto.</li>
+<li><b>Brevo</b> (Francia): invia le email. Solo se dai il consenso commerciale, conserva nella nostra lista la tua email e il nome dell'azienda. Conserva anche l'origine: l'analisi gratuita. Se abbiamo letto Instagram, conserva anche profilo e voto. Nella lista non salviamo l'indirizzo del sito. Brevo invia anche le mail dell'analisi, e queste mail contengono il tuo sito.</li>
 <li><b>Google:</b> Analytics, se lo accetti, e recensioni della nostra scheda.</li>
-<li><b>Meta:</b> riceve il nome del profilo Instagram che indichi, per leggere i dati pubblici. Se accetti i cookie pubblicitari, riceve anche i dati del pixel.</li>
+<li><b>Meta:</b> riceve solo il nome del profilo Instagram trovato sul tuo sito, per farci leggere i dati pubblici. Riceve i dati del pixel solo se accetti i cookie pubblicitari.</li>
 </ul>
 <p>Alcuni fornitori agiscono per nostro conto (responsabili del trattamento). Altri decidono da soli come usare i dati (titolari autonomi). Possiamo comunicare i dati anche alle autorità, se la legge lo richiede.</p>
 

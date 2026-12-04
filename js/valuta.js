@@ -1,4 +1,4 @@
-// Analisi gratuita: manda il modulo al motore (valuta-worker) e mostra il voto sulla pagina.
+// Analisi gratuita: manda azienda, sito ed email al motore (valuta-worker). Dal sito il motore trova i social (04/12, Bryan).
 // L'analisi a passi dura circa 13 secondi; alla fine la pagina conferma che il voto arriva per mail entro 24 ore.
 (() => {
   const box = document.querySelector('#valuta .vbox');
@@ -9,7 +9,7 @@
   document.head.appendChild(stile);
   const MOTORE = /localhost|127\.0\.0\.1/.test(location.hostname) ? 'http://127.0.0.1:8788' : (window.TOPIKO_VALUTA || '');
 
-  const [azienda, profilo, email] = form.querySelectorAll('input[type=text], input[type=email]');
+  const [azienda, sito, email] = form.querySelectorAll('input[type=text], input[type=email]');
   const [privacy, marketing] = form.querySelectorAll('input[type=checkbox]');
   const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const fotoSicura = u => /^https:\/\//.test(u || '') ? encodeURI(u).replace(/'/g, '%27') : '';
@@ -27,13 +27,13 @@
 
   // [frase grande mentre lavora, voce corta nella lista]
   const PASSI = n => [
-    [`Stiamo aprendo il profilo @${n}`, 'Profilo'],
-    ['Stiamo analizzando la bio', 'Bio'],
-    ['Stiamo controllando nome e link', 'Nome e link'],
-    ["Stiamo contando i post dell'ultimo mese", 'Frequenza'],
-    ['Stiamo guardando ogni quanto pubblichi', 'Costanza'],
-    ['Stiamo analizzando i tuoi reel', 'Reel'],
-    ['Stiamo misurando le interazioni', 'Interazioni'],
+    [`Stiamo aprendo il sito ${n}`, 'Sito'],
+    ['Stiamo cercando i tuoi social', 'Social'],
+    ['Stiamo controllando se il sito ha https', 'Sicurezza'],
+    ['Stiamo guardando titolo e descrizione per Google', 'Google'],
+    ['Stiamo guardando se il sito è pensato per il telefono', 'Telefono'],
+    ["Se c'è Instagram, stiamo guardando bio, post e reel", 'Instagram'],
+    ['Stiamo contando like e commenti', 'Like e commenti'],
     ['Il tempo di un caffè: stiamo calcolando il voto', 'Voto']
   ];
 
@@ -53,12 +53,14 @@
     const prova = !MOTORE && !/(^|\.)topikolab\.it$/.test(location.hostname); // bozza: mostra il percorso senza inviare nulla
     if (!MOTORE && !prova) { errore.textContent = "L'analisi non è ancora attiva su questa pagina."; return; }
 
-    const n = String(profilo.value || '').trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').split(/[/?#\s]/)[0] || 'profilo';
-    const dati = {azienda: azienda.value, profilo: profilo.value, email: email.value, privacy: privacy.checked, marketing: marketing.checked, sito_web: trappola.value};
+    // il dominio, per le frasi dell'attesa: "www.rossi.it/chi-siamo" diventa "rossi.it"
+    const n = String(sito.value || '').trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#\s]/)[0].toLowerCase();
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(n)) { errore.textContent = "L'indirizzo non sembra giusto. Scrivi l'indirizzo del sito così: www.tuaazienda.it."; return; }
+    const dati = {azienda: azienda.value, sito: sito.value, email: email.value, privacy: privacy.checked, marketing: marketing.checked, sito_web: trappola.value};
     attesa(n);
 
     // la richiesta parte subito, mentre scorrono i passi
-    const risposta = prova ? Promise.resolve({ok: true, profilo: n, foto: ''}) : fetch(MOTORE, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(dati)})
+    const risposta = prova ? Promise.resolve({ok: true, sito: n, profilo: '', foto: ''}) : fetch(MOTORE, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(dati)})
       .then(async r => { const d = await r.json(); if (!r.ok) throw new Error(d.errore || 'Qualcosa non ha funzionato, riprova tra poco.'); return d; });
     let d = null, err = null;
     risposta.then(x => {
@@ -90,7 +92,7 @@
     // il voto non si mostra: arriva per mail entro 24 ore
     form.innerHTML = `<div class="esito conferma">
       ${fotoSicura(d.foto) ? `<i class="foto-conferma" style="background-image:url('${esc(fotoSicura(d.foto))}')"></i>` : ''}
-      <h3>Il report di @${esc(d.profilo)} è in cottura</h3>
+      <h3>Il report di ${esc(d.sito || n)} è in cottura</h3>
       <p>Entro 24 ore te lo gusti nella tua mail: <b>${esc(dati.email)}</b>. Dentro trovi il voto e le prime cose da sistemare.</p>
       <p>Faremo gli straordinari per risponderti in fretta.</p>
       <p class="nota-conferma">Se non la trovi, guarda anche nella posta indesiderata.</p>
