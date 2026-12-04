@@ -923,11 +923,13 @@ section.ar-sez{padding-top:0!important;padding-bottom:0!important}
 @media (hover:none){.ar-c:hover{transform:translate(-50%,-50%) rotate(var(--a)) translateY(calc(var(--R)*-1))}.ar-arco:has(.ar-c:hover) .ar-c:not(:hover){opacity:1}}
 /* telefono: arco stretto con 5 card (le altre si nascondono) */
 @media (max-width:700px){
-  .ar-palco{height:48cqw}
+  .ar-palco{height:50cqw}
   .ar-dopo{padding:16px 20px 56px}
   .ar-azioni .btn{width:100%;justify-content:center}
-  .ar-arco{--w:15cqw;--R:100cqw;--cy:119.4cqw;--step:10.5deg}
-  .ar-l{left:5px;top:5px;font-size:8px;padding:2px 5px;border-radius:5px}
+  /* tre card grandi invece di cinque piccole: si vedevano troppo piccole (04/12, Bryan) */
+  .ar-c:is(:nth-child(2),:nth-child(6)){display:none}
+  .ar-arco{--w:27cqw;--R:100cqw;--cy:122cqw;--step:16deg}
+  .ar-l{left:6px;top:6px;font-size:10px;padding:3px 7px;border-radius:6px}
   .ar-f{border-radius:9px}
 }
 @media (prefers-reduced-motion:reduce){.ar-c{transition:none}.ar-f video{display:none}}
@@ -1730,6 +1732,11 @@ ADESIVI_CSS = r"""
 .ad-colla{position:absolute;z-index:10;pointer-events:none;background:rgba(27,20,36,.08);transition:opacity 1.6s ease}
 .ad-colla.tondo{border-radius:50%}.ad-colla.pill{border-radius:999px}
 .ad.foto .bordo,.ad.foto .foil{display:none}
+/* analisi: niente riquadro a gradiente dietro il modulo, e meno vuoto prima di "Come funziona" (04/12, Bryan) */
+.valuta .vbox{background:none;padding:0;overflow:visible}
+.valuta .vbox::before{display:none}
+body>section#valuta{padding-bottom:0!important}
+#valuta + .sfuma + section{padding-top:48px!important}
 .ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .ad.foto .retro{-webkit-mask:var(--m);mask:var(--m)}
 """
@@ -1743,24 +1750,32 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     fotocamera: '<path d="M19 38 H34 L39 30 H61 L66 38 H81 V77 H19 Z"/><circle cx="50" cy="57" r="13"/><circle cx="50" cy="57" r="4"/>',
     coccarda: '<path d="M40 58 L32 86 L41 81 L47 89 L51 63"/><path d="M60 58 L68 86 L59 81 L53 89 L49 63"/><circle cx="50" cy="40" r="23"/><circle cx="50" cy="40" r="13"/>',
   };
-  // t = inizio del titolo (h1 o h2), su qualunque pagina. dove: "fine" = dopo l'ultima riga del titolo, "su" = sopra l'inizio
+  // Posizioni decise con l'esperto siti (04/12, Bryan: "non devono esserci in ogni sezione per forza", "all'inizio della home anche più di uno").
+  // Meno adesivi, attaccati alle cose (card, bottoni, immagini) e non a ogni titolo. Ognuno ha un ruolo.
+  // pag = pagine dove compare. a = elemento a cui si attacca (txt = testo che deve contenere, centro = quello più al centro, per le card che girano).
+  // in = contenitore dove vive (default la sezione). fx/fy = punto dell'elemento (0-1), dx/dy = spostamento in frazioni dell'adesivo.
+  // px/pxM = lato lungo su computer/telefono (0 = non c'è). Le chiavi con M valgono sul telefono. t = vecchio modo: dopo la fine del titolo.
   const ELENCO = [
-    {t: 'Abbastanza grande', img: 'ciao', w: 357, h: 302, dove: 'fine', r: 6, tel: false},  // sul telefono sopra il titolo c'è il testo
-    {t: 'Storie vere', img: 'saetta', w: 173, h: 309, dove: 'fine', r: -8},
-    {t: 'Il nostro lavoro fa parte', img: 'social', w: 357, h: 302, dove: 'fine', r: 7},
-    {t: 'La nostra pagella', img: 'fiore', w: 296, h: 296, dove: 'fine', r: -6},
-    {t: 'Ci chiedono spesso', img: 'occhi', w: 286, h: 272, dove: 'fine', r: 7},
-    {t: 'Ogni progetto', img: 'seo', w: 250, h: 288, dove: 'fine', r: 8},
-    {t: 'Un Lab', img: 'mascotte', w: 256, h: 267, dove: 'fine', r: -6},
-    {t: 'Ognuno fa un mestiere', img: 'video', w: 310, h: 299, dove: 'fine', r: 7},
-    {t: 'Cosa è cambiato', img: 'inserzioni', w: 283, h: 299, dove: 'fine', r: -7},
-    {t: 'I contenuti', img: 'foto', w: 235, h: 294, dove: 'fine', r: 8},
-    {t: 'Prendiamoci', img: 'newsletter', w: 239, h: 282, dove: 'fine', r: -6},
-    {t: 'Che voto prende', img: 'scintille', w: 272, h: 289, dove: 'fine', r: 7},
-    {t: 'Appunti', img: 'sito', w: 330, h: 245, dove: 'fine', r: -6},
-    {t: 'Fin qui', tipo: 'pill', testo: 'Analisi gratuita', dove: 'su', r: -4, colore: 'notte'},
-    {t: 'Fin qui', img: 'freccia', w: 327, h: 268, dove: 'fine', r: 6},
+    // inizio della home: un gruppetto a destra del titolo, come adesivi su un portatile
+    {pag: 'index', img: 'fagiolo', w: 297, h: 300, a: '#scena .sticky', in: '#scena .sticky', fx: .885, fy: .57, fxM: .74, fyM: .83, px: 230, pxM: 128, r: -7},
+    {pag: 'index', img: 'social', w: 357, h: 302, a: '#scena .sticky', in: '#scena .sticky', fx: .86, fy: .28, fxM: .3, fyM: .84, px: 185, pxM: 112, r: 9},
+    {pag: 'index', img: 'video', w: 310, h: 299, a: '#scena .sticky', in: '#scena .sticky', fx: .8, fy: .82, px: 150, pxM: 0, r: 6},
+    {pag: 'index', img: 'scintille', w: 272, h: 289, a: '#scena .sticky', in: '#scena .sticky', fx: .76, fy: .16, fxM: .84, fyM: .17, px: 110, pxM: 78, r: -10},
+    // FAQ: gli occhi guardano le domande
+    {pag: 'index', img: 'occhi', w: 286, h: 272, a: '#faq .faq-t h2', in: '#faq .faq-t', fx: .55, fy: 0, dy: -.55, px: 130, pxM: 0, r: -6},
+    // chi siamo: la mascotte accanto al titolo centrato
+    {pag: 'chi-siamo', t: 'Un Lab', img: 'mascotte', w: 256, h: 267, dove: 'fine', px: 150, pxM: 86, r: -6},
+    // casi studio: sulla card al centro della ruota (Gapor e le richieste dalle inserzioni)
+    {pag: 'casi-studio', img: 'inserzioni', w: 283, h: 299, a: '.rt-stage .rc', centro: true, fx: 1, fy: 0, dx: -.1, dy: .05, dxM: -.42, dyM: .1, px: 150, pxM: 88, r: 10},
+    // contatti: sulla card della mail; sul telefono accanto al titolo
+    {pag: 'contatti', img: 'newsletter', w: 239, h: 282, a: '.recapiti > div', txt: 'Email', fx: 1, fy: 0, dx: -.15, dy: .1, px: 115, pxM: 0, r: -8},
+    {pag: 'contatti', t: 'Prendiamoci', img: 'newsletter', w: 239, h: 282, dove: 'fine', px: 0, pxM: 82, r: -6},
+    // analisi: sul cerchio del voto
+    {pag: 'analisi', img: 'seo', w: 250, h: 288, a: '.voto .dial', fx: .92, fy: .08, dx: .1, dy: -.15, px: 100, pxM: 0, r: 8},
+    // chiusura di ogni pagina: la freccia indica "Scrivici ora"
+    {img: 'freccia', w: 327, h: 268, a: '.cta-unica .btn', fx: 1, fy: .5, dx: .9, dy: 0, px: 150, pxM: 92, r: -135},
   ];
+  const PAG = (location.pathname.split('/').pop() || 'index').replace(/\.html$/, '') || 'index';
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let S = innerWidth < 700 ? 74 : 112;
   const K = () => innerWidth < 700 ? .27 : .5;
@@ -1785,10 +1800,12 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
 
   const tutti = [];
   const crea = def => {
-    if (def.tel === false && innerWidth < 700) return;
-    const titolo = [...document.querySelectorAll('h1, h2')].find(x => pulito(x).startsWith(def.t));
+    if (def.pag && def.pag !== PAG) return;
+    const tel = innerWidth < 700;
+    if (def.img && def.px != null && !(tel ? def.pxM : def.px)) return;
+    const titolo = def.t ? [...document.querySelectorAll('h1, h2')].find(x => pulito(x).startsWith(def.t)) : ancora(def);
     if (!titolo) return;
-    const sez = titolo.closest('section');
+    const sez = def.in ? document.querySelector(def.in) : titolo.closest('section');
     if (!sez) return;
     if (getComputedStyle(sez).position === 'static') sez.style.position = 'relative';
     const el = document.createElement('div');
@@ -1801,7 +1818,8 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
       el.className = 'ad foto';
       el.style.setProperty('--m', `url(img/adesivi/${def.img}.webp) center/100% 100% no-repeat`);
       fronte.innerHTML = `<img src="img/adesivi/${def.img}.webp" alt="" draggable="false">`;
-      w = Math.round(def.w * K()); h = Math.round(def.h * K());
+      const k = def.px != null ? (tel ? def.pxM : def.px) / Math.max(def.w, def.h) : K();
+      w = Math.round(def.w * k); h = Math.round(def.h * k);
     } else if (def.tipo === 'tondo') {
       fronte.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100"><g transform="translate(15 15) scale(.7)" fill="none" stroke="#fff" stroke-width="6.6" stroke-linejoin="round" stroke-linecap="round">${ICONE[def.ico]}</g></svg>`);
     } else if (def.tipo === 'pill') {
@@ -1830,9 +1848,30 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     return out;
   };
 
+  const ancora = def => {
+    const tutte = [...document.querySelectorAll(def.a)].filter(e => !def.txt || pulito(e).includes(def.txt));
+    if (!def.centro) return tutte[0];
+    const mezzo = innerWidth / 2;
+    return tutte.sort((p, q) => { const r1 = p.getBoundingClientRect(), r2 = q.getBoundingClientRect(); return Math.abs(r1.left + r1.width / 2 - mezzo) - Math.abs(r2.left + r2.width / 2 - mezzo); })[0];
+  };
+  // attaccato a un elemento: un punto dell'elemento più uno spostamento. Se finirebbe su parole o comandi resta nascosto.
+  const piazzaAncora = a => {
+    const d = a.def, tel = innerWidth < 700, v = k => (tel && d[k + 'M'] != null ? d[k + 'M'] : d[k]) || 0;
+    const el = d.centro ? ancora(d) : a.titolo; if (!el) return;
+    const r = el.getBoundingClientRect(), s = a.sez.getBoundingClientRect(), vw = document.documentElement.clientWidth;
+    let cx = r.left + v('fx') * r.width + v('dx') * a.w, cy = r.top + v('fy') * r.height + v('dy') * a.h;
+    cx = Math.max(a.w / 2 + 10, Math.min(cx, vw - a.w / 2 - 10));
+    const ost = testo(a.sez);
+    a.sez.querySelectorAll('button, .btn, input, textarea, select, label').forEach(m => { if (!m.closest('.ad')) { const q = m.getBoundingClientRect(); if (q.width > 2) ost.push(q); } });
+    const tocca = ost.some(q => q.right > cx - a.w * .42 && q.left < cx + a.w * .42 && q.bottom > cy - a.h * .42 && q.top < cy + a.h * .42);
+    a.el.style.visibility = tocca ? 'hidden' : '';
+    a.x = cx - a.w / 2 - s.left; a.y = cy - a.h / 2 - s.top;
+  };
+
   // posizione vicino al titolo, dentro lo schermo
   const piazza = a => {
     if (a.mosso) return;
+    if (!a.def.t && a.def.a) return piazzaAncora(a);
     const righe = testo(a.titolo);
     if (!righe.length) return;
     const s = a.sez.getBoundingClientRect(), vw = document.documentElement.clientWidth;
@@ -1982,7 +2021,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(parti, 300));
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
     S = innerWidth < 700 ? 74 : 112;
-    tutti.forEach(a => { if (!a.def.img) return; a.w = Math.round(a.def.w * K()); a.h = Math.round(a.def.h * K()); a.el.style.width = a.w + 'px'; a.el.style.height = a.h + 'px'; });
+    tutti.forEach(a => { if (!a.def.img) return; const k = a.def.px != null ? (innerWidth < 700 ? a.def.pxM : a.def.px) / Math.max(a.def.w, a.def.h) : K(); if (!k) return; a.w = Math.round(a.def.w * k); a.h = Math.round(a.def.h * k); a.el.style.width = a.w + 'px'; a.el.style.height = a.h + 'px'; });
     rifai();
   }, 150); });
   addEventListener('load', () => setTimeout(rifai, 400));
