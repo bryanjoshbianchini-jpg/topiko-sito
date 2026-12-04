@@ -1710,6 +1710,8 @@ body.sobria .frase-scorre:hover .track{animation-play-state:running}
 # ---------- adesivi (04/12, Bryan: "adesivi come nel wrapped di Granola, si tolgono, si mettono e si vede che si scollano") ----------
 # Stile Topiko, non Granola: tondi e pillole (come bottoni e pillole del sito), bordo bianco fustellato, gradiente Topiko o notte con un solo accento.
 # Prova in prove/adesivi/. Lo script decide il colore in base allo sfondo della sezione: sul chiaro adesivo notte, sullo scuro adesivo a gradiente.
+# Dal 04/12 (Bryan) gli adesivi sono il pacchetto illustrato fatto con Flow (prove/adesivi-oggetti/), in img/adesivi/*.webp:
+# uno per titolo, scelto sul tema del titolo, su tutte le pagine. Resta la pillola "Analisi gratuita" sopra la chiusura.
 ADESIVI_CSS = r"""
 .ad{position:absolute;left:0;top:0;z-index:20;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform,filter;-webkit-tap-highlight-color:transparent}
 .ad.vola{position:fixed;z-index:900;cursor:grabbing}
@@ -1728,6 +1730,9 @@ ADESIVI_CSS = r"""
 .ad .retro{display:none;transform-origin:0 0}
 .ad-colla{position:absolute;z-index:10;pointer-events:none;background:rgba(27,20,36,.08);transition:opacity 1.6s ease}
 .ad-colla.tondo{border-radius:50%}.ad-colla.pill{border-radius:999px}
+.ad.foto .bordo,.ad.foto .foil{display:none}
+.ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.ad.foto .retro{-webkit-mask:var(--m);mask:var(--m)}
 """
 
 ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni premuto: l'angolo si scolla, poi l'adesivo si stacca e segue il dito.
@@ -1739,17 +1744,28 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     fotocamera: '<path d="M19 38 H34 L39 30 H61 L66 38 H81 V77 H19 Z"/><circle cx="50" cy="57" r="13"/><circle cx="50" cy="57" r="4"/>',
     coccarda: '<path d="M40 58 L32 86 L41 81 L47 89 L51 63"/><path d="M60 58 L68 86 L59 81 L53 89 L49 63"/><circle cx="50" cy="40" r="23"/><circle cx="50" cy="40" r="13"/>',
   };
-  // dove: titolo della sezione, "fine" = dopo l'ultima riga del titolo, "su" = sopra l'inizio del titolo
+  // t = inizio del titolo (h1 o h2), su qualunque pagina. dove: "fine" = dopo l'ultima riga del titolo, "su" = sopra l'inizio
   const ELENCO = [
-    {sel: '#arco h2', tipo: 'logo', dove: 'fine', r: 8},
-    {sel: '.rot-home h2', tipo: 'tondo', ico: 'scintilla', dove: 'fine', r: -10},
-    {sel: '.home-servizi h2', tipo: 'tondo', ico: 'fotocamera', dove: 'fine', r: 9},
-    {sel: 'section.rec h2', tipo: 'tondo', ico: 'coccarda', dove: 'fine', r: -6},
-    {sel: '#faq h2', tipo: 'tondo', ico: 'virgolette', dove: 'fine', r: 7},
-    {sel: '.cta-unica h2', tipo: 'pill', testo: 'Analisi gratuita', dove: 'su', r: -4, colore: 'notte'},
+    {t: 'Abbastanza grande', img: 'ciao', w: 357, h: 302, dove: 'fine', r: 6, tel: false},  // sul telefono sopra il titolo c'è il testo
+    {t: 'Storie vere', img: 'saetta', w: 173, h: 309, dove: 'fine', r: -8},
+    {t: 'Il nostro lavoro fa parte', img: 'social', w: 357, h: 302, dove: 'fine', r: 7},
+    {t: 'La nostra pagella', img: 'fiore', w: 296, h: 296, dove: 'fine', r: -6},
+    {t: 'Ci chiedono spesso', img: 'occhi', w: 286, h: 272, dove: 'fine', r: 7},
+    {t: 'Ogni progetto', img: 'seo', w: 250, h: 288, dove: 'fine', r: 8},
+    {t: 'Un Lab', img: 'mascotte', w: 256, h: 267, dove: 'fine', r: -6},
+    {t: 'Ognuno fa un mestiere', img: 'video', w: 310, h: 299, dove: 'fine', r: 7},
+    {t: 'Cosa è cambiato', img: 'inserzioni', w: 283, h: 299, dove: 'fine', r: -7},
+    {t: 'I contenuti', img: 'foto', w: 235, h: 294, dove: 'fine', r: 8},
+    {t: 'Prendiamoci', img: 'newsletter', w: 239, h: 282, dove: 'fine', r: -6},
+    {t: 'Che voto prende', img: 'scintille', w: 272, h: 289, dove: 'fine', r: 7},
+    {t: 'Appunti', img: 'sito', w: 330, h: 245, dove: 'fine', r: -6},
+    {t: 'Fin qui', tipo: 'pill', testo: 'Analisi gratuita', dove: 'su', r: -4, colore: 'notte'},
+    {t: 'Fin qui', img: 'freccia', w: 327, h: 268, dove: 'fine', r: 6},
   ];
   const fermo = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let S = innerWidth < 700 ? 74 : 112;
+  const K = () => innerWidth < 700 ? .27 : .5;
+  const pulito = x => x.textContent.replace(/\s+/g, ' ').trim();
 
   const sfondoScuro = el => {
     for (let e = el; e; e = e.parentElement) {
@@ -1770,7 +1786,8 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
 
   const tutti = [];
   const crea = def => {
-    const titolo = document.querySelector(def.sel);
+    if (def.tel === false && innerWidth < 700) return;
+    const titolo = [...document.querySelectorAll('h1, h2')].find(x => pulito(x).startsWith(def.t));
     if (!titolo) return;
     const sez = titolo.closest('section');
     if (!sez) return;
@@ -1781,7 +1798,12 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     el.innerHTML = '<div class="fronte"><div class="bordo"></div><div class="foil"></div></div><div class="retro"></div>';
     const fronte = el.firstChild, retro = el.lastChild;
     let w = S, h = S;
-    if (def.tipo === 'tondo') {
+    if (def.img) {
+      el.className = 'ad foto';
+      el.style.setProperty('--m', `url(img/adesivi/${def.img}.webp) center/100% 100% no-repeat`);
+      fronte.innerHTML = `<img src="img/adesivi/${def.img}.webp" alt="" draggable="false">`;
+      w = Math.round(def.w * K()); h = Math.round(def.h * K());
+    } else if (def.tipo === 'tondo') {
       fronte.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100"><g transform="translate(15 15) scale(.7)" fill="none" stroke="#fff" stroke-width="6.6" stroke-linejoin="round" stroke-linecap="round">${ICONE[def.ico]}</g></svg>`);
     } else if (def.tipo === 'pill') {
       const fs = Math.round(S * .15);
@@ -1798,23 +1820,50 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     tutti.push(a); attiva(a); piazza(a);
   };
 
+  // rettangoli delle parole vere (pezzi di testo), non i riquadri dei blocchi che le contengono
+  const testo = el => {
+    const out = [], tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+      if (!n.textContent.trim() || n.parentElement.closest('.ad')) continue;
+      const rg = document.createRange(); rg.selectNodeContents(n);
+      out.push(...[...rg.getClientRects()].filter(r => r.width > 2));
+    }
+    return out;
+  };
+
   // posizione vicino al titolo, dentro lo schermo
   const piazza = a => {
     if (a.mosso) return;
-    const rg = document.createRange(); rg.selectNodeContents(a.titolo);
-    const righe = [...rg.getClientRects()].filter(r => r.width > 2);
+    const righe = testo(a.titolo);
     if (!righe.length) return;
     const s = a.sez.getBoundingClientRect(), vw = document.documentElement.clientWidth;
     let cx, cy;
-    if (a.def.dove === 'su') { const r = righe[0]; cx = r.left + a.w * .42; cy = r.top - a.h * .8; }
+    // solo le sezioni che tagliano quello che esce obbligano l'adesivo a stare sotto il loro bordo alto
+    const cs = getComputedStyle(a.sez), alto = cs.overflowY !== 'visible' ? 8 : -a.h;
+    // le parole del titolo entrano animate: l'ordine dei rettangoli non è quello delle righe
+    const prima = righe.reduce((m, q) => q.top < m.top ? q : m), ultima = righe.reduce((m, q) => q.bottom > m.bottom ? q : m);
+    if (a.def.dove === 'su') { const r = prima; cx = r.left + a.w * .42; cy = r.top - a.h * .8; }
     else {
-      const r = righe[righe.length - 1];
+      const r = ultima;
       cx = r.right + a.w * .62; cy = r.top + r.height * .35;
-      // se dopo il titolo non c'è posto (telefono): in alto a destra, sopra la prima riga, dove non c'è testo
-      if (vw < 700 || cx + a.w / 2 > vw - 8) { cx = vw - a.w / 2 - 14; cy = righe[0].top - a.h * .62; }
+      // un adesivo alto sale sulla riga sopra: si sposta oltre la fine di ogni riga che tocca
+      righe.forEach(q => { if (q.bottom > cy - a.h * .45 && q.top < cy + a.h * .45) cx = Math.max(cx, q.right + a.w * .58); });
+      // se dopo il titolo non c'è posto (telefono): sopra il titolo a destra, o accanto alla prima riga se è corta.
+      // Se non c'è posto da nessuna parte l'adesivo resta nascosto: mai sopra le parole.
+      if (vw < 700 || cx + a.w / 2 > vw - 8) {
+        cx = vw - a.w / 2 - 12; cy = prima.top - a.h * .5 - 6;
+        // ostacoli: le parole e le immagini della sezione e di quella sopra (l'adesivo può uscire dal bordo alto)
+        const vicine = [a.sez, a.sez.previousElementSibling].filter(Boolean), ost = vicine.flatMap(e => testo(e));
+        vicine.forEach(e => e.querySelectorAll('img, video, svg, button, .btn').forEach(m => { if (!m.closest('.ad')) { const r = m.getBoundingClientRect(); if (r.width > 2) ost.push(r); } }));
+        const tocca = () => ost.some(q => q.right > cx - a.w * .45 && q.left < cx + a.w * .45 && q.bottom > cy - a.h * .45 && q.top < cy + a.h * .45);
+        // sopra il titolo non entra: accanto alla prima riga, scendendo solo quanto basta per stare sotto il bordo della sezione
+        if (cy - a.h / 2 - s.top < alto || tocca()) cy = Math.max(prima.top + prima.height / 2, s.top + Math.max(alto, 8) + a.h / 2);
+        if (tocca()) { a.el.style.visibility = 'hidden'; return; }
+      }
     }
+    a.el.style.visibility = '';
     cx = Math.max(a.w / 2 + 10, Math.min(cx, vw - a.w / 2 - 10));
-    a.x = cx - a.w / 2 - s.left; a.y = Math.max(8, cy - a.h / 2 - s.top);  // mai fuori dal bordo alto: alcune sezioni tagliano
+    a.x = cx - a.w / 2 - s.left; a.y = Math.max(alto, cy - a.h / 2 - s.top);  // mai fuori dal bordo alto: alcune sezioni tagliano
   };
 
   const disegna = a => {
@@ -1862,6 +1911,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   const colla = a => {
     const g = document.createElement('div'); g.className = 'ad-colla ' + a.def.tipo;
     g.style.cssText = `width:${a.w}px;height:${a.h}px;left:0;top:0;transform:translate(${a.x}px,${a.y}px) rotate(${a.rot}deg)`;
+    if (a.def.img) { g.style.webkitMask = g.style.mask = `url(img/adesivi/${a.def.img}.webp) center/100% 100% no-repeat`; }
     if (a.def.tipo === 'logo') { g.style.webkitMask = g.style.mask = 'url(img/adesivi/logo-bordo.png) center/100% 100% no-repeat'; }
     a.sez.appendChild(g);
     requestAnimationFrame(() => requestAnimationFrame(() => { g.style.opacity = 0; }));
@@ -1922,7 +1972,7 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
       a.x -= r.left; a.y -= r.top; a.sez = sez;
       el.classList.remove('vola'); sez.appendChild(el);
       const scuro = sfondoScuro(sez);
-      if (a.def.tipo !== 'logo') { el.classList.toggle('grad', scuro); el.classList.toggle('notte', !scuro); }
+      if (a.def.tipo !== 'logo' && !a.def.img) { el.classList.toggle('grad', scuro); el.classList.toggle('notte', !scuro); }
       a.liftT = -.08; setTimeout(() => { a.liftT = 0; sveglia(); }, 140);
       a.peelT = 0; sveglia();
     }
@@ -1931,10 +1981,14 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
   const rifai = () => { tutti.forEach(a => { piazza(a); disegna(a); }); };
   const parti = () => { ELENCO.forEach(crea); rifai(); };
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(parti, 300));
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { S = innerWidth < 700 ? 74 : 112; rifai(); }, 150); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+    S = innerWidth < 700 ? 74 : 112;
+    tutti.forEach(a => { if (!a.def.img) return; a.w = Math.round(a.def.w * K()); a.h = Math.round(a.def.h * K()); a.el.style.width = a.w + 'px'; a.el.style.height = a.h + 'px'; });
+    rifai();
+  }, 150); });
   addEventListener('load', () => setTimeout(rifai, 400));
   // i titoli entrano con un'animazione: a scorrimento fermo si rimettono a posto gli adesivi non ancora spostati
-  let st; addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(rifai, 250); }, {passive: true});
+  let st, st2; addEventListener('scroll', () => { clearTimeout(st); clearTimeout(st2); st = setTimeout(rifai, 250); st2 = setTimeout(rifai, 1400); }, {passive: true});  // la seconda volta a entrata del titolo finita
 })();
 """
 (QUI / "js/adesivi.js").write_text(ADESIVI_JS, encoding="utf-8")
@@ -2427,7 +2481,7 @@ def pagina(nome, titolo, attiva, corpo, scena=False, sobria=False):
 <script src="js/topiko.js"></script>
 {'<script src="js/scena.js"></script>' if scena else ''}
 <script src="js/leggero.js"></script>
-{'<script src="js/servizi.js"></script>' if 'servizi-g' in corpo else ''}{'<script src="js/anello.js"></script>' if 'ta-anello' in corpo else ''}{'<script src="js/arco.js"></script>' if 'id="arco"' in corpo else ''}{'<script src="js/mondo.js"></script><script src="js/finestra.js"></script>' if 'data-mondo' in corpo else ''}{'<script src="js/portfolio.js"></script>' if 'id="portfolio"' in corpo else ''}{'<script src="js/ruota.js"></script>' if 'id="rot"' in corpo else ''}{'<script src="vendor/matter.min.js"></script><script src="js/pillole.js"></script>' if 'id="pil"' in corpo else ''}{'<script src="js/passi.js"></script>' if 'id="come-lavoriamo"' in corpo else ''}{'<script src="js/adesivi.js"></script>' if 'id="faq"' in corpo else ''}
+{'<script src="js/servizi.js"></script>' if 'servizi-g' in corpo else ''}{'<script src="js/anello.js"></script>' if 'ta-anello' in corpo else ''}{'<script src="js/arco.js"></script>' if 'id="arco"' in corpo else ''}{'<script src="js/mondo.js"></script><script src="js/finestra.js"></script>' if 'data-mondo' in corpo else ''}{'<script src="js/portfolio.js"></script>' if 'id="portfolio"' in corpo else ''}{'<script src="js/ruota.js"></script>' if 'id="rot"' in corpo else ''}{'<script src="vendor/matter.min.js"></script><script src="js/pillole.js"></script>' if 'id="pil"' in corpo else ''}{'<script src="js/passi.js"></script>' if 'id="come-lavoriamo"' in corpo else ''}<script src="js/adesivi.js"></script>
 {'<script src="js/entra.js"></script>' if 'data-entra' in corpo else ''}
 {'<script src="js/recensioni.js"></script>' if 'recensioni-google' in corpo else ''}
 {'<script src="js/valuta.js"></script>' if 'id="valuta"' in corpo else ''}
