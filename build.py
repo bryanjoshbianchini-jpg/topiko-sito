@@ -1756,7 +1756,7 @@ body>section#valuta.valuta-an{padding-bottom:110px!important}
 /* spunte del modulo: il testo va a capo sotto se stesso, non spezzato in colonne */
 .ck{display:block!important;position:relative;padding-left:26px}
 .ck input{position:absolute;left:0;top:0}
-@media (max-width:460px){.ph-lungo h1 .grad-t{font-size:.8em}}
+@media (max-width:460px){body .ph-lungo h1 .grad-t{font-size:.8em}}
 body>section.come-f .passi-g{margin-top:32px}
 .ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .ad.foto .retro{-webkit-mask:var(--m);mask:var(--m)}
@@ -3008,11 +3008,11 @@ home_analisi_c = home_analisi
 # "Ci chiedono spesso" (04/12, Bryan): ispirata a Zeta3, domande scelte da Bryan, risposte vere con un po' di ironia.
 # Testi scritti da copywriter e passati da chiaro.py e revisori; la prima risposta resta aperta. Stessi testi nel FAQPage per Google.
 FAQ = [  # 04/12 sera: concetti di Bryan (via prezzo e "fare da soli"); testi rifatti nella voce del resto del sito dopo la bocciatura del primo giro (troppo costruito)
-    ('Quanto ci vuole per vedere i risultati?', 'Ci vuole meno tempo di quello che ti è servito per costruire la tua azienda, ma la stessa cura: prima si impostano bene le basi, poi si lavora per risultati che durano.'),
-    ('Chi mi segue dopo la firma?', 'Una persona davanti, tutta la squadra dietro. Tu hai sempre lo stesso riferimento, mentre ogni servizio passa a chi lo fa di mestiere.'),
+    ('Quanto ci vuole per vedere i risultati?', 'Ci vuole meno tempo di quello che ti è servito per costruire la tua azienda, ma la stessa cura: prima si impostano bene le basi, poi si lavora per risultati duraturi.'),
+    ('Chi mi segue dopo la firma?', 'Ti segue tutto il team. Per ogni servizio che scegli c&#39;è uno specialista di quel settore.'),
     ('Cosa devo darvi io?', 'All&#39;inizio ci serve un po&#39; del tuo tempo per conoscere l&#39;azienda. Poi ti chiediamo logo, foto dei prodotti e brand book, cioè le regole del tuo marchio. Se non hai il brand book, partiamo da logo e colori. Ogni mese approvi il piano dei contenuti, al resto pensiamo noi.'),
-    ('Devo metterci la faccia?', 'Non sempre. Per uno studio o una consulenza la faccia di chi ci lavora conta parecchio. Per chi produce componenti o macchinari, spesso funziona meglio mostrare il prodotto e il reparto. Guardiamo cosa vendi e decidiamo da lì.'),
-    ('Fate anche sito, foto e video?', 'Sì, li facciamo noi, come social, grafica e inserzioni. Quando a curarli è la stessa squadra, la comunicazione si tiene insieme e diventa più forte: chi ti vede su Instagram e poi apre il sito ritrova le stesse foto, gli stessi colori e lo stesso modo di parlare.'),
+    ('Devo metterci la faccia?', 'Non sempre. Se i clienti al telefono chiedono di te, probabilmente sì. Se chiedono del prodotto, la storia la fa il prodotto. Lo decidiamo insieme, guardando cosa vendi e a chi.'),
+    ('Fate anche sito, foto e video?', 'Sì, li facciamo noi, come social, grafica e inserzioni. Così non devi mettere d&#39;accordo più fornitori e la tua comunicazione rimane coerente e riconoscibile ovunque.'),
     ('Lavorate solo in Emilia?', 'Soprattutto in Emilia, dove giochiamo in casa. Ma non escludiamo aziende di altre regioni: se la tua è fuori, scrivici.')]
 import html as _html
 _faq_ld = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
