@@ -1736,8 +1736,27 @@ ADESIVI_CSS = r"""
 .valuta .vbox{background:none;padding:0;overflow:visible}
 .valuta .vbox::before{display:none}
 body>section#valuta{padding-bottom:0!important}
-body>section#valuta+section.come-f{padding-top:72px!important}
-@media (max-width:760px){body>section#valuta+section.come-f{padding-top:56px!important}}
+/* analisi: voto d'esempio e "Come funziona" a sinistra, modulo a destra (04/12, Bryan) */
+.valuta-an .vbox{align-items:start!important;gap:64px!important}
+.valuta-an .voto{margin-top:0}
+.valuta-an .come-f{margin-top:44px}
+.passi-l{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:22px}
+.passi-l li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
+.passi-l b{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.passi-l h3{font-size:18px;font-weight:700;margin:0 0 4px;color:#fff}
+.passi-l p{margin:0;color:var(--testo-2);font-size:15px;line-height:1.5}
+body>section#valuta.valuta-an{padding-bottom:110px!important}
+@media (max-width:760px){
+  .valuta-an .vbox{gap:36px!important}
+  .valuta-an .vbox>div:first-child{display:contents}
+  .valuta-an .voto{order:1}.valuta-an form{order:2}.valuta-an .come-f{order:3;margin-top:8px}
+  .passi-l li{grid-template-columns:42px 1fr}.passi-l b{font-size:28px}
+  body>section#valuta.valuta-an{padding-bottom:72px!important}
+}
+/* spunte del modulo: il testo va a capo sotto se stesso, non spezzato in colonne */
+.ck{display:block!important;position:relative;padding-left:26px}
+.ck input{position:absolute;left:0;top:0}
+@media (max-width:460px){.ph-lungo h1 .grad-t{font-size:.8em}}
 body>section.come-f .passi-g{margin-top:32px}
 .ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .ad.foto .retro{-webkit-mask:var(--m);mask:var(--m)}
@@ -2988,13 +3007,13 @@ rec_s = rec.replace('<section class="rec chiara">', '<section class="rec">', 1).
 home_analisi_c = home_analisi
 # "Ci chiedono spesso" (04/12, Bryan): ispirata a Zeta3, domande scelte da Bryan, risposte vere con un po' di ironia.
 # Testi scritti da copywriter e passati da chiaro.py e revisori; la prima risposta resta aperta. Stessi testi nel FAQPage per Google.
-FAQ = [  # 04/12 sera: Bryan toglie prezzo e "fare da soli", cambia risultati, squadra, faccia, servizi ed Emilia; versione B scelta tra 3 (esperto-siti, copywriter, due revisori, 2 giri)
-    ('Quanto ci vuole per vedere i risultati?', 'Ci vuole il tempo che serve a farli durare, non una data scelta per chiudere il contratto. Una comunicazione che rende si costruisce un pezzo alla volta, come hai fatto con la tua azienda, e chi ti dà una scadenza prima di conoscerti sta tirando a indovinare.'),
-    ('Chi mi segue dopo la firma?', 'Ti segue la squadra intera, non un commerciale che sparisce dopo il contratto. Ogni servizio che hai scelto finisce a chi lo fa tutti i giorni.'),
+FAQ = [  # 04/12 sera: concetti di Bryan (via prezzo e "fare da soli"); testi rifatti nella voce del resto del sito dopo la bocciatura del primo giro (troppo costruito)
+    ('Quanto ci vuole per vedere i risultati?', 'Ci vuole meno tempo di quello che ti è servito per costruire la tua azienda, ma la stessa cura: prima si impostano bene le basi, poi si lavora per risultati che durano.'),
+    ('Chi mi segue dopo la firma?', 'Una persona davanti, tutta la squadra dietro. Tu hai sempre lo stesso riferimento, mentre ogni servizio passa a chi lo fa di mestiere.'),
     ('Cosa devo darvi io?', 'All&#39;inizio ci serve un po&#39; del tuo tempo per conoscere l&#39;azienda. Poi ti chiediamo logo, foto dei prodotti e brand book, cioè le regole del tuo marchio. Se non hai il brand book, partiamo da logo e colori. Ogni mese approvi il piano dei contenuti, al resto pensiamo noi.'),
-    ('Devo metterci la faccia?', 'Non sempre. Ci sono aziende dove il titolare è il marchio, e lì la sua faccia porta fiducia. In altre il protagonista è il prodotto. Decidiamo guardando cosa vendi tu, non cosa va di moda sui social.'),
-    ('Fate anche sito, foto e video?', 'Sì, tutti e tre sono lavoro nostro, come social, grafica e inserzioni. Averli nelle stesse mani ti evita il classico sito elegante accanto a un Instagram che sembra di un&#39;altra azienda. Una comunicazione è forte quando, ovunque la incontri, racconta la stessa azienda.'),
-    ('Lavorate solo in Emilia?', 'Oggi lavoriamo soprattutto in Emilia. Se la tua azienda sta da un&#39;altra parte d&#39;Italia, non è un motivo per non sentirci.')]
+    ('Devo metterci la faccia?', 'Non sempre. Per uno studio o una consulenza la faccia di chi ci lavora conta parecchio. Per chi produce componenti o macchinari, spesso funziona meglio mostrare il prodotto e il reparto. Guardiamo cosa vendi e decidiamo da lì.'),
+    ('Fate anche sito, foto e video?', 'Sì, li facciamo noi, come social, grafica e inserzioni. Quando a curarli è la stessa squadra, la comunicazione si tiene insieme e diventa più forte: chi ti vede su Instagram e poi apre il sito ritrova le stesse foto, gli stessi colori e lo stesso modo di parlare.'),
+    ('Lavorate solo in Emilia?', 'Soprattutto in Emilia, dove giochiamo in casa. Ma non escludiamo aziende di altre regioni: se la tua è fuori, scrivici.')]
 import html as _html
 _faq_ld = _json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
     {"@type": "Question", "name": d, "acceptedAnswer": {"@type": "Answer", "text": _html.unescape(r)}} for d, r in FAQ]}, ensure_ascii=False).replace("</", "<\\/")
@@ -3024,7 +3043,6 @@ come_lavoriamo = f"""<section class="passi-scorri" id="come-lavoriamo">
     <div class="wrap ps-alto">
       <div class="ps-sx"><div class="eyebrow">Come lavoriamo</div><h2>Ogni progetto è l'inizio di un percorso.<br><span class="grad-t">ti portiamo dove vuoi arrivare.</span></h2></div>
       <div class="ps-dx">
-        <div class="ps-tab" role="tablist" aria-label="Passi">{"".join(f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}">{t}</button>' for i, (t, *_r) in enumerate(PASSI))}</div>
         <div class="ps-testi">{"".join(f'<article{" class=on" if i == 0 else ""}><h3>{t}</h3><p>{d}</p>{_sotto(ss)}</article>' for i, (t, d, ss) in enumerate(PASSI))}</div>
       </div>
     </div>
@@ -3214,19 +3232,22 @@ analisi_corpo = ph_hero("Analisi gratuita", "Che voto prende", "la tua comunicaz
                         "Il tempo di un caffè per compilare: nome, sito ed email. Il report lo mettiamo in forno noi: entro 24 ore hai il voto su 100.")
 # titolo e frase stanno nell'apertura, come nelle altre pagine: nel riquadro restano voto e modulo
 valuta_analisi = re.sub(r'\s*<div class="eyebrow">Analisi gratuita</div>\s*<h2>.*?</h2>\s*<p>.*?</p>', '', valuta, count=1, flags=re.S)
-analisi_corpo += f'''
-{valuta_analisi.replace('class="valuta" id="valuta"', 'class="valuta" id="valuta" style="padding-top:0"')}
-<section class="sezione come-f">
-  <div class="wrap">
-    <div class="eyebrow rv">Come funziona</div>
-    <div class="passi-g">
-      <div class="rv"><b>01</b><h3>Mandi il sito</h3><p>Scrivi il nome dell'azienda, l'indirizzo del sito e una mail per la risposta.</p></div>
-      <div class="rv"><b>02</b><h3>Lo guardiamo</h3><p>Dal sito troviamo i tuoi social. Se c'è Instagram, controlliamo Instagram e il sito. Se Instagram manca o non si può leggere, l'analisi la fa il team a mano.</p></div>
-      <div class="rv"><b>03</b><h3>Ricevi il voto</h3><p>Un punteggio su 100 e le prime cose da sistemare.</p></div>
-      <div class="rv"><b>04</b><h3>Se vuoi, ne parliamo</h3><p>Una call per capire da dove partire.</p></div>
-    </div>
-  </div>
-</section>'''
+# analisi (04/12, Bryan): tutto su fondo scuro. "Come funziona" sta a sinistra del modulo, sotto il voto d'esempio:
+# niente colonna vuota e niente sezione in più sotto. Testi dei passi uguali a prima.
+PASSI_ANALISI = """<div class="come-f">
+          <div class="eyebrow">Come funziona</div>
+          <ol class="passi-l">
+            <li><b>01</b><div><h3>Mandi il sito</h3><p>Scrivi il nome dell'azienda, l'indirizzo del sito e una mail per la risposta.</p></div></li>
+            <li><b>02</b><div><h3>Lo guardiamo</h3><p>Dal sito troviamo i tuoi social. Se c'è Instagram, controlliamo Instagram e il sito. Se Instagram manca o non si può leggere, l'analisi la fa il team a mano.</p></div></li>
+            <li><b>03</b><div><h3>Ricevi il voto</h3><p>Un punteggio su 100 e le prime cose da sistemare.</p></div></li>
+            <li><b>04</b><div><h3>Se vuoi, ne parliamo</h3><p>Una call per capire da dove partire.</p></div></li>
+          </ol>
+        </div>"""
+_v = valuta_analisi.replace('class="valuta" id="valuta"', 'class="valuta valuta-an" id="valuta" style="padding-top:0"')
+_i = _v.index('<form')
+_j = _v.rindex('</div>', 0, _i)
+analisi_corpo += "\n" + _v[:_j] + "  " + PASSI_ANALISI + "\n      " + _v[_j:]
+analisi_corpo = analisi_corpo.replace('class="ph-hero', 'class="ph-hero ph-lungo', 1)  # "comunicazione" sul telefono usciva dallo schermo
 pagina("analisi.html", "Analisi gratuita · Topiko Lab", "analisi.html", analisi_corpo)
 
 contatti_corpo = ph_hero("Contatti", "Prendiamoci", "un caffè.",
