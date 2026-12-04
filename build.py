@@ -539,6 +539,12 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
    Corpo nero con la "spalla" che entra nella fascia col gradiente, scritta in verticale, brillantini, mazzo dietro, retro col marchio. */
 .album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 34px;margin-top:48px;padding-right:14px}
 @media (max-width:900px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
+/* sul telefono le carte scorrono di lato una alla volta, grandi abbastanza da leggere le statistiche del retro */
+@media (max-width:640px){
+  .album{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(50% - 50vw);padding:14px 20px 34px;scrollbar-width:none}
+  .album::-webkit-scrollbar{display:none}
+  .album .ct{flex:0 0 74vw;scroll-snap-align:center}
+}
 .ct{all:unset;position:relative;display:block;width:100%;aspect-ratio:5/7;cursor:pointer;container-type:inline-size;perspective:1200px;
   -webkit-tap-highlight-color:transparent;--mx:50%;--my:50%;--rx:0deg;--ry:0deg;--luce:0}
 .ct:focus-visible{outline:3px solid #FF0082;outline-offset:8px;border-radius:12px}
@@ -581,10 +587,25 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
 .ct-dietro .ct-banda{background:linear-gradient(180deg,#4a3f5c,#2a2236)}
 .ct-dietro .ct-marca{color:#cfc6dd}.ct-dietro .ct-marca b{color:#cfc6dd}.ct-dietro .ct-marca img{filter:none;opacity:.85}.ct-dietro .ct-serie{color:#cfc6dd}
 .ct-dietro .ct-corpo::before{-webkit-mask:radial-gradient(90% 80% at 50% 60%,#000,rgba(0,0,0,.25) 80%);mask:radial-gradient(90% 80% at 50% 60%,#000,rgba(0,0,0,.25) 80%)}
-.ct-tondo{position:absolute;left:50%;top:46%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle,#140e1c 56%,transparent 57%),linear-gradient(135deg,#9B03FF,#FF0082 52%,#FF7A2F);box-shadow:0 0 9cqw rgba(255,0,130,.45)}
+.ct-tondo{position:absolute;left:50%;top:22%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#140e1c 56%,transparent 57%),linear-gradient(135deg,#9B03FF,#FF0082 52%,#FF7A2F);box-shadow:0 0 7cqw rgba(255,0,130,.4)}
 .ct-tondo img{width:74%;height:auto}
-.ct-sotto{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:4cqw;letter-spacing:.22em;color:#fff}
+/* retro: punti di forza come le statistiche di una carta da collezione; le barre si riempiono quando la carta si gira */
+.ct-stat{position:absolute;left:8%;right:9%;top:43%;display:block}
+.ct-stat-t{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:2.4cqw;margin-bottom:3cqw;border-bottom:1px solid rgba(255,255,255,.22)}
+.ct-stat-t b{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-weight:800;font-size:8cqw;line-height:1;text-transform:uppercase;
+  background:linear-gradient(100deg,#B9F1FF,#D7B8FF 30%,#FFB8DD 60%,#FFE7C2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ct-stat-t small{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:3cqw;letter-spacing:.16em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.ct.lungo .ct-stat-t b{font-size:6.2cqw}
+.ct-riga-s{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:0 2cqw;margin-bottom:5.2cqw}
+.ct-riga-s span{font-size:3.7cqw;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88)}
+.ct-riga-s b{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:5cqw;color:#fff;line-height:1}
+.ct-riga-s i{grid-column:1/-1;display:block;height:2cqw;margin-top:1.8cqw;border-radius:2cqw;background:rgba(255,255,255,.1);overflow:hidden}
+.ct-riga-s i::after{content:"";display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#9B03FF,#FF0082 55%,#FF7A2F);transition:width .9s cubic-bezier(.2,.8,.2,1) .35s}
+.ct.girata .ct-riga-s i::after{width:var(--v)}
+.ct-ruolo-d{position:absolute;left:8%;right:9%;bottom:6%;padding-top:2.6cqw;border-top:1px solid rgba(255,255,255,.22);font-size:3.3cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.ct-riga-s:nth-child(3) i::after{transition-delay:.45s}.ct-riga-s:nth-child(4) i::after{transition-delay:.55s}
+@media (prefers-reduced-motion:reduce){.ct-riga-s i::after{transition:none}}
 .ct-stelle{position:absolute;inset:-8%;pointer-events:none;opacity:0;transition:opacity .3s}
 .ct:hover .ct-stelle,.ct.girata .ct-stelle{opacity:1}
 .ct-stelle i{position:absolute;width:3.2cqw;height:3.2cqw;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ct-brilla 1.6s ease-in-out infinite}
@@ -679,9 +700,10 @@ footer .foot-legale,footer .foot-legale a,footer .foot-legale button{color:rgba(
 .pil-sub{margin-top:18px;font-size:clamp(17px,1.6vw,22px);font-style:italic;color:var(--testo-2)}
 .ps-sx h2{font-size:clamp(30px,4.45vw,66px)!important}
 .frase-grande p{font-size:clamp(30px,4vw,58px);font-weight:800;line-height:1.08;letter-spacing:-.03em;max-width:1100px;text-wrap:balance}
-/* blocchi grandi a spigolo vivo; restano tondi bottoni, pillole, avatar e icone */
-.vbox,.lavoro,.casi-grid .lavoro,.servizio,.persona,.persona .foto,.rec-card,.post,.passi-g div,.cs-num div,.recapiti div,form,.contatti-g form,.cs-cover,.articolo .ph,.squadra-foto,.rec-google .mappa,.rec-google .widget,.rec-grid div,.mini,.tile,.card,.card .in,.ta-lato,.consenso,.nav.aperto ul,.ps-fasce div,.s-caso{border-radius:0!important}
-.cs-cover .ph,.post .ph{border-radius:0}
+/* tutti i riquadri con gli stessi angoli tondi, --r-box (04/12, Bryan: prima erano a spigolo vivo e solo alcuni tondi) */
+.vbox,.lavoro,.casi-grid .lavoro,.servizio,.persona,.persona .foto,.rec-card,.post,.passi-g div,.cs-num>div,.recapiti div,form,.contatti-g form,.cs-cover,.articolo .ph,.squadra-foto,.rec-google .mappa,.rec-google .widget,.rec-grid div,.mini,.tile,.card,.card .in,.ta-lato,.consenso,.nav.aperto ul,.ps-fasce div,.s-caso{border-radius:var(--r-box,14px)!important}
+.cs-cover,.articolo .ph,.squadra-foto,.card{overflow:hidden}
+.cs-cover .ph{border-radius:0}
 
 body{background:var(--notte);color:var(--testo)}
 section.chiara,section.scura{position:relative}
@@ -1660,6 +1682,33 @@ CALL_CSS = """
 section.cta-unica{position:relative}
 /* via i puntini sopra il gradiente della fascia finale: il gradiente basta (04/12, Bryan) */
 section.cta-unica>.wrap{position:relative}
+/* angoli uguali su tutti i riquadri (04/12, Bryan: le card dell'arco erano tonde, casi studio e recensioni no). Una misura sola */
+:root{--r-box:14px}
+.ar-f,.rc,.pf-c,.rec-card,.post,.consenso,.ta-foto,.rc-ins{border-radius:var(--r-box)!important}
+.rc,.pf-c,.post{overflow:hidden}
+.post .ph{border-radius:0!important}
+/* fascia clienti in home: a metà tra la frase sopra e "Storie vere" sotto, e non si ferma mai, neanche col mouse sopra (04/12, Bryan) */
+body>section.clienti:is(#_forza,.clienti):has(+ .rot-home){padding:50px 0 46px!important}
+@media (max-width:760px){body>section.clienti:is(#_forza,.clienti):has(+ .rot-home){padding:51px 0 21px!important}}
+.clienti:hover .track{animation-play-state:running}
+/* casi studio: i numeri nel carattere a punti, come le parole in risalto (04/12, Bryan) */
+.cs-num strong,.rt-num{font-family:'Bitcount Single','Aileron',sans-serif!important;font-variation-settings:"CRSV" 0,"ELSH" 0;font-weight:800!important;letter-spacing:0!important}
+.cs-num strong{font-size:clamp(46px,4.6vw,70px)}
+.cs-num strong,.rt-num{padding:.04em .1em;margin-left:-.1em}
+/* galleria del caso */
+body>section.cs-gal-sez{padding:0 0 clamp(60px,7vw,100px)!important}
+.cs-gal{overflow:hidden}
+.cs-gal .track{gap:16px;align-items:center;animation-duration:55s}
+.cs-g{display:block;flex:none;height:clamp(240px,26vw,380px);width:auto;object-fit:cover;border-radius:var(--r-box)}
+video.cs-g{aspect-ratio:9/16}
+@media (prefers-reduced-motion:reduce){.cs-gal{overflow-x:auto}.cs-gal .track{animation:none}}
+.cta-unica h2.cu-scorre{max-width:none!important;font-size:inherit!important;line-height:normal;text-wrap:nowrap}
+.cu-scorre{margin:0 0 clamp(30px,3.4vw,48px);padding:0 0 clamp(20px,2.6vw,36px);border-bottom:1px solid rgba(255,255,255,.35);overflow:hidden;font-size:inherit}
+.cu-scorre .track{gap:clamp(28px,3.6vw,56px);align-items:center;animation-duration:24s}
+.cu-scorre .fs-t{flex:none;font-family:'Aileron',sans-serif;font-weight:800;font-size:clamp(40px,6vw,84px);line-height:1.05;letter-spacing:-.03em;white-space:nowrap;color:#fff;padding-bottom:.06em}
+.cu-scorre .cu-b{color:#14101B}
+.cu-scorre .fs-s{flex:none;width:clamp(18px,2vw,28px);height:clamp(18px,2vw,28px);color:#fff}
+@media (prefers-reduced-motion:reduce){.cu-scorre .track{animation:none}}
 @media (max-width:960px){.hs-griglia{grid-template-areas:"tit" "ruota" "elenco" "btn"}}
 """
 SOBRIA_CSS = r"""
@@ -2617,10 +2666,13 @@ def ph_hero(eyebrow, riga1, riga2, lead, risalto=True):
 
 # una sola chiusura, uguale in fondo a tutte le pagine tranne Contatti (30/11, Davide): fascia col gradiente, frase e bottone.
 # pagina() toglie le altre fasce col gradiente e mette questa prima del footer.
+# fascia finale: la frase scorre come "Ecco cosa sappiamo fare" in home (04/12, Bryan), il bottone sotto
+_CU_STELLA = '<svg class="fs-s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 11.1 12 12-7.2.9-11.1 5.4-12 12-.9-6.6-4.8-11.1-12-12C7.2 11.1 11.1 6.6 12 0z"/></svg>'
+_cu_pezzi = "".join(f'<span class="fs-t"{"" if g == 0 else " aria-hidden=\"true\""}>Fin qui ti abbiamo raccontato noi. <span class="cu-b">Ora tocca a te.</span></span>' + _CU_STELLA for g in range(4))
 CTA_FINE = f'''<section class="cta-fine cta-unica">
+  <h2 class="cu-scorre"><span class="track">{_cu_pezzi}</span></h2>
   <div class="wrap">
     <div class="vbox rv">
-      <h2><span class="cu-a">Fin qui ti abbiamo raccontato noi.</span> <span class="grad-t">Ora tocca a te.</span></h2>
       <a class="btn btn-v mag" href="contatti.html">Scrivici ora {FRECCIA}</a>
     </div>
   </div>
@@ -3109,7 +3161,7 @@ servizi_corpo += f'''
 <section class="sezione frase-grande">
   <div class="wrap"><p class="rv">Non importa da dove inizi, davanti a te c'è una persona sola ma dietro c'è <span class="grad-t">una squadra</span>, pronta ad accompagnarti.</p></div>
 </section>
-{CTA_FINE.replace('<h2>Parlaci della tua azienda.</h2>', '<h2>Fin qui abbiamo raccontato noi. Ora tocca a te.</h2>', 1)}'''
+{CTA_FINE}'''
 pagina("servizi.html", "Servizi · Topiko Lab", "servizi.html", servizi_corpo)
 
 # elenco casi: le stesse card della home, una sotto l'altra
@@ -3158,6 +3210,28 @@ casi_corpo += f'''
 pagina("casi-studio.html", "I nostri lavori · Topiko Lab", "casi-studio.html", casi_corpo)
 
 
+# galleria dei casi studio (04/12, Bryan): una fila di foto e un video che scorre di lato senza fermarsi, come le altre fasce del sito
+GALLERIE = {
+    "caso-gapor.html": [("portfolio/gapor-scala-luci.webp", 800, 1000), ("portfolio/gapor-chiocciola.webp", 800, 1000), ("portfolio/gapor-g8", 540, 960, "v"),
+                        ("portfolio/gapor-legno.webp", 800, 800), ("portfolio/gapor-scala-ferro.webp", 800, 1000)],
+    "caso-insmile.html": [("portfolio/insmile-macchie.webp", 540, 960), ("mazzo/insmile-bianco.jpg", 360, 640), ("portfolio/insmile-azzurro", 540, 960, "v"),
+                          ("arco/insmile-menta.jpg", 480, 600), ("mazzo/insmile-rosa.jpg", 360, 640)],
+    "caso-koloro.html": [("portfolio/koloro-bartender.webp", 800, 1000), ("portfolio/koloro-bowl.webp", 800, 1000), ("portfolio/koloro-cucina", 540, 960, "v"),
+                         ("portfolio/koloro-cannoncini.webp", 800, 1000), ("portfolio/koloro-panino.webp", 540, 960)],
+}
+def galleria(file, nome):
+    pezzi = []
+    for giro in range(2):  # due copie: la fila scorre di metà e riparte senza salti
+        for f, w, h, *v in GALLERIE[file]:
+            alt = '' if giro else f' alt="{nome}, lavoro di Topiko Lab"'
+            if v:
+                pezzi.append(f'<video class="cs-g" width="{w}" height="{h}" muted loop playsinline autoplay preload="metadata" poster="img/{f}.webp" aria-hidden="true">'
+                             f'<source src="img/{f}.webm" type="video/webm"><source src="img/{f}.mp4" type="video/mp4"></video>')
+            else:
+                pezzi.append(f'<img class="cs-g" src="img/{f}"{alt or ' alt=""'} width="{w}" height="{h}" loading="lazy" decoding="async"{" aria-hidden=\"true\"" if giro else ""}>')
+    return f'<section class="chiara cs-gal-sez"><div class="cs-gal" aria-label="Foto e video del lavoro per {nome}"><div class="track">{"".join(pezzi)}</div></div></section>'
+
+
 def caso(file, titolo_pag, chip, foto, h1a, h1b, blocchi, numeri, nota, prossimo):
     corpo = f'''<section class="ph-hero" style="padding-bottom:30px">
   <div class="blob b1"></div><div class="blob b2"></div>
@@ -3178,6 +3252,7 @@ def caso(file, titolo_pag, chip, foto, h1a, h1b, blocchi, numeri, nota, prossimo
     </div>
   </div>
 </section>
+{galleria(file, chip[0])}
 <section style="padding-top:20px">
   <div class="wrap">
     <div class="cs-num">
@@ -3227,9 +3302,18 @@ SQUADRA = [("Davide", "team-davide", "62% 22%", "Founder &amp; Project Manager",
            ("Francesco", "team-francesco", "50% 30%", "Web Developer", "Fa i siti web."),
            ("Samuele", "team-samuele", "50% 30%", "Videomaker", "Gira i video."),
            ("Irene", "team-irene", "50% 30%", "Content Creator", "Crea i contenuti per i social.")]
+# punti di forza sul retro, come le statistiche delle carte da collezione (04/12, Bryan). Voci prese dal ruolo di ognuno; numeri da far confermare a Davide
+FORZE = {"Davide": [("Clienti", 98), ("Progetti", 96), ("Tempi", 93)],
+         "Bryan": [("Strategia", 97), ("Inserzioni", 94), ("AI", 98)],
+         "Chiara": [("Grafica", 98), ("Social", 94), ("Inserzioni", 92)],
+         "Barbara": [("Social", 98), ("Contenuti", 94), ("Community", 92)],
+         "Fabio": [("Foto", 98), ("Video", 95), ("Set in azienda", 92)],
+         "Francesco": [("Siti web", 98), ("Codice", 95), ("Design", 89)],
+         "Samuele": [("Video", 98), ("Riprese", 95), ("Montaggio", 92)],
+         "Irene": [("Contenuti", 98), ("Social", 95), ("Idee", 93)]}
 def figurina(i, nome, foto, pos, ruolo, lavoro):
     n = f"{i + 1:02d}"; tot = f"{len(SQUADRA):02d}"
-    banda = lambda rango: (f'<span class="ct-banda"><span class="ct-marca"><img src="img/logo-topiko.png" alt="" width="1890" height="660"><b>TOPIKO LAB 2026</b></span>'
+    banda = lambda rango: (f'<span class="ct-banda"><span class="ct-marca"><img src="img/logo-topiko.png" alt="" width="1890" height="660"><b>TOPIKO LAB</b></span>'
                            + (f'<span class="ct-rango">Carta {n} di {tot}</span>' if rango else '') + f'<span class="ct-serie">{n}/{tot}</span></span>')
     return (f'<button class="ct{" lungo" if len(nome) > 7 else ""}" type="button" aria-pressed="false" aria-label="{nome}, {ruolo}. {lavoro} Girala per vedere il retro.">'
             f'<span class="ct-mazzo"><i></i><i></i><i></i></span><span class="ct-stelle"><i></i><i></i><i></i><i></i></span><span class="ct-gira">'
@@ -3238,7 +3322,9 @@ def figurina(i, nome, foto, pos, ruolo, lavoro):
             f'<span class="ct-sigillo"><img src="img/logo-topiko.png" alt="" width="1890" height="660"></span>'
             f'<b class="ct-nome">{nome}</b><span class="ct-ruolo">{ruolo}</span><span class="ct-riga"></span><span class="ct-num">{n}/{tot}</span></span></span>'
             f'<span class="ct-faccia ct-dietro">{banda(False)}<span class="ct-corpo"><span class="ct-tondo"><img src="img/logo-topiko.png" alt="" width="1890" height="660"></span>'
-            f'<span class="ct-sotto">TOPIKO LAB</span></span></span></span></button>')
+            f'<span class="ct-stat"><span class="ct-stat-t"><b>{nome}</b><small>Punti di forza</small></span>'
+            + ''.join(f'<span class="ct-riga-s" style="--v:{v}%"><span>{l}</span><b>{v}</b><i></i></span>' for l, v in FORZE[nome])
+            + f'</span><span class="ct-ruolo-d">{ruolo}</span></span></span></span></button>')
 # sagoma del corpo della carta (angolo grande in alto a sinistra e "spalla" che entra nella fascia), come nel Wrapped
 CT_SAGOMA = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="ct-sagoma" clipPathUnits="objectBoundingBox">'
              '<path d="M0.2 0 L0.87 0 Q0.905 0 0.905 0.025 L0.905 0.47 C0.905 0.5 0.94 0.5 0.965 0.505 Q1 0.512 1 0.54 L1 0.975 Q1 1 0.965 1 L0.04 1 Q0 1 0 0.975 L0 0.14 C0 0.05 0.07 0 0.2 0 Z"/>'

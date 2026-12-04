@@ -22,7 +22,7 @@ Un effetto o una sezione nuova si prova prima in una pagina a parte, fuori dal s
 
 - **Font:** Aileron per titoli, sottotitoli e testo. Bitcount Single (a punti tondi) solo per le parole in risalto col gradiente (`.grad-t`) e per le etichette sopra i titoli. I due font sono già tarati per sembrare grandi uguali: non cambiare quelle misure.
 - **Colori:** gradiente Topiko #9B03FF → #FF0082 → #FF7A2F. Sezioni scure (notte) e chiare (#F4EFF8), ognuna col suo colore fisso. Mai il verde lime.
-- **Forme:** spigoli vivi sui blocchi grandi. Restano tondi bottoni, pillole, avatar e icone.
+- **Forme:** tutti i riquadri (card, casi studio, recensioni, articoli, moduli) hanno gli stessi angoli tondi, `--r-box` (14px). Bottoni e pillole restano a pillola (Bryan, 04/12).
 - **Movimento:** video e animazioni devono partire anche nella "modalità leggera" (`js/leggero.js`). Si fermano solo se il visitatore ha chiesto meno movimento nel sistema (`prefers-reduced-motion`).
 
 ## Testi
