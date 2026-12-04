@@ -1716,6 +1716,29 @@ body>section.cs-gal-sez{padding:0 0 clamp(60px,7vw,100px)!important}
 .cs-g{display:block;flex:none;height:clamp(240px,26vw,380px);width:auto;object-fit:cover;border-radius:var(--r-box)}
 video.cs-g{aspect-ratio:9/16}
 @media (prefers-reduced-motion:reduce){.cs-gal{overflow-x:auto}.cs-gal .track{animation:none}}
+/* home, "topic giusto" (04/12, Bryan, prova in prove/topic-giusto/): parte bianco, il logo si gonfia e scrive la parola lettera per lettera
+   (i puntini del Bitcount crescono davvero, asse wght da 100 a 900), poi la parola si colora. Senza js resta com'era */
+.h-copy h1 em.tg-w{position:relative}
+.h-copy h1 em.tg-w.tg-on{background:none!important;-webkit-text-fill-color:initial}
+.tg-l{display:inline-block;opacity:0;transform:scale(.2);transform-origin:50% 70%;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 100;
+  background:var(--grad-tit) var(--bx,0) 0/var(--bw,100%) 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:#fff;transition:-webkit-text-fill-color .5s}
+.tg-w.misura .tg-l{font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700!important;transform:none!important}
+.tg-l.su{animation:tg-gonfia .7s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes tg-gonfia{
+  0%{opacity:0;transform:scale(.2);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 100}
+  35%{opacity:1}
+  55%{transform:scale(1.22,1.12);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 900}
+  78%{transform:scale(.94,1.04);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 640}
+  100%{opacity:1;transform:none;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700}}
+.tg-l.colore{-webkit-text-fill-color:transparent;opacity:1;transform:none;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700}
+.tg-l.puf{animation:tg-puf .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tg-puf{0%{transform:none}40%{transform:scale(1.25,1.15) translateY(-6%);font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 900}100%{transform:none;font-variation-settings:"CRSV" 0,"ELSH" 0,"wght" 700}}
+.tg-spazio{display:inline-block;width:.32em}
+.tg-logo{position:absolute;left:0;top:50%;width:.82em;height:.86em;margin:-.43em 0 0 -.1em;pointer-events:none;opacity:0;
+  filter:drop-shadow(0 .03em 0 #fff) drop-shadow(0 -.03em 0 #fff) drop-shadow(.03em 0 0 #fff) drop-shadow(-.03em 0 0 #fff) drop-shadow(0 .08em .12em rgba(0,0,0,.45))}
+.tg-logo i{position:absolute;inset:0;background:linear-gradient(135deg,#9B03FF,#FF0082 55%,#FF7A2F);
+  -webkit-mask:url(../img/adesivi/logo-segno.png) center/contain no-repeat;mask:url(../img/adesivi/logo-segno.png) center/contain no-repeat}
+.tg-stella{position:absolute;width:.22em;height:.22em;background:#fff;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);opacity:0;pointer-events:none}
 .cta-unica h2.cu-scorre{max-width:none!important;font-size:inherit!important;line-height:normal;text-wrap:nowrap}
 .cu-scorre{margin:0 0 clamp(30px,3.4vw,48px);padding:0 0 clamp(20px,2.6vw,36px);border-bottom:1px solid rgba(255,255,255,.35);overflow:hidden;font-size:inherit}
 .cu-scorre .track{gap:clamp(28px,3.6vw,56px);align-items:center;animation-duration:24s}
@@ -2451,6 +2474,66 @@ if (mb) {
 
 // le fasce che scorrono da sole si fermano quando non sono sullo schermo
 document.querySelectorAll('.track, .rec-track').forEach(t => new IntersectionObserver(es => t.classList.toggle('fermo', !es[0].isIntersecting)).observe(t.parentElement));
+// home, "topic giusto": il logo si gonfia, scrive la parola lettera per lettera, poi la parola si colora (prova in prove/topic-giusto/)
+(() => {
+  const w = document.querySelector('.h-copy em.tg-w');
+  if (!w || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const PAROLA = w.textContent.trim(), dopo = (ms, f) => setTimeout(f, ms);
+  w.setAttribute('aria-label', PAROLA);
+  w.innerHTML = [...PAROLA].map(c => c === ' ' ? '<span class="tg-spazio"></span>' : `<span class="tg-l" aria-hidden="true">${c}</span>`).join('')
+    + '<span class="tg-logo"><i></i></span>' + '<span class="tg-stella"></span>'.repeat(6);
+  w.classList.add('tg-on');
+  const gioca = () => {
+    // misure con le lettere già gonfie (a puntini piccoli sono più strette); il gradiente va da un capo all'altro della parola
+    w.classList.add('misura');
+    const L = [...w.querySelectorAll('.tg-l')], W = w.offsetWidth;
+    L.forEach(l => { l.style.setProperty('--bw', W + 'px'); l.style.setProperty('--bx', -l.offsetLeft + 'px'); l._x = l.offsetLeft; l._w = l.offsetWidth; });
+    w.classList.remove('misura');
+    const logo = w.querySelector('.tg-logo'), em = w.getBoundingClientRect().height, T0 = 650, PASSO = 85;
+    const x = l => l._x + l._w * .5 - logo.offsetWidth * .4, fineX = x(L[L.length - 1]);  // atterra seduto sull'ultima lettera: a destra c'è l'adesivo
+    // la riga ha una maschera per l'entrata del testo: quando parte il logo si apre, sennò il logo seduto sulla lettera resta tagliato
+    dopo(T0 - 20, () => { const r = w.closest('.riga'); if (r) r.style.overflow = 'visible'; });
+    dopo(T0, () => logo.animate([
+      {opacity: 0, transform: 'scale(0) rotate(-30deg)'},
+      {opacity: 1, transform: 'scale(1.35,1.2) rotate(8deg)', offset: .55},
+      {opacity: 1, transform: 'scale(.9,1.06) rotate(-4deg)', offset: .8},
+      {opacity: 1, transform: 'scale(1) rotate(0)'}], {duration: 560, easing: 'cubic-bezier(.3,1.4,.5,1)', fill: 'forwards'}));
+    dopo(T0 + 520, () => {
+      logo.animate([{opacity: 1, transform: 'translateX(0) translateY(0) rotate(0)'},
+        ...L.map((l, i) => ({transform: `translateX(${x(l)}px) translateY(-${.32 * em}px) rotate(${(i + 1) * 40}deg)`, offset: (i + 1) / (L.length + 1)})),
+        {opacity: 1, transform: `translateX(${fineX}px) translateY(-${.32 * em}px) rotate(${(L.length + 1) * 40}deg)`}],
+        {duration: PASSO * (L.length + 1), easing: 'linear', fill: 'forwards'});
+      L.forEach((l, i) => dopo(PASSO * (i + .6), () => l.classList.add('su')));
+    });
+    const T1 = T0 + 520 + PASSO * (L.length + 1), at = (y, extra = '') => `translateX(${fineX}px) translateY(${y * em}px) ${extra}`;
+    dopo(T1, () => logo.animate([
+      {transform: at(-.32, 'rotate(0)')}, {transform: at(-.95, 'rotate(-12deg) scale(1.05)'), offset: .45},
+      {transform: at(-.5, 'scale(1.25,.75)'), offset: .75}, {transform: at(-.6, 'scale(.95,1.08)'), offset: .88}, {transform: at(-.56, 'scale(1)')}],
+      {duration: 620, easing: 'ease-out', fill: 'forwards'}));
+    dopo(T1 + 650, () => L.forEach((l, i) => dopo(i * 55, () => l.classList.add('colore'))));
+    dopo(T1 + 650 + L.length * 55 + 350, () => {
+      logo.animate([{transform: at(-.56, 'scale(1)'), opacity: 1}, {transform: at(-.56, 'scale(1.3)'), opacity: 1, offset: .35}, {transform: at(-.56, 'scale(0)'), opacity: 0}],
+        {duration: 420, easing: 'ease-in', fill: 'forwards'});
+      const cx = fineX + logo.offsetWidth * .4, cy = logo.offsetTop + logo.offsetHeight * .5 - .56 * em;
+      w.querySelectorAll('.tg-stella').forEach((s, k) => {
+        const a = k / 6 * Math.PI * 2 - .3, d = em * (.55 + (k % 2) * .25);
+        s.style.left = cx + 'px'; s.style.top = cy + 'px';
+        s.animate([{opacity: 1, transform: 'translate(-50%,-50%) scale(.3)'},
+          {opacity: 1, transform: `translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(1) rotate(45deg)`, offset: .6},
+          {opacity: 0, transform: `translate(calc(-50% + ${Math.cos(a) * d * 1.2}px),calc(-50% + ${Math.sin(a) * d * 1.2}px)) scale(.4) rotate(90deg)`}],
+          {duration: 700, delay: 120, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'forwards'});
+      });
+    });
+  };
+  // a gioco finito, col mouse sopra ogni lettera si rigonfia
+  w.addEventListener('pointerover', e => {
+    const l = e.target.closest('.tg-l'); if (!l || !l.classList.contains('colore')) return;
+    l.classList.remove('puf'); void l.offsetWidth; l.classList.add('puf');
+  });
+  // prima di misurare deve esserci il carattere a punti
+  const f = document.fonts ? document.fonts.load('700 100px "Bitcount Single"', PAROLA) : Promise.resolve();
+  f.then(gioca, gioca);
+})();
 // barra in alto: sopra le sezioni chiare il vetro diventa chiaro e le scritte scure
 (() => {
   const n = document.querySelector('.nav'); if (!n) return; let t = 0;
@@ -2748,7 +2831,7 @@ scena = re.sub(r'\s*<canvas id="gl"[^>]*></canvas>', '', scena)  # via il logo 3
 # titolo della home come nel Figma (26/11): a sinistra, senza etichetta, "topic giusto" senza punto in Bitcount col gradiente
 for a, b in [('      <div class="eyebrow h-in">Agenzia di comunicazione per PMI</div>\n', ''),
              ('<span>Il tuo brand,</span>', '<span>Il tuo brand</span>'),
-             ('nel <em>topic giusto.</em>', 'nel <em class="grad-t">topic giusto</em>'),
+             ('nel <em>topic giusto.</em>', 'nel <em class="grad-t tg-w">topic giusto</em>'),  # tg-w: animazione del 04/12 (prova in prove/topic-giusto/)
              ('Seguiamo la comunicazione delle piccole e medie imprese, dai social alle fiere. Parli con una persona sola, che conosce la tua azienda e coordina chi ci lavora.', 'Un referente unico per tutta la tua comunicazione.'),
              ('Parliamo del tuo progetto', 'Raccontaci la tua azienda'),
              ('Fai valutare il tuo profilo</a>', 'Analizziamo il tuo sito, gratis</a>')]:
