@@ -24,8 +24,14 @@
     const p = cfg.GOOGLE_PLACE_ID ? d : (d.places || [])[0];
     if (!p || d.error) return nascondi();
     const voto = document.querySelector('.google-voto');
+    // le schede portano all'elenco delle recensioni di Topiko Lab su Maps (il link scritto nella pagina);
+    // il voto con le stelle apre la finestra di Google per scriverne una (04/12, Bryan)
+    const elenco = (voto && /^https:\/\//.test(voto.getAttribute('href') || '')) ? voto.getAttribute('href') : (p.googleMapsUri || '');
+    const scrivi = cfg.GOOGLE_PLACE_ID ? 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(cfg.GOOGLE_PLACE_ID) : '';
     if (voto) {
-      voto.href = /^https:\/\//.test(p.googleMapsUri || '') ? p.googleMapsUri : voto.href;
+      voto.href = scrivi || (/^https:\/\//.test(p.googleMapsUri || '') ? p.googleMapsUri : voto.href);
+      voto.target = '_blank'; voto.rel = 'noopener';
+      voto.setAttribute('aria-label', 'Lascia una recensione a Topiko Lab su Google');
       voto.querySelector('span:last-child').textContent =
         `${(p.rating || 0).toLocaleString('it-IT', {minimumFractionDigits: 1})} · ${p.userRatingCount} recensioni su Google`;
     }
@@ -37,7 +43,7 @@
     let giro = conTesto; while (giro.length < 8) giro = giro.concat(conTesto);
     const card = r => {
       const a = r.authorAttribution || {}, testo = (r.text || r.originalText).text;
-      return `<a class="rec-card" href="${link(a.uri)}" target="_blank" rel="noopener">
+      return `<a class="rec-card" href="${link(elenco)}" target="_blank" rel="noopener">
         <div class="testa"><i style="background-image:url('${link(a.photoUri)}')"></i>
           <div><b>${esc(a.displayName)}</b><span class="stelle">${stelle(r.rating)}</span></div><span class="g">G</span></div>
         <p>${esc(testo)}</p><small>${esc(r.relativePublishTimeDescription)}</small></a>`;

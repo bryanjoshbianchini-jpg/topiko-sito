@@ -1645,7 +1645,43 @@ section.cta-unica::before{content:"";position:absolute;inset:0;pointer-events:no
 section.cta-unica>.wrap{position:relative}
 @media (max-width:960px){.hs-griglia{grid-template-areas:"tit" "ruota" "elenco" "btn"}}
 """
-(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS, encoding="utf-8")
+SOBRIA_CSS = r"""
+/* 04/12, Bryan: prova home con meno gradiente. Vale solo con <body class="sobria"> (index.html). Il gradiente resta su: parole in risalto (.grad-t), logo del mondo, bottone Contatti in alto, "Parliamone." nel footer, logo 3D. */
+body.sobria{--fx:#FF0082}
+/* apertura: via l'alone, al suo posto una grana di puntini grigi sul fondo notte */
+body.sobria .scena{background-color:#0D0A12;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.3px);background-size:7px 7px}
+body.sobria .scena .glow{display:none}
+/* aloni radiali via */
+body.sobria .rot-sez::before,body.sobria .mondo::before,body.sobria section.rec::before{content:none!important;display:none!important;background:none!important}
+/* casi: solo il velo scuro per leggere il testo, bordo bianco semitrasparente, ultima card a fondo pieno */
+body.sobria .rc-vel{background:linear-gradient(90deg,rgba(13,10,18,.8) 0%,rgba(13,10,18,.62) 24%,rgba(13,10,18,.24) 42%,rgba(13,10,18,0) 58%)}
+@media (max-width:860px){body.sobria .rc-vel{background:linear-gradient(180deg,rgba(13,10,18,.55) 0%,rgba(13,10,18,0) 24%),linear-gradient(0deg,rgba(13,10,18,.92) 0%,rgba(13,10,18,.78) 36%,rgba(13,10,18,.12) 68%,rgba(13,10,18,0) 100%)}}
+body.sobria .rc::after{background:rgba(255,255,255,.28)}
+body.sobria .rc-fine .anim{background:var(--notte-2);animation:none;mix-blend-mode:normal;opacity:.82}
+body.sobria .rc.rc-fine{background:var(--notte-2)}
+/* bottoni pieni: chiaro sullo scuro, scuro sul chiaro */
+body.sobria section .btn-g{background:#F4EFF8;color:#0D0A12;box-shadow:none}
+body.sobria section.chiara .btn-g{background:#0D0A12;color:#F4F1F8;box-shadow:none}
+body.sobria section .btn-g:hover{box-shadow:0 10px 30px -14px rgba(0,0,0,.5)}
+/* etichette dell'arco: pillola piena scura */
+body.sobria .ar-l{background:#0D0A12;color:#F4F1F8}
+body.sobria .ar-f::before{background:#FF0082}
+/* linee piccole, numeri e pillole: un solo colore pieno */
+body.sobria .eyebrow::before,body.sobria .rc-sett::before{background:#FF0082}
+body.sobria .rt-num{background:none;color:#FF0082;-webkit-background-clip:border-box;background-clip:border-box}
+body.sobria .rc-ln{background:#FF0082;box-shadow:none}
+body.sobria .rt-dots button[aria-current=true],body.sobria .m-p.acceso{background:#FF0082}
+/* fascia con la frase che scorre, sopra le card dell'arco (come la fascia dei loghi e le frasi di Zeta3) */
+body.sobria .frase-scorre{border-top:0;overflow:hidden}
+body.sobria .fs-in{border-bottom:1px solid rgba(27,20,36,.28);padding:clamp(26px,3.4vw,48px) 0 clamp(20px,2.6vw,36px)}
+body.sobria .frase-scorre .track{gap:clamp(36px,5vw,80px);align-items:center;animation-duration:80s}
+body.sobria .frase-scorre .fs-t{flex:none;font-weight:800;font-size:clamp(56px,8vw,120px);line-height:1;letter-spacing:-.035em;text-transform:uppercase;white-space:nowrap;color:#1B1424;padding-bottom:.04em}
+body.sobria .frase-scorre .fs-s{flex:none;width:clamp(22px,2.6vw,38px);height:clamp(22px,2.6vw,38px);color:#FF0082}
+body.sobria .frase-scorre:hover .track{animation-play-state:running}
+@media (prefers-reduced-motion:reduce){body.sobria .frase-scorre .track{animation:none}}
+"""
+
+(QUI / "css/topiko.css").write_text(FONT + css.strip() + "\n" + EXTRA + TITOLI + ARCO_CSS + PILLOLE_CSS + TEMA_CSS + SPAZI_CSS + FONT_UGUALI + CASI_CSS + RUOTA_CSS + CALL_CSS + SOBRIA_CSS, encoding="utf-8")
 
 # ---------- script ----------
 script_vetro = re.search(r'<svg id="lenti".*?</svg>\n<script>(.*?)</script>', SRC, re.S).group(1)
@@ -2108,7 +2144,7 @@ def con_sfumature(mezzo):
     return mezzo
 
 
-def pagina(nome, titolo, attiva, corpo, scena=False):
+def pagina(nome, titolo, attiva, corpo, scena=False, sobria=False):
     testa = f'''<!doctype html>
 <html lang="it">
 <head>
@@ -2121,7 +2157,7 @@ def pagina(nome, titolo, attiva, corpo, scena=False):
 <link rel="preload" href="fonts/aileron-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/topiko.css">
 </head>
-<body>
+<body{' class="sobria"' if sobria else ''}>
 '''
     piede = f'''
 <script src="js/config.js"></script>
@@ -2150,7 +2186,8 @@ def pagina(nome, titolo, attiva, corpo, scena=False):
     corpo = re.sub(r'\s*<section class="cta-fine[^"]*">.*?</section>', '', corpo, flags=re.S)
     if nome != "contatti.html":
         corpo = corpo + "\n" + CTA_FINE
-    html = testa + nav(attiva) + "\n" + con_sfumature(corpo + "\n" + piede_pag) + piede
+    resto = corpo + "\n" + piede_pag
+    html = testa + nav(attiva) + "\n" + (resto if sobria else con_sfumature(resto)) + piede  # sobria (solo home, 04/12): passaggi scuro/chiaro netti, senza fasce sfumate
     html = re.sub(r'((?:href|src)="(?:css|js)/[a-z]+\.(?:css|js))"', r'\1?v=' + VERSIONE + '"', html)
     (QUI / nome).write_text(html, encoding="utf-8")
 
@@ -2546,6 +2583,13 @@ def carta_arco(i, f, alt, et, video):
     lazy = ' loading="lazy"' if i in (0, 6) else ""
     return (f'<li class="ar-c" style="--i:{i}"><a class="ar-f" href="casi-studio.html#portfolio"><img src="img/arco/{f}.jpg" alt="{alt}" width="600" height="750" decoding="async"{lazy}>'
             f'{v}<span class="ar-l">{et}</span></a></li>')
+# fascia con la frase che scorre, sopra l'arco (04/12, Bryan): frase scelta dopo copywriter e revisori
+FRASE_SCORRE = "Esperimenti riusciti"
+_STELLA = '<svg class="fs-s" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0c.9 6.6 4.8 11.1 12 12-7.2.9-11.1 5.4-12 12-.9-6.6-4.8-11.1-12-12C7.2 11.1 11.1 6.6 12 0z"/></svg>'
+_fs_pezzi = "".join((f'<span class="fs-t">{FRASE_SCORRE}</span>' if g == 0 else f'<span class="fs-t" aria-hidden="true">{FRASE_SCORRE}</span>') + _STELLA for g in range(4))  # 4 copie: scorre di metà e riparte senza salti, come i loghi
+home_frase = f"""<section class="ar-sez chiara frase-scorre" aria-label="{FRASE_SCORRE}">
+  <div class="fs-in"><div class="track">{_fs_pezzi}</div></div>
+</section>"""
 home_arco = f"""<section class="ar-sez chiara" id="arco" aria-label="Alcuni nostri lavori">
   <div class="ar-palco"><ul class="ar-arco">{"".join(carta_arco(i, *x) for i, x in enumerate(ARCO))}</ul></div>
   <div class="wrap ar-dopo">
@@ -2576,7 +2620,7 @@ home_servizi_c = home_servizi  # scura: in home l'unico blocco chiaro è l'arco
 rec_s = rec.replace('<section class="rec chiara">', '<section class="rec">', 1).replace('Cosa dicono <span class="grad-t">i clienti</span>', 'La nostra <span class="grad-t">pagella</span>', 1)
 home_analisi_c = home_analisi
 pagina("index.html", "Topiko Lab", "index.html",
-       "\n".join([scena, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_analisi_c]), scena=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
+       "\n".join([scena, home_frase, home_arco, clienti, home_casi_s, home_servizi_c, rec_s, home_analisi_c]), scena=True, sobria=True)  # clienti tra la frase del Lab e i casi studio (call Davide e Chiara 01/12)
 
 # come lavoriamo: passi della pagina Servizi, con la curva che si accende scorrendo (js/passi.js)
 # testi presi parola per parola dal Figma (26/11): titolo, descrizione e, dove c'è, i sotto-passi
