@@ -535,49 +535,65 @@ a.u-p:hover .u-et,a.u-p:focus-visible .u-et{color:#fff}
 .cta-unica h2 .grad-t{background:none!important;-webkit-text-fill-color:#14101B!important;color:#14101B!important}
 .cta-unica .btn{font-size:18px;padding:18px 30px;background:#fff!important;color:#14101B!important;border-color:#fff!important;box-shadow:0 18px 40px -16px rgba(20,16,27,.55)}
 @media (max-width:760px){.cta-unica .vbox{grid-template-columns:1fr}.cta-unica .btn{justify-self:start}}
-/* squadra in figurine: 5:7, bordo col gradiente, nome a puntini; ondeggiano piano e si girano col "colpo di vento" */
-.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;margin-top:44px}  /* 8 figurine: due file da 4 (04/12, Bryan) */
-@media (max-width:900px){.album{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}}
-.fig{all:unset;display:block;width:100%;cursor:pointer;aspect-ratio:5/7;perspective:1200px;-webkit-tap-highlight-color:transparent;transform-origin:50% 0}
-.fig{animation:fig-aria 7s ease-in-out infinite;animation-delay:var(--rit,0s)}
-.fig:focus-visible .fig-in{outline:3px solid #FF0082;outline-offset:6px;border-radius:16px}
-@keyframes fig-aria{0%,100%{transform:rotate(-.8deg) translateY(0)}50%{transform:rotate(.9deg) translateY(-5px)}}
-.fig-in{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1.05s cubic-bezier(.28,1.55,.5,1)}
-@media (hover:hover){.fig:hover .fig-in{transform:translateY(-10px) rotateX(6deg) rotateZ(-3deg) rotateY(180deg)}}
-.fig.girata .fig-in{transform:translateY(-10px) rotateX(6deg) rotateZ(-3deg) rotateY(180deg)}
-.fig .faccia{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px!important;overflow:hidden;padding:5px;
-  background:linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3));box-shadow:0 2px 3px rgba(27,20,36,.08),0 26px 44px -22px rgba(60,20,110,.55)}
-.fig .retro{transform:rotateY(180deg)}
-.fig .dentro{display:block;position:relative;height:100%;border-radius:12px;overflow:hidden;background:#111}
-.fig-foto{position:absolute;inset:0;background-size:cover}
-.fronte .dentro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(13,10,18,.88) 100%)}
-.fronte .dentro::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;mix-blend-mode:soft-light;opacity:0;
-  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.8) 45%,rgba(155,3,255,.35) 52%,transparent 64%) 120% 0/250% 100% no-repeat;transition:opacity .2s}
-@media (hover:hover){.fig:hover .fronte .dentro::before{opacity:1;animation:fig-luce .9s ease-out forwards}}
-@keyframes fig-luce{to{background-position:-60% 0}}
-.fig-logo{position:absolute;z-index:2;top:12px;right:12px;width:30%;height:auto;filter:drop-shadow(0 1px 4px rgba(0,0,0,.4))}
-.fig-basso{position:absolute;z-index:2;left:15px;right:15px;bottom:15px;color:#fff}
-.fig-nome{display:block;font-family:'Bitcount Single','Aileron',sans-serif;font-weight:800;font-variation-settings:"CRSV" 0,"ELSH" 0;line-height:1;letter-spacing:.01em}
-.fronte .fig-nome{font-size:clamp(30px,3vw,46px);text-shadow:0 2px 16px rgba(13,10,18,.45)}
-.fig-ruolo{display:block;margin-top:7px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.88);line-height:1.3}
-.fig .retro .dentro{background:transparent;color:#fff;padding:12% 10% 10%;display:flex;flex-direction:column}
-.fig .retro .dentro::before{content:"";position:absolute;inset:0;opacity:.35;background:radial-gradient(circle,rgba(255,255,255,.9) 1.3px,transparent 1.7px) 0 0/11px 11px;
-  -webkit-mask:linear-gradient(200deg,#000,transparent 50%);mask:linear-gradient(200deg,#000,transparent 50%)}
-.fig .retro .dentro>*{position:relative}
-.fig-et{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#14101B}
-.retro .fig-nome{font-size:clamp(24px,2.2vw,30px);margin-top:6px}
-.fig.lungo .fig-nome{font-size:.8em}.fig.lungo .fronte .fig-nome{font-size:clamp(26px,2.5vw,38px)}  /* nomi lunghi come Francesco: stanno nella carta */
-.fig-testo{display:block;margin-top:14px;font-size:clamp(13px,1.1vw,15px);line-height:1.45;color:#fff}
-.fig-logo-r{margin-top:auto;align-self:flex-end;width:34%;height:auto}
-@media (max-width:700px){
-  .fig-logo{width:32%;top:9px;right:9px}.fig-basso{left:10px;right:10px;bottom:10px}
-  .fronte .fig-nome{font-size:28px}.fig-ruolo{font-size:10px;letter-spacing:.03em}
-  .fig .retro .dentro{padding:10% 9% 8%}.fig-et{font-size:9.5px}.retro .fig-nome{font-size:20px}.fig-testo{font-size:12px;margin-top:8px}
-}
+/* squadra: carte prese dalle carte collezionabili del Wrapped di Spotify 2026, versione "stampata" (scelta da Bryan il 04/12, prova in prove/carte-wrapped/).
+   Corpo nero con la "spalla" che entra nella fascia col gradiente, scritta in verticale, brillantini, mazzo dietro, retro col marchio. */
+.album{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 34px;margin-top:48px;padding-right:14px}
+@media (max-width:900px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}}
+.ct{all:unset;position:relative;display:block;width:100%;aspect-ratio:5/7;cursor:pointer;container-type:inline-size;perspective:1200px;
+  -webkit-tap-highlight-color:transparent;--mx:50%;--my:50%;--rx:0deg;--ry:0deg;--luce:0}
+.ct:focus-visible{outline:3px solid #FF0082;outline-offset:8px;border-radius:12px}
+.ct-mazzo{position:absolute;inset:0;pointer-events:none}
+.ct-mazzo i{position:absolute;top:1.8%;bottom:1.8%;right:0;width:30%;border-radius:0 3.6cqw 3.6cqw 0}
+.ct-mazzo i:nth-child(1){transform:translateX(4.2cqw);background:#FF7A2F;top:3.6%;bottom:3.6%}
+.ct-mazzo i:nth-child(2){transform:translateX(2.2cqw);background:#FF0082;top:2.6%;bottom:2.6%}
+.ct-mazzo i:nth-child(3){transform:translateX(.6cqw);background:#9B03FF}
+.ct-gira{position:absolute;inset:0;display:block;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.9,.25,1.15)}
+.ct.viva .ct-gira{transition:transform .08s linear}
+.ct.girata .ct-gira{transform:rotateX(var(--rx)) rotateY(calc(180deg + var(--ry)))}
+.ct-faccia{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 18px 26px rgba(0,0,0,.45))}
+.ct-dietro{transform:rotateY(180deg)}
+.ct-banda{position:absolute;top:0;bottom:0;right:0;width:32%;border-radius:3.6cqw;overflow:hidden;background:linear-gradient(180deg,#B57BFF 0%,#FF5FB4 42%,#FFB37A 78%,#FFE0B8 100%)}
+.ct-banda::after{content:"";position:absolute;inset:0;mix-blend-mode:soft-light;opacity:calc(.35 + var(--luce)*.65);
+  background:linear-gradient(160deg,transparent 20%,rgba(255,255,255,.95) 45%,rgba(120,220,255,.6) 52%,transparent 70%) var(--mx) var(--my)/260% 260% no-repeat}
+.ct-marca{position:absolute;top:5.5%;right:4.2cqw;width:11cqw;display:flex;flex-direction:column;align-items:center;gap:2.4cqw;color:#0D0A12}
+.ct-marca img{width:7.5cqw;height:auto;filter:brightness(0)}
+.ct-marca b,.ct-rango,.ct-serie{font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;writing-mode:vertical-rl;white-space:nowrap;color:#0D0A12}
+.ct-marca b{font-size:6.6cqw;font-weight:900;letter-spacing:.02em;line-height:1}
+.ct-rango{position:absolute;right:3.2cqw;top:60%;font-size:3cqw;letter-spacing:.14em;text-transform:uppercase}
+.ct-serie{position:absolute;right:3.6cqw;bottom:5%;font-size:3.6cqw}
+.ct-corpo{position:absolute;top:0;bottom:0;left:0;width:86%;display:block;background:#0B0810;clip-path:url(#ct-sagoma);overflow:hidden}
+.ct-corpo::before{content:"";position:absolute;inset:0;pointer-events:none;background:var(--ct-glitter) 0 0/180px 180px;
+  -webkit-mask:radial-gradient(75% 65% at 88% 82%,#000 0%,rgba(0,0,0,.4) 45%,transparent 78%);mask:radial-gradient(75% 65% at 88% 82%,#000 0%,rgba(0,0,0,.4) 45%,transparent 78%)}
+.ct-corpo::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:calc(.12 + var(--luce)*.35);background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.45),transparent 45%)}
+.ct-finestra{position:absolute;left:6%;top:4.5%;right:5%;height:64%;padding:.5cqw;display:block;background:linear-gradient(135deg,#a6f0ff,#d9b8ff 35%,#ffb8de 65%,#ffe3c2)}
+.ct-finestra span{display:block;width:100%;height:100%;background-size:cover}
+.ct-sigillo{position:absolute;left:9%;top:7%;width:11cqw;height:11cqw;display:grid;place-items:center}
+.ct-sigillo::before{content:"";position:absolute;inset:1.4cqw;transform:rotate(45deg);border:.5cqw solid rgba(255,255,255,.9);background:rgba(13,10,18,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.ct-sigillo img{position:relative;width:6cqw;height:auto}
+.ct-nome{position:absolute;left:6%;right:4%;top:57%;font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-weight:800;
+  font-size:17cqw;line-height:.95;text-transform:uppercase;letter-spacing:-.01em;
+  background:linear-gradient(100deg,#B9F1FF,#D7B8FF 30%,#FFB8DD 60%,#FFE7C2);background-size:220% 100%;background-position:var(--mx) 0;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 .6cqw 1.4cqw rgba(0,0,0,.6))}
+.ct.lungo .ct-nome{font-size:12.5cqw;top:61%}
+.ct-ruolo{position:absolute;left:7%;right:6%;top:76%;font-size:3.6cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.8);line-height:1.25}
+.ct-riga{position:absolute;left:7%;right:8%;top:86%;height:1px;background:rgba(255,255,255,.3)}
+.ct-num{position:absolute;left:7%;top:89%;font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:5.4cqw;color:#fff}
+.ct-dietro .ct-banda{background:linear-gradient(180deg,#4a3f5c,#2a2236)}
+.ct-dietro .ct-marca{color:#cfc6dd}.ct-dietro .ct-marca b{color:#cfc6dd}.ct-dietro .ct-marca img{filter:none;opacity:.85}.ct-dietro .ct-serie{color:#cfc6dd}
+.ct-dietro .ct-corpo::before{-webkit-mask:radial-gradient(90% 80% at 50% 60%,#000,rgba(0,0,0,.25) 80%);mask:radial-gradient(90% 80% at 50% 60%,#000,rgba(0,0,0,.25) 80%)}
+.ct-tondo{position:absolute;left:50%;top:46%;width:62%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#140e1c 56%,transparent 57%),linear-gradient(135deg,#9B03FF,#FF0082 52%,#FF7A2F);box-shadow:0 0 9cqw rgba(255,0,130,.45)}
+.ct-tondo img{width:74%;height:auto}
+.ct-sotto{position:absolute;left:0;right:0;bottom:12%;text-align:center;font-family:'Bitcount Single','Aileron',sans-serif;font-variation-settings:"CRSV" 0,"ELSH" 0;font-size:4cqw;letter-spacing:.22em;color:#fff}
+.ct-stelle{position:absolute;inset:-8%;pointer-events:none;opacity:0;transition:opacity .3s}
+.ct:hover .ct-stelle,.ct.girata .ct-stelle{opacity:1}
+.ct-stelle i{position:absolute;width:3.2cqw;height:3.2cqw;background:#fff;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:ct-brilla 1.6s ease-in-out infinite}
+.ct-stelle i:nth-child(1){left:4%;top:12%}.ct-stelle i:nth-child(2){right:2%;top:30%;animation-delay:.4s}
+.ct-stelle i:nth-child(3){left:12%;bottom:6%;animation-delay:.8s}.ct-stelle i:nth-child(4){right:10%;bottom:2%;animation-delay:1.1s}
+@keyframes ct-brilla{0%,100%{opacity:0;scale:.4}50%{opacity:1;scale:1}}
 @media (prefers-reduced-motion:reduce){
-  .fig{animation:none!important}.fig-in{transition:none}.fig:hover .fig-in,.fig.girata .fig-in{transform:none}
-  .fig .retro{transform:none;opacity:0;transition:opacity .3s}.fig:hover .retro,.fig.girata .retro{opacity:1}
+  .ct-gira,.ct.viva .ct-gira{transition:none}.ct-stelle{display:none}
+  .ct.girata .ct-gira{transform:none}.ct-dietro{transform:none;opacity:0}.ct.girata .ct-dietro{opacity:1}
 }
 /* la pagina finisce sul gradiente: il footer continua la fascia finale, con i dati in bianco (01/12, Davide) */
 section.cta-unica,footer{background:linear-gradient(90deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%)!important}  /* stesso gradiente dritto: fascia e footer combaciano senza riga */
@@ -2334,11 +2350,31 @@ document.querySelectorAll('.tile').forEach(t => t.addEventListener('mousemove', 
   const r = t.getBoundingClientRect(); t.style.setProperty('--mx', e.clientX - r.left + 'px'); t.style.setProperty('--my', e.clientY - r.top + 'px');
 }));
 
-// squadra in figurine: col mouse si girano da sole (CSS); col dito o con la tastiera si girano al tocco e restano girate
-document.querySelectorAll('.album .fig').forEach(f => f.addEventListener('click', () => {
-  if (matchMedia('(hover: hover)').matches && !f.matches(':focus-visible')) return;
-  f.setAttribute('aria-pressed', f.classList.toggle('girata'));
-}));
+// squadra in carte (Wrapped 2026): brillantini disegnati una volta, la carta si inclina col mouse e si gira al clic o al tocco
+if (document.querySelector('.album .ct')) {
+  const c = document.createElement('canvas'); c.width = c.height = 180; const x = c.getContext('2d');
+  for (let k = 0; k < 260; k++) {
+    x.fillStyle = `hsla(${280 + Math.random() * 80},90%,${85 + Math.random() * 15}%,${Math.random() * .8 + .2})`;
+    x.beginPath(); x.arc(Math.random() * 180, Math.random() * 180, Math.random() < .08 ? 1.1 : Math.random() * .7 + .25, 0, 7); x.fill();
+  }
+  document.documentElement.style.setProperty('--ct-glitter', `url(${c.toDataURL()})`);
+  const calma = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.album .ct').forEach(t => {
+    t.addEventListener('click', () => t.setAttribute('aria-pressed', t.classList.toggle('girata')));
+    if (calma) return;
+    t.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = t.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      t.classList.add('viva');
+      t.style.setProperty('--mx', (px * 100).toFixed(1) + '%'); t.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+      t.style.setProperty('--ry', ((px - .5) * 20).toFixed(2) + 'deg'); t.style.setProperty('--rx', ((.5 - py) * 20).toFixed(2) + 'deg');
+      t.style.setProperty('--luce', 1);
+    });
+    t.addEventListener('pointerleave', () => {
+      t.classList.remove('viva'); t.style.setProperty('--rx', '0deg'); t.style.setProperty('--ry', '0deg'); t.style.setProperty('--luce', 0);
+    });
+  });
+}
 
 // menù a scomparsa sotto i 960px
 const nv = $('.nav'), mb = $('.nav .menu');
@@ -3192,14 +3228,22 @@ SQUADRA = [("Davide", "team-davide", "62% 22%", "Founder &amp; Project Manager",
            ("Samuele", "team-samuele", "50% 30%", "Videomaker", "Gira i video."),
            ("Irene", "team-irene", "50% 30%", "Content Creator", "Crea i contenuti per i social.")]
 def figurina(i, nome, foto, pos, ruolo, lavoro):
-    return (f'<button class="fig{" lungo" if len(nome) > 7 else ""}" type="button" style="--rit:-{i * 1.4:.1f}s" aria-pressed="false" aria-label="{nome}, {ruolo}: girala per leggere il retro">'
-            f'<span class="fig-in"><span class="faccia fronte"><span class="dentro">'
-            f'<span class="fig-foto" style="background-image:url(\'img/{foto}.jpg\');background-position:{pos}"></span>'
-            f'<img class="fig-logo" src="img/logo-topiko.png" alt="" width="1890" height="660">'
-            f'<span class="fig-basso"><span class="fig-nome">{nome}</span><span class="fig-ruolo">{ruolo}</span></span></span></span>'
-            f'<span class="faccia retro"><span class="dentro"><span class="fig-et">Al lavoro</span><span class="fig-nome">{nome}</span>'
-            f'<span class="fig-testo">{lavoro}</span><img class="fig-logo-r" src="img/logo-topiko.png" alt="" width="1890" height="660"></span></span></span></button>')
-team = f'''<section class="sezione chiara">
+    n = f"{i + 1:02d}"; tot = f"{len(SQUADRA):02d}"
+    banda = lambda rango: (f'<span class="ct-banda"><span class="ct-marca"><img src="img/logo-topiko.png" alt="" width="1890" height="660"><b>TOPIKO LAB 2026</b></span>'
+                           + (f'<span class="ct-rango">Carta {n} di {tot}</span>' if rango else '') + f'<span class="ct-serie">{n}/{tot}</span></span>')
+    return (f'<button class="ct{" lungo" if len(nome) > 7 else ""}" type="button" aria-pressed="false" aria-label="{nome}, {ruolo}. {lavoro} Girala per vedere il retro.">'
+            f'<span class="ct-mazzo"><i></i><i></i><i></i></span><span class="ct-stelle"><i></i><i></i><i></i><i></i></span><span class="ct-gira">'
+            f'<span class="ct-faccia">{banda(True)}<span class="ct-corpo">'
+            f'<span class="ct-finestra"><span style="background-image:url(\'img/{foto}.jpg\');background-position:{pos}"></span></span>'
+            f'<span class="ct-sigillo"><img src="img/logo-topiko.png" alt="" width="1890" height="660"></span>'
+            f'<b class="ct-nome">{nome}</b><span class="ct-ruolo">{ruolo}</span><span class="ct-riga"></span><span class="ct-num">{n}/{tot}</span></span></span>'
+            f'<span class="ct-faccia ct-dietro">{banda(False)}<span class="ct-corpo"><span class="ct-tondo"><img src="img/logo-topiko.png" alt="" width="1890" height="660"></span>'
+            f'<span class="ct-sotto">TOPIKO LAB</span></span></span></span></button>')
+# sagoma del corpo della carta (angolo grande in alto a sinistra e "spalla" che entra nella fascia), come nel Wrapped
+CT_SAGOMA = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="ct-sagoma" clipPathUnits="objectBoundingBox">'
+             '<path d="M0.2 0 L0.87 0 Q0.905 0 0.905 0.025 L0.905 0.47 C0.905 0.5 0.94 0.5 0.965 0.505 Q1 0.512 1 0.54 L1 0.975 Q1 1 0.965 1 L0.04 1 Q0 1 0 0.975 L0 0.14 C0 0.05 0.07 0 0.2 0 Z"/>'
+             '</clipPath></defs></svg>')
+team = f'''<section class="sezione squadra-carte">{CT_SAGOMA}
   <div class="wrap">
     <div class="eyebrow rv">La squadra</div>
     <h2 class="big rv" style="margin-top:20px">Ognuno fa <span class="grad-t">un mestiere solo, e lo fa bene.</span></h2>
