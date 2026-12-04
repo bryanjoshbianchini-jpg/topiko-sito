@@ -1738,8 +1738,7 @@ ADESIVI_CSS = r"""
 body>section#valuta{padding-bottom:0!important}
 /* analisi: voto d'esempio e "Come funziona" a sinistra, modulo a destra (04/12, Bryan) */
 .valuta-an .vbox{align-items:start!important;gap:64px!important}
-.valuta-an .voto{margin-top:0}
-.valuta-an .come-f{margin-top:44px}
+.valuta-an .come-f{margin-top:0}
 .passi-l{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:22px}
 .passi-l li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start}
 .passi-l b{font-size:34px;font-weight:900;line-height:1;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -1749,13 +1748,16 @@ body>section#valuta.valuta-an{padding-bottom:110px!important}
 @media (max-width:760px){
   .valuta-an .vbox{gap:36px!important}
   .valuta-an .vbox>div:first-child{display:contents}
-  .valuta-an .voto{order:1}.valuta-an form{order:2}.valuta-an .come-f{order:3;margin-top:8px}
+  .valuta-an form{order:1}.valuta-an .come-f{order:2;margin-top:8px}
   .passi-l li{grid-template-columns:42px 1fr}.passi-l b{font-size:28px}
   body>section#valuta.valuta-an{padding-bottom:72px!important}
 }
 /* spunte del modulo: il testo va a capo sotto se stesso, non spezzato in colonne */
 .ck{display:block!important;position:relative;padding-left:26px}
 .ck input{position:absolute;left:0;top:0}
+#valuta form>.valuta-errore:empty{display:none}
+body>section.ph-hero.ph-lungo{padding-bottom:64px!important}
+@media (max-width:760px){body>section.ph-hero.ph-lungo{padding-bottom:40px!important}}
 @media (max-width:460px){body .ph-lungo h1 .grad-t{font-size:.8em!important}}
 body>section.come-f .passi-g{margin-top:32px}
 .ad.foto img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
@@ -1792,8 +1794,8 @@ ADESIVI_JS = r"""// adesivi da staccare e riattaccare (04/12, Bryan). Tieni prem
     // contatti: sulla card della mail; sul telefono accanto al titolo
     {pag: 'contatti', img: 'newsletter', w: 239, h: 282, a: '.recapiti > div', txt: 'Email', fx: 1, fy: 0, dx: -.15, dy: .1, px: 115, pxM: 0, r: -8},
     {pag: 'contatti', t: 'Prendiamoci', img: 'newsletter', w: 239, h: 282, dove: 'fine', px: 0, pxM: 82, r: -6},
-    // analisi: sul cerchio del voto
-    {pag: 'analisi', img: 'seo', w: 250, h: 288, a: '.voto .dial', fx: .92, fy: .08, dx: .1, dy: -.15, px: 100, pxM: 0, r: 8},
+    // analisi: sull'angolo del modulo
+    {pag: 'analisi', img: 'seo', w: 250, h: 288, a: '.valuta-an form', in: '.valuta-an .vbox', fx: 1, fy: 0, dx: -.6, dy: -.4, px: 110, pxM: 78, r: 8},
     // chiusura di ogni pagina: la freccia indica "Scrivici ora"
     {img: 'freccia', w: 327, h: 268, a: '.cta-unica .btn', fx: 1, fy: .5, dx: .9, dy: 0, px: 150, pxM: 92, r: -135},
   ];
@@ -3243,7 +3245,8 @@ PASSI_ANALISI = """<div class="come-f">
             <li><b>04</b><div><h3>Se vuoi, ne parliamo</h3><p>Una call per capire da dove partire.</p></div></li>
           </ol>
         </div>"""
-_v = valuta_analisi.replace('class="valuta" id="valuta"', 'class="valuta valuta-an" id="valuta" style="padding-top:0"')
+_v = re.sub(r'\s*<div class="voto">.*?<small>.*?</small>\s*</div>', '', valuta_analisi, count=1, flags=re.S)  # via il voto d'esempio (04/12, Bryan: inutile)
+_v = _v.replace('class="valuta" id="valuta"', 'class="valuta valuta-an" id="valuta" style="padding-top:0"')
 _i = _v.index('<form')
 _j = _v.rindex('</div>', 0, _i)
 analisi_corpo += "\n" + _v[:_j] + "  " + PASSI_ANALISI + "\n      " + _v[_j:]
